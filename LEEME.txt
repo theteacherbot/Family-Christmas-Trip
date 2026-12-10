@@ -1,0 +1,357 @@
+FAMILY CHRISTMAS TRIP 2026 — GUÍA PWA FAMILIAR
+===============================================
+
+Versión 3.1.1 · Washington D. C. (20–23 de diciembre), Amtrak (23) y Nueva York (23–30 de diciembre de 2026)
+
+Esta carpeta contiene una aplicación web progresiva (PWA) autocontenida. No necesita instalación, frameworks ni backend. Funciona en el navegador y puede instalarse en el móvil o el escritorio.
+
+
+1. CONTENIDO DE LA CARPETA
+--------------------------
+
+- index.html                  Aplicación completa (interfaz, datos, estilos y lógica).
+- manifest.webmanifest        Configuración de instalación (nombre, iconos, atajos).
+- sw.js                       Service worker: caché y funcionamiento sin conexión.
+- icon.svg                    Icono vectorial.
+- icon-192.png                Icono 192 × 192.
+- icon-512.png                Icono 512 × 512.
+- icon-maskable-512.png       Icono adaptativo para Android.
+- apple-touch-icon.png        Icono para iOS.
+- assets/img/                 27 imágenes WebP optimizadas (documentos del viaje y Wikimedia Commons).
+- CREDITOS.txt                 Atribución y licencias de todas las fotografías.
+- LEEME.txt                   Este archivo.
+- INFORME_AUDITORIA_TECNICA.md       Informe técnico de la entrega.
+- INFORME_INCONSISTENCIAS.md         Contradicciones y datos pendientes de confirmar.
+
+No borres ni muevas los archivos entre sí: el manifest y el service worker usan rutas relativas.
+
+
+2. QUÉ INCLUYE LA APP
+---------------------
+
+- Inicio: cuenta atrás, próxima actividad, progreso y estado de preparación.
+- Itinerario: 11 jornadas y 77 actividades, con una fotografía de referencia por día, búsqueda, filtros, notas y progreso.
+- Mapas: zonas de Washington y Nueva York, estaciones y enlaces a Google Maps.
+- Tren: ruta Union Station–Moynihan/Penn, datos editables del billete y equipaje.
+- Clima y vestuario: pronóstico real de 7 días y referencias de invierno.
+- Maletas: “Mi maleta”, “La maleta de ella” y “Lista maestra”, con cantidades y artículos propios.
+- Experiencias y reservas: 10 tarjetas (5 reservas pendientes y 5 planes adicionales) con estado, fecha, confirmación y notas.
+- Presupuesto: total en USD, gastos, saldo, gráfico y conversión a COP.
+- Diario: recuerdos con texto, valoración, etiquetas y hasta 3 fotos comprimidas.
+- Asistente IA: chat con contexto del viaje usando tu propia clave de Pollinations (BYOP).
+- Datos y respaldo: exportar/importar JSON, estadísticas, privacidad y reinicio total.
+- PWA: instalación, atajos, aviso de conexión y uso offline de lo esencial.
+
+
+3. CÓMO PROBARLA RÁPIDAMENTE
+----------------------------
+
+Opción A — servidor local recomendado (necesario para PWA y service worker):
+
+  Si tienes Python:
+    python -m http.server 8765
+
+  Si tienes Node.js:
+    npx serve .
+
+  Si usas Visual Studio Code:
+    instala la extensión “Live Server” y pulsa “Open with Live Server”.
+
+Luego abre en el navegador:
+
+  http://127.0.0.1:8765/
+
+Opción B — abrir index.html directamente:
+
+  Haz doble clic en index.html. La interfaz se verá, pero al usar file://
+  el service worker y la instalación PWA no funcionan. Para probar todo,
+  usa un servidor local o publica la carpeta en HTTPS.
+
+No necesitas internet para abrir el itinerario, las listas, el presupuesto,
+el diario ni los datos ya guardados. El clima, la tasa, los mapas y el
+asistente sí requieren conexión.
+
+
+4. CÓMO INSTALARLA COMO PWA
+---------------------------
+
+En Android / Chrome / Edge:
+  1. Abre la app en HTTPS o en localhost.
+  2. Espera unos segundos a que se registre el service worker.
+  3. Usa el icono “Instalar aplicación” de la barra de direcciones
+     o el menú ⋮ → “Instalar Family Christmas Trip”.
+  4. Confirma. Se abrirá en modo independiente.
+
+En iPhone / iPad (Safari):
+  1. Abre la app en Safari.
+  2. Toca Compartir.
+  3. Elige “Añadir a pantalla de inicio”.
+  4. Confirma.
+
+En escritorio (Chrome / Edge):
+  1. Abre la URL.
+  2. Pulsa el icono de instalación de la barra de direcciones.
+  3. Acepta.
+
+Requisitos:
+  - La instalación PWA requiere HTTPS o localhost.
+  - No funciona desde file://.
+  - En algunos navegadores el aviso de instalación tarda en aparecer;
+    también puedes usar el menú del navegador.
+
+
+5. CÓMO PUBLICARLA EN GITHUB PAGES
+----------------------------------
+
+1. Crea un repositorio en GitHub.
+2. Sube el contenido de esta carpeta (no la carpeta padre):
+   index.html, manifest.webmanifest, sw.js, iconos, assets/, LEEME.txt
+   y los dos informes.
+3. En el repositorio entra en Settings → Pages.
+4. En “Build and deployment”, elige “Deploy from a branch”.
+5. Selecciona la rama principal y la carpeta raíz (“/root”) o “/docs”
+   si has colocado allí los archivos.
+6. Guarda y espera a que GitHub publique la URL.
+7. Abre la URL HTTPS, espera al service worker e instala la app.
+
+Las rutas son relativas, así que también funciona en una subcarpeta
+(por ejemplo, https://usuario.github.io/christmas-trip-2026/).
+
+Otros hostings estáticos válidos: Netlify, Vercel, Cloudflare Pages,
+Firebase Hosting o cualquier servidor con HTTPS.
+
+Nota: si publicas en una subcarpeta, no cambies las rutas relativas del
+manifest ni del service worker. El ámbito (scope) se calcula desde “./”.
+
+
+6. DATOS, RESPALDO Y PRIVACIDAD
+-------------------------------
+
+Dónde se guardan:
+  - Itinerario, notas, tren, listas, experiencias, presupuesto, gastos,
+    clima, tasa, modelo de IA y preferencias: localStorage del navegador.
+  - Diario y fotografías: IndexedDB; si no está disponible, localStorage
+    como respaldo.
+  - Clave de Pollinations: sessionStorage por defecto. Si activas
+    “Recordar en este dispositivo”, se guarda en localStorage.
+
+Importante:
+  - Los datos son locales de ese navegador y ese dispositivo.
+  - No hay sincronización automática entre móvil, tablet y computador.
+  - Para moverlos, usa “Exportar respaldo” y luego “Importar respaldo”.
+  - El respaldo NO incluye la clave de Pollinations.
+  - Si borras los datos del sitio, usas modo incógnito o limpias el
+    almacenamiento, puedes perder la información.
+  - Exporta un respaldo antes de actualizar, cambiar de navegador o salir
+    de viaje.
+
+Exportar:
+  Datos y respaldo → Exportar respaldo.
+  Se descarga un archivo JSON con fecha y versión.
+
+Importar:
+  Datos y respaldo → Importar respaldo.
+  Puedes combinar con lo actual o reemplazar. La app valida el archivo
+  y rechaza estructuras inválidas sin borrar tus datos.
+
+Reiniciar:
+  “Borrar todos los datos” pide confirmación y elimina listas, notas,
+  gastos, reservas, tren, diario, fotos y la clave de sesión. No se puede
+  deshacer.
+
+Privacidad:
+  - No hay servidor propio ni telemetría.
+  - Las fotos del diario no se suben a ningún servicio.
+  - El asistente envía el contexto del viaje y tu clave directamente a
+    Pollinations cuando decides usarlo.
+  - No guardes números de pasaporte, tarjeta o datos sensibles en las
+    notas si no es necesario.
+
+
+7. ASISTENTE IA (POLLINATIONS, BYOP)
+------------------------------------
+
+La app NO incluye ninguna clave. Tú aportas la tuya (“Bring Your Own
+Provider/Key”).
+
+Dos formas de conectar:
+
+A. OAuth con Pollinations:
+   1. Abre Asistente.
+   2. Pulsa “Conectar con Pollinations”.
+   3. Autoriza en la ventana de Pollinations.
+   4. Vuelve a la app; la clave temporal se usa en la sesión.
+
+B. Clave manual:
+   1. Crea una clave en https://enter.pollinations.ai/keys.
+   2. Pega la clave “sk_...” en el campo.
+   3. Pulsa “Guardar clave” o “Validar”.
+
+Detalles:
+   - Endpoint usado: POST https://gen.pollinations.ai/v1/chat/completions
+   - Cabeceras: Content-Type: application/json
+                Authorization: Bearer TU_CLAVE
+   - Cuerpo: { model, messages }
+   - La generación de texto consume saldo de tu cuenta de Pollinations.
+   - Si la clave es inválida, verás un error 401 y podrás reintentar.
+   - Si no hay red o el servicio falla, la app lo indica y no pierde el
+     historial de la conversación.
+   - “Recordar en este dispositivo” guarda la clave en localStorage;
+     es más cómodo pero menos seguro. Por defecto solo dura la sesión.
+
+La app no compra entradas, no reserva mesas ni confirma horarios. El
+asistente es una ayuda para organizar; verifica siempre con el operador
+oficial.
+
+
+8. CLIMA, TASA, MAPAS Y ENLACES
+-------------------------------
+
+Clima:
+  - Fuente: Open-Meteo (api.open-meteo.com).
+  - Pronóstico de 7 días para Washington y Nueva York.
+  - Si no hay red, se muestra la última consulta guardada con su fecha.
+  - El clima estacional es una referencia, no una garantía.
+
+Tasa USD/COP:
+  - Fuente: open.er-api.com/v6/latest/USD.
+  - Se muestra la fecha de actualización y se guarda la última tasa.
+  - No es la tasa exacta de tu banco ni incluye comisiones.
+  - Sin conexión se usa la última tasa guardada; si no existe, se pide red.
+
+Mapas:
+  - Se abren búsquedas y rutas de Google Maps por nombre de lugar.
+  - No se inventan coordenadas ni direcciones de hoteles.
+  - Los mapas y enlaces externos requieren internet.
+
+Enlaces oficiales:
+  - Amtrak, NPS, Smithsonian, OMNY, MTA, Rockefeller Center, ferry,
+    museos y Grand Central están en la sección de enlaces de cada vista.
+  - Se abren en una pestaña nueva con rel="noopener noreferrer".
+
+
+9. FUNCIONAMIENTO SIN CONEXIÓN
+------------------------------
+
+La primera vez que abras la app con red, el service worker precarga:
+  - El shell (index.html, manifest, iconos).
+  - Las 27 imágenes WebP, incluidas las fotos de referencia del itinerario.
+  - El contenido de las vistas.
+
+Después, sin conexión:
+  - La app abre desde la caché.
+  - Itinerario, listas, tren, experiencias, presupuesto, diario y datos
+    guardados siguen disponibles.
+  - Clima y tasa muestran el último dato o un aviso.
+  - Mapas, enlaces externos y asistente avisan de que necesitan red.
+
+Para actualizar la caché:
+  - Cierra y vuelve a abrir la app con red.
+  - El service worker descarga la versión nueva y elimina la caché vieja.
+  - Si no ves cambios, recarga con Ctrl+F5 o cierra todas las pestañas
+    de la app y vuelve a abrirla.
+
+
+10. SI ALGO NO FUNCIONA
+-----------------------
+
+No aparece “Instalar”:
+  - Comprueba que estás en HTTPS o localhost, no en file://.
+  - Espera unos segundos y recarga.
+  - En iPhone, usa “Añadir a pantalla de inicio” en Safari.
+  - En algunos navegadores el aviso solo aparece tras varias visitas.
+
+La app sigue mostrando una versión vieja:
+  - Cierra todas las pestañas de la app.
+  - Vuelve a abrirla con red.
+  - Ctrl+F5 / recarga forzada.
+  - Si publicaste cambios, verifica que subiste el nuevo sw.js y que
+    cambiaste la versión de CACHE.
+
+El asistente da error:
+  - Revisa que la clave empiece por “sk_” y esté activa.
+  - Confirma que tienes saldo en Pollinations.
+  - Prueba otro modelo o reintenta.
+  - Un 401/403 suele ser clave inválida o sin permisos; 429, límite de
+    uso; 5xx, fallo temporal del servicio.
+
+El diario no guarda fotos:
+  - Usa imágenes de menos de 15 MB.
+  - Puedes guardar hasta 3 fotos por recuerdo.
+  - Si el almacenamiento está lleno, exporta un respaldo y elimina
+    recuerdos antiguos.
+  - En modo incógnito el navegador puede borrar todo al cerrar.
+
+El presupuesto no convierte a COP:
+  - La tasa requiere red la primera vez.
+  - Si ya hay una tasa guardada, se usa la última.
+  - Revisa la fecha de la tasa; puede no ser la del día.
+
+Los mapas no cargan:
+  - Requieren internet.
+  - Algunos bloqueadores de anuncios o redes restringen iframes de
+    Google Maps; usa el enlace “Abrir en Google Maps”.
+
+
+11. CÓMO ACTUALIZAR LA APP
+--------------------------
+
+Si modificas index.html, CSS, JavaScript o imágenes:
+
+1. Cambia APP_VERSION en index.html y la versión visible en Datos.
+2. Cambia CACHE en sw.js (por ejemplo, ct26-v3.1.1 → ct26-v3.1.2).
+3. Revisa las listas SHELL e IMAGES del service worker si añades o
+   eliminas archivos.
+4. Prueba de nuevo: instalación, offline, navegación, respaldo e IA.
+5. Exporta un respaldo de los datos antes de cambiar de versión.
+
+No cambies solo el HTML sin cambiar la versión de caché: los navegadores
+que ya tienen la app instalada podrían seguir viendo el archivo viejo.
+
+
+12. LÍMITES CONOCIDOS
+---------------------
+
+- No hay backend, cuentas ni sincronización entre dispositivos.
+- No se compran billetes, entradas ni reservas desde la app.
+- No se confirman precios, horarios ni disponibilidad en tiempo real.
+- El clima es un pronóstico; puede cambiar.
+- La tasa es una referencia, no la tasa del banco.
+- La clave de Pollinations es responsabilidad del usuario.
+- El almacenamiento del navegador puede borrarse o llenarse.
+- La CSP usa “unsafe-inline” porque el CSS y el JS están embebidos en un
+  solo archivo; no hay scripts externos ni eval.
+- Los eventos navideños y horarios festivos deben confirmarse en las
+  fuentes oficiales.
+- Las fechas y reservas ausentes están documentadas en
+  INFORME_INCONSISTENCIAS.md.
+
+Antes de salir, confirma:
+  - Vuelos, hotel, tren, pasajeros y equipaje.
+  - Cena de Nochebuena y Navidad.
+  - Entradas del Capitolio, la Biblioteca del Congreso, el ferry, el AMNH y el mirador.
+  - Pasaportes, visados/ESTA y seguro.
+  - Presupuesto y forma de pago.
+  - Pronóstico 3–5 días antes.
+  - Respaldo JSON exportado.
+
+
+13. CRÉDITOS Y FUENTES
+----------------------
+
+Contenido construido a partir de:
+  - Plan familiar confirmado del viaje (20–30 de diciembre de 2026).
+  - Guía de Washington D. C. y guía de Nueva York.
+  - “Travel to USA” y “Travel to USA1”.
+  - Prompt maestro y notas de Pollinations del viaje.
+  - Archivos PWA originales.
+
+Fotografías e inspiración: documentos “Travel to USA”, optimizados a WebP
+para uso local. Enlaces y datos oficiales: Amtrak, NPS, Smithsonian,
+Open-Meteo, open.er-api.com, Pollinations, MTA/OMNY, Rockefeller Center,
+Statue City Cruises, Met, AMNH, 9/11 Memorial y Grand Central.
+
+Los informes técnicos incluidos explican la arquitectura, las pruebas,
+las contradicciones y las decisiones de adaptación.
+
+¡Buen viaje y Feliz Navidad!
