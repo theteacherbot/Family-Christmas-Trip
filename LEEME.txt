@@ -1,7 +1,7 @@
 FAMILY CHRISTMAS TRIP 2026 — GUÍA PWA FAMILIAR
 ===============================================
 
-Versión 3.1.1 · Washington D. C. (20–23 de diciembre), Amtrak (23) y Nueva York (23–30 de diciembre de 2026)
+Versión 3.2.0 · Washington D. C. (20–23 de diciembre), Amtrak (23) y Nueva York (23–30 de diciembre de 2026)
 
 Esta carpeta contiene una aplicación web progresiva (PWA) autocontenida. No necesita instalación, frameworks ni backend. Funciona en el navegador y puede instalarse en el móvil o el escritorio.
 
@@ -17,8 +17,12 @@ Esta carpeta contiene una aplicación web progresiva (PWA) autocontenida. No nec
 - icon-512.png                Icono 512 × 512.
 - icon-maskable-512.png       Icono adaptativo para Android.
 - apple-touch-icon.png        Icono para iOS.
-- assets/img/                 27 imágenes WebP optimizadas (documentos del viaje y Wikimedia Commons).
-- CREDITOS.txt                 Atribución y licencias de todas las fotografías.
+- assets/img/                 58 imágenes WebP optimizadas (~6,35 MB), en carpetas
+                              interfaz/, washington/, new-york/, vestuario/,
+                              accesorios/ y actividades/.
+- assets/data/ilustraciones.js  Configuración editable de la portada, los
+                              encabezados de capítulo y las galerías.
+- CREDITOS.md                 Atribución, licencias y notas de uso de las imágenes.
 - LEEME.txt                   Este archivo.
 - INFORME_AUDITORIA_TECNICA.md       Informe técnico de la entrega.
 - INFORME_INCONSISTENCIAS.md         Contradicciones y datos pendientes de confirmar.
@@ -41,6 +45,14 @@ No borres ni muevas los archivos entre sí: el manifest y el service worker usan
 - Asistente IA: chat con contexto del viaje usando tu propia clave de Pollinations (BYOP).
 - Datos y respaldo: exportar/importar JSON, estadísticas, privacidad y reinicio total.
 - PWA: instalación, atajos, aviso de conexión y uso offline de lo esencial.
+
+Diseño editorial (versión 3.2.0):
+  La app tiene un tratamiento de revista: portada con el Capitolio nevado y
+  un inserto del árbol del Rockefeller Center, capítulos numerados, reglas
+  doradas, fotografías enmarcadas, galerías y visor ampliado. Las imágenes
+  se adaptan a móvil, tablet y escritorio; el lookbook de vestuario pasa de
+  2 a 5 columnas según el ancho. La configuración de las imágenes está en
+  assets/data/ilustraciones.js y se puede editar sin tocar el HTML.
 
 
 3. CÓMO PROBARLA RÁPIDAMENTE
@@ -176,7 +188,7 @@ Provider/Key”).
 
 Dos formas de conectar:
 
-A. OAuth con Pollinations:
+A. O. Auth con Pollinations:
    1. Abre Asistente.
    2. Pulsa “Conectar con Pollinations”.
    3. Autoriza en la ventana de Pollinations.
@@ -235,8 +247,9 @@ Enlaces oficiales:
 
 La primera vez que abras la app con red, el service worker precarga:
   - El shell (index.html, manifest, iconos).
-  - Las 27 imágenes WebP, incluidas las fotos de referencia del itinerario.
-  - El contenido de las vistas.
+  - Las 58 imágenes WebP, incluidas las fotos de referencia del itinerario,
+    la portada y las galerías.
+  - El contenido de las vistas y la configuración de ilustraciones.
 
 Después, sin conexión:
   - La app abre desde la caché.
@@ -299,7 +312,7 @@ Los mapas no cargan:
 Si modificas index.html, CSS, JavaScript o imágenes:
 
 1. Cambia APP_VERSION en index.html y la versión visible en Datos.
-2. Cambia CACHE en sw.js (por ejemplo, ct26-v3.1.1 → ct26-v3.1.2).
+2. Cambia CACHE en sw.js (por ejemplo, ct26-v3.2.0 → ct26-v3.2.1).
 3. Revisa las listas SHELL e IMAGES del service worker si añades o
    eliminas archivos.
 4. Prueba de nuevo: instalación, offline, navegación, respaldo e IA.
@@ -323,6 +336,9 @@ que ya tienen la app instalada podrían seguir viendo el archivo viejo.
   solo archivo; no hay scripts externos ni eval.
 - Los eventos navideños y horarios festivos deben confirmarse en las
   fuentes oficiales.
+- Las imágenes son ilustrativas: algunas son referencias de estilo o
+  escenas genéricas de temporada y no garantizan el aspecto exacto de un
+  lugar, del vestuario o de los escaparates en las fechas del viaje.
 - Las fechas y reservas ausentes están documentadas en
   INFORME_INCONSISTENCIAS.md.
 
@@ -346,10 +362,12 @@ Contenido construido a partir de:
   - Prompt maestro y notas de Pollinations del viaje.
   - Archivos PWA originales.
 
-Fotografías e inspiración: documentos “Travel to USA”, optimizados a WebP
-para uso local. Enlaces y datos oficiales: Amtrak, NPS, Smithsonian,
-Open-Meteo, open.er-api.com, Pollinations, MTA/OMNY, Rockefeller Center,
-Statue City Cruises, Met, AMNH, 9/11 Memorial y Grand Central.
+Fotografías e inspiración: documentos “Travel to USA” y “Travel to USA1”,
+más las referencias visuales de la familia (referencia-interfaz-1 y
+referencia-interfaz-2), optimizadas a WebP para uso local. Enlaces y datos
+oficiales: Amtrak, NPS, Smithsonian, Open-Meteo, open.er-api.com,
+Pollinations, MTA/OMNY, Rockefeller Center, Statue City Cruises, Met, AMNH,
+9/11 Memorial y Grand Central.
 
 Los informes técnicos incluidos explican la arquitectura, las pruebas,
 las contradicciones y las decisiones de adaptación.

@@ -1,15 +1,15 @@
 # Informe de inconsistencias documentales — Family Christmas Trip 2026
 
 **Aplicación:** Family Christmas Trip 2026 (PWA familiar)
-**Versión de la app:** 3.1.1
-**Fecha del informe:** 9 de diciembre de 2026
+**Versión de la app:** 3.2.0
+**Fecha del informe:** 11 de diciembre de 2026
 **Plan de referencia:** información familiar confirmada para el viaje del 20 al 30 de diciembre de 2026.
 
 ---
 
 ## 1. Resumen de hallazgos
 
-La familia confirmó un plan que sustituye las fechas y el orden de las guías anteriores. Las contradicciones que quedaban abiertas en la versión 3.0.2 se cierran con ese plan: Washington del 20 al 23, tren Amtrak el 23 de 1:25 p. m. a 4:50 p. m., Nueva York del 23 al 30 y regreso a Medellín en la madrugada del 30.
+La familia confirmó un plan que sustituye las fechas y el orden de las guías anteriores. Las contradicciones que quedaban abiertas en la versión 3.0.2 se cierran con ese plan: Washington del 20 al 23, tren Amtrak el 23 de 1:25 p. m. a 4:50 p. m., Nueva York del 23 al 30 y regreso a Medellín en la madrugada del 30. La versión **3.2.0** no modifica fechas, reservas ni datos: solo incorpora el rediseño editorial y las nuevas imágenes, con sus pies y etiquetas ajustados.
 
 | ID | Tema | Estado | Resolución aplicada |
 |---|---|---|---|
@@ -181,10 +181,26 @@ La tabla original 20–29 se conserva en un bloque desplegable para trazabilidad
 | Comidas en apartamentos | Plan familiar | Desayunos, varias cenas y el 25 en casa; cena especial el 24. |
 | Tabla de vestuario 20–30 | Plan familiar + documento de ella | Se adapta la inspiración a las jornadas reales. |
 | Sin horarios de vuelo ni direcciones inventadas | Regla del proyecto | Los datos ausentes se dejan como campos editables. |
+| Imágenes ilustrativas y referencias de estilo | Documentos familiares y referencias visuales | Se presentan como ilustración, no como prueba documental del lugar o del vestuario exacto. |
 
 ---
 
-## 8. Conclusión
+## 8. Nota sobre las imágenes de la versión 3.2.0
+
+El rediseño editorial añade 31 imágenes WebP nuevas a las 27 existentes (58 en total). Provienen de los documentos familiares `Travel to USA.docx` y `Travel to USA1.docx` y de las dos referencias visuales de la familia (`referencia-interfaz-1` y `referencia-interfaz-2`), optimizadas para uso offline. No se descargaron imágenes nuevas de internet para esta versión.
+
+Criterios aplicados:
+
+- Cada imagen se asignó a la sección o galería cuyo contenido representa; cuando la correspondencia no era clara, se corrigió la etiqueta, el pie o el texto alternativo.
+- Las imágenes de vestuario y accesorios son inspiración de estilo, no reconstrucciones del conjunto exacto de cada jornada.
+- `look-lluvia` es una referencia editorial ajena a Nueva York y `pista-hielo` es una pista genérica de temporada; ambas se presentan como tales.
+- No se duplicaron imágenes para rellenar espacios y se retiró el neceser repetido de una galería.
+- No se alteraron textos, fechas, reservas ni datos funcionales; solo pies de foto, etiquetas y textos alternativos de las imágenes.
+- Todas las rutas son locales y están en la caché de la PWA; no hay enlaces externos de imagen.
+
+---
+
+## 9. Conclusión
 
 Las contradicciones de fechas y tren que afectaban a la versión anterior quedan cerradas por el plan familiar: **Washington 20–23, tren el 23 y Nueva York 23–30, con regreso el 30**. La app ya refleja ese orden en el itinerario, los mapas, el tren, la tabla de vestuario, la impresión y el asistente.
 

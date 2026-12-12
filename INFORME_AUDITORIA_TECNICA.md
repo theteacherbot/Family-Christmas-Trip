@@ -1,9 +1,9 @@
 # Informe de auditoría técnica — Family Christmas Trip 2026
 
 **Aplicación:** Family Christmas Trip 2026 (PWA familiar)
-**Versión entregada:** 3.1.1
-**Fecha del informe:** 9 de diciembre de 2026
-**Ámbito:** auditoría, rediseño, implementación y pruebas de la guía de viaje Washington D. C. (20–23 de diciembre), Amtrak (23 de diciembre) y Nueva York (23–30 de diciembre de 2026), con regreso a Medellín el 30.
+**Versión entregada:** 3.2.0
+**Fecha del informe:** 11 de diciembre de 2026
+**Ámbito:** auditoría, rediseño editorial, implementación y pruebas de la guía de viaje Washington D. C. (20–23 de diciembre), Amtrak (23 de diciembre) y Nueva York (23–30 de diciembre de 2026), con regreso a Medellín el 30.
 **Estado:** entrega funcional, probada en navegador de escritorio y en anchos móviles. Sin errores de consola en la carga y navegación normal.
 
 ---
@@ -23,9 +23,10 @@ Resultados principales:
 - **Asistente IA BYOP**: sin clave embebida, OAuth/PKCE opcional o clave `sk_...` manual, validación, reintento y mensajes de error claros.
 - **Respaldo JSON** de exportación e importación validada, sin incluir la clave de Pollinations.
 - **PWA instalable** y con funcionamiento offline del shell y de las vistas principales.
+- **Rediseño editorial 3.2.0**: portada con Capitolio y Rockefeller, capítulos numerados, galerías, visor ampliado y 58 imágenes WebP locales organizadas por tema.
 - **Lighthouse:** 100/100/100 en Accesibilidad, Buenas prácticas y SEO en la auditoría local. La puntuación de Rendimiento depende del equipo, la red y la extensión con la que se ejecute; no se declara aquí una cifra que no se haya medido de forma reproducible.
 
-No se inventaron fechas, horarios, reservas, precios, coordenadas ni datos personales. Las contradicciones documentales se trasladaron al informe `INFORME_INCONSISTENCIAS.md`, y la app deja como campos editables los datos que dependen de reservas reales.
+No se inventaron fechas, horarios, reservas, precios, coordenadas ni datos personales. Tampoco se alteraron los textos ni los datos funcionales con motivo del rediseño: solo se ajustaron pies de foto, etiquetas y textos alternativos de las nuevas imágenes. Las contradicciones documentales se trasladaron al informe `INFORME_INCONSISTENCIAS.md`, y la app deja como campos editables los datos que dependen de reservas reales.
 
 ---
 
@@ -69,14 +70,15 @@ Aplicación web progresiva de una sola página, con navegación por vistas y ren
 
 | Archivo | Tamaño aproximado | Función |
 |---|---:|---|
-| `index.html` | 305 KB / 4.567 líneas | Interfaz, estilos, datos, lógica, persistencia, IA y PWA. |
+| `index.html` | 367 KB / 6.420 líneas | Interfaz, estilos editoriales, datos, lógica, persistencia, IA y PWA. |
 | `manifest.webmanifest` | 2,0 KB | Nombre, colores, iconos, atajos y modo `standalone`. |
-| `sw.js` | 4,4 KB | Precarga del shell, estrategia de navegación y caché de estáticos. |
+| `sw.js` | 5,8 KB | Precarga del shell, estrategia de navegación y caché de estáticos. |
 | `icon.svg` | 0,5 KB | Icono vectorial. |
 | `icon-192.png`, `icon-512.png` | 1,9 / 5,7 KB | Iconos estándar. |
 | `icon-maskable-512.png` | 25 KB | Icono maskable con zona segura. |
 | `apple-touch-icon.png` | 1,7 KB | Icono para iOS. |
-| `assets/img/*.webp` | 33 archivos / ~1,0 MB | Fotografías e inspiración extraídas y optimizadas. |
+| `assets/img/**/*.webp` | 58 archivos / ~6,35 MB | Portada, encabezados, galerías y fotografías de referencia. |
+| `assets/data/ilustraciones.js` | 6,9 KB | Configuración editable `window.CONTENT_IMAGES` de portada, secciones y galerías. |
 | `LEEME.txt` | — | Instrucciones de uso, publicación, respaldo y limitaciones. |
 | `INFORME_AUDITORIA_TECNICA.md` | — | Este informe. |
 | `INFORME_INCONSISTENCIAS.md` | — | Contradicciones y datos pendientes de confirmación. |
@@ -95,8 +97,14 @@ La interfaz usa `hidden` y atributos ARIA para cambiar de vista, sin recargar la
 
 ### 3.4 Diseño visual
 
-- Paleta nocturna: azul marino/petróleo, dorado champán, crema y vino contenido.
-- Tipografía y espaciado consistentes, tarjetas, bordes suaves y profundidad moderada.
+- Paleta nocturna: azul marino/petróleo, azul hielo, dorado champán, crema y vino contenido.
+- Lenguaje editorial: numeración de capítulo, reglas finas doradas, titulares de revista y fotografías enmarcadas.
+- **Portada 3.2.0**: Capitolio nevado como fondo, inserto del árbol del Rockefeller Center, cuenta atrás y llamada a la acción.
+- **Encabezados de capítulo** con imagen a un lado en escritorio y debajo en móvil; pies de foto breves y textos alternativos descriptivos.
+- **Galerías**: tira de Inicio, looks de vestuario, cápsulas, accesorios, puntos fotográficos, interior de la maleta y dúos de reservas.
+- **Lookbook responsive**: 5 columnas en escritorio, 3 en tablet y 2 en móvil, con proporción estable y `object-fit: cover`.
+- **Visor ampliado (lightbox)** para portada, encabezados y galerías, con cierre por Escape y foco devuelto al control.
+- **Configuración editable** en `assets/data/ilustraciones.js` (`window.CONTENT_IMAGES`); el HTML conserva `data-illustration` y `applyIllustrations()` como respaldo.
 - Modo `prefers-reduced-motion` para reducir animaciones.
 - Estilos de impresión para ocultar controles y facilitar una copia en papel.
 - Enlace “Saltar al contenido”, landmarks, foco visible y etiquetas accesibles.
@@ -193,8 +201,9 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 
 ### 6.2 Service worker
 
-- Caché versionada: **`ct26-v3.1.1`**.
-- Precarga del shell (HTML, manifest, iconos) y de las 27 imágenes WebP realmente referenciadas por la interfaz.
+- Caché versionada: **`ct26-v3.2.0`**.
+- Precarga del shell (HTML, manifest, iconos), de la configuración de ilustraciones y de las 58 imágenes WebP referenciadas por la interfaz.
+- La caché queda con **67 entradas** (shell, configuración e imágenes) tras la instalación.
 - Navegación: **network-first** con respaldo en caché; también responde con el shell ante un error 5xx del servidor o proxy.
 - Estáticos: **stale-while-revalidate**.
 - Las peticiones a otros orígenes (APIs y Google Maps) no se interceptan ni se cachean con el shell.
@@ -205,7 +214,7 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 
 1. Se cargó la app con el servidor local y se esperó a que el SW tomara el control y llenara la caché.
 2. Se detuvo el servidor (`127.0.0.1:8765`) y se comprobó que la URL ya no respondía.
-3. Se recargó la app: el shell y el itinerario cargaron desde caché con las 11 jornadas, 77 actividades, 10 experiencias y las 31 imágenes del DOM visibles o decodificadas, **sin errores de consola**. La caché contenía 35 entradas (8 del shell y 27 imágenes).
+3. Se recargó la app: el shell y el itinerario cargaron desde caché con las 11 jornadas, 77 actividades, 10 experiencias y los 65 elementos `<img>` visibles o decodificados, **sin errores de consola**. La caché contenía **67 entradas** (shell, configuración y 58 imágenes).
 4. El indicador de conectividad refleja `navigator.onLine`: muestra “Sin conexión” cuando el dispositivo pierde la red. En esta prueba solo se detuvo el servidor local, así que el equipo seguía en línea y el indicador permaneció en “En línea”; la carga desde caché se confirmó por la respuesta del service worker.
 5. Clima y tasa muestran el último dato guardado o un aviso; el asistente y los mapas informan de que requieren red.
 6. Al restablecer el servidor y recargar, la app volvió a actualizar los datos y el SW quedó registrado de nuevo como `/sw.js`.
@@ -280,34 +289,43 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 - Etiquetas explícitas en formularios; `aria-live` para cuenta atrás, clima, chat y toasts; `aria-selected` en pestañas; `role="dialog"` y `aria-modal` en modales.
 - Contraste revisado y objetivos táctiles ampliados en el pie y controles pequeños.
 - `prefers-reduced-motion` respetado; el canvas decorativo de nieve no se inicia con movimiento reducido.
-- Resultado Lighthouse local: **Accesibilidad 100**, **Buenas prácticas 100**, **SEO 100**.
+- Resultado Lighthouse local (Inicio, 11 de diciembre de 2026): **Accesibilidad 100**, **Buenas prácticas 100**, **SEO 100**.
 
 ### 9.2 Responsive
 
-Se probaron anchos de **375 px, 390 px y 768 px**, además de escritorio:
+Se probaron anchos de **390 px, 614 px, 768 px, 1024 px y 1440 px**, además de escritorio:
 
 - Sin desbordamiento horizontal.
 - Menú lateral abre y cierra correctamente; se cierra al elegir una vista y con Escape.
 - Tarjetas, tablas y listas se apilan; las tablas anchas tienen contenedor con desplazamiento.
 - Formularios y botones siguen siendo utilizables con una mano.
 - El diario pasa de dos columnas a una; las fotos mantienen proporción.
+- **Portada**: dos columnas en escritorio; en móvil el texto se superpone con un degradado que mantiene visible el Capitolio.
+- **Lookbook**: 5 columnas a 1440 px, 3 en tablet y 2 en móvil (390 px), con tarjetas de proporción 4:5.
+- **Galerías**: rejilla 2×2 en móvil y cuatro columnas en escritorio; los dúos de reservas pasan a una columna con altura uniforme de 300 px.
+- La tira editorial de Inicio mantiene cuatro figuras de 250 px en escritorio y una columna en móvil.
 
-Verificación final en iframe (anchos efectivos 375 px y 753 px, equivalentes a 375 y 768 con barra de desplazamiento): las 11 vistas se abrieron sin desbordamiento horizontal, sin imágenes rotas y con los conteos esperados (4 fotos en la tira de Inicio, 11 jornadas, 77 actividades, 10 experiencias). Se corrigieron dos desbordamientos detectados en esta pasada: la rejilla de zonas de Mapas y la tabla de clima en pantallas estrechas, con columnas adaptativas y desplazamiento interno de la tabla.
+Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, sin imágenes rotas y con los conteos esperados (4 fotos en la tira de Inicio, 11 jornadas, 77 actividades, 10 experiencias). Se corrigieron dos desbordamientos detectados en una pasada anterior: la rejilla de zonas de Mapas y la tabla de clima en pantallas estrechas. El verificador temporal de anchos (`_preview-desktop.html`) se eliminó antes de la entrega.
 
 ### 9.3 Rendimiento
 
 - Sin frameworks ni librerías externas.
-- Imágenes locales en WebP, con `loading="lazy"` en las imágenes no críticas.
+- Imágenes locales en WebP, con `loading="lazy"` en las imágenes no críticas y dimensiones `width`/`height` en las 65 etiquetas `<img>` para reservar espacio.
+- Las imágenes más pesadas se recompilaron a WebP de menor resolución: portada del Rockefeller (1400 px, 341 KB), look de lluvia (900 px, 303 KB), escaparate (1000 px, 230 KB), portada del Capitolio (1600 px, 216 KB), look de llegada (900 px, 197 KB), Brooklyn nevado (900 px, 188 KB), Central Park nevado (1200 px, 178 KB) y National Mall nevado (1200 px, 119 KB).
+- Total de imágenes: **58 archivos, ~6,35 MB**. El look de vestuario elegante se recortó para retirar una insignia de interfaz incrustada.
 - Renderizado bajo demanda por vista y listas acotadas.
 - Service worker con precarga y actualización en segundo plano.
 - El coste principal son las fotografías del diario, que se comprimen antes de guardarse.
 
 ### 9.4 Fotografías y créditos
 
-- Cada jornada del itinerario muestra una fotografía de referencia —salvo el 30, que es el regreso y no necesita una imagen de lugar— con pie, crédito y la etiqueta «Imagen de referencia».
+- **58 imágenes WebP locales** (~6,35 MB), organizadas en `interfaz/`, `washington/`, `new-york/`, `vestuario/`, `accesorios/` y `actividades/`, además de los archivos heredados de nivel superior.
+- **11 claves `data-illustration`** (portada principal, inserto y nueve encabezados de sección) resuelven contra `window.CONTENT_IMAGES` con la misma ruta y el mismo texto alternativo.
+- Cada jornada del itinerario muestra una fotografía de referencia —salvo el 30, que es el regreso— con pie y la etiqueta «Imagen de referencia».
 - Las fotos de experiencias corresponden al lugar real (Capitolio, Library of Congress, Estatua de la Libertad, AMNH, vista de Top of the Rock, National Christmas Tree, Rockefeller Center y Grand Central) o se sustituyen por un marcador cuando no existe una imagen fiable (9/11 Memorial).
-- Las imágenes de inspiración de vestuario se identifican como referencias de estilo, no como reconstrucciones exactas del conjunto diario.
-- Las 27 imágenes WebP están optimizadas y precargadas; la atribución, licencia y enlace de origen de cada fotografía externa figura en `CREDITOS.txt`. Se eliminaron cuatro imágenes que dejaron de usarse con el nuevo itinerario para no precargar archivos huérfanos.
+- Las imágenes de inspiración de vestuario se identifican como referencias de estilo, no como reconstrucciones exactas del conjunto diario. `look-lluvia` es una referencia editorial ajena a Nueva York y `pista-hielo` es una pista genérica de temporada; ambas se presentan como tales.
+- **Verificación técnica:** 65 elementos `<img>`, 0 rutas rotas, 0 imágenes sin texto alternativo y todas con `width`/`height`. La correspondencia imagen-título se revisó visualmente y se corrigieron pies y etiquetas que no coincidían (bolso, esenciales, puntos fotográficos, Brooklyn, nieve y kit tecnológico).
+- La atribución, licencia y enlace de origen de cada fotografía externa figura en `CREDITOS.md`. No se usan enlaces externos de imagen: todo se sirve desde el propio dominio y funciona offline.
 
 ---
 
@@ -323,12 +341,14 @@ Verificación final en iframe (anchos efectivos 375 px y 753 px, equivalentes a 
 | 6 | El diario guarda y elimina recuerdos | **OK** | Alta con fotos, recarga, edición, lightbox y borrado con confirmación. |
 | 7 | Mapas y enlaces funcionan | **OK** | Cambio de zona, iframe de Google Maps y enlaces de búsqueda/ruta; enlaces oficiales con `noopener`. |
 | 8 | El asistente gestiona errores de API | **OK** | Sin clave, clave inválida (401), error de red, reintento y cancelación/error de OAuth. |
-| 9 | El diseño funciona en móvil y escritorio | **OK** | 375/390/768 px y escritorio; 11 vistas sin overflow tras corregir Mapas y Clima; menú y formularios operativos. |
+| 9 | El diseño funciona en móvil y escritorio | **OK** | 390/614/768/1024/1440 px; 11 vistas sin overflow; lookbook 5/3/2 columnas; galerías 4/2; menú y formularios operativos. |
 | 10 | La PWA puede instalarse | **OK** | Manifest válido, iconos, `start_url`, `scope`, SW y contexto seguro; prompt de instalación disponible. |
 | 11 | Los datos sobreviven a una recarga | **OK** | Itinerario, notas, tren, listas, experiencias, presupuesto, tasa, clima, modelo y diario. |
 | 12 | Las funciones offline esenciales operan | **OK** | Shell y vistas desde caché con el servidor detenido; avisos en funciones que requieren red. |
 | 13 | Toda la información del plan familiar fue incorporada | **OK con salvedades** | Itinerario 20–30, tren del 23, alojamientos y reservas pendientes incorporados; hora del vuelo, dirección exacta y números de reserva siguen pendientes y se documentan en `INFORME_INCONSISTENCIAS.md`. |
-| 14 | Las fotografías corresponden a los lugares y están acreditadas | **OK** | 10 fotos de jornada, 9 imágenes de experiencias (una con marcador), 4 de inspiración; atribuciones y licencias en `CREDITOS.txt`; 27/27 imágenes referenciadas, precargadas y sin archivos huérfanos. |
+| 14 | Las fotografías corresponden a los lugares y están acreditadas | **OK** | 58 imágenes WebP, 65 elementos `<img>`, 0 rutas rotas, 0 sin alt y todas con dimensiones; 11 claves de ilustración resueltas; atribuciones y notas en `CREDITOS.md`. |
+| 15 | Las galerías y el visor ampliado funcionan | **OK** | Apertura desde portada, encabezados y galerías; foco en el botón de cierre; Escape cierra; sin errores de consola. |
+| 16 | Las imágenes nuevas cargan sin conexión | **OK** | Las 58 imágenes y `ilustraciones.js` están en la caché `ct26-v3.2.0`; carga desde caché verificada. |
 
 ### 10.1 Pruebas adicionales
 
@@ -340,6 +360,11 @@ Verificación final en iframe (anchos efectivos 375 px y 753 px, equivalentes a 
 - Instalación y apertura en modo `standalone`.
 - Revisión de enlaces internos `#itinerario`, `#tren`, `#maletas`, `#diario`, etc.
 - Revisión de recursos: todas las imágenes referenciadas existen en `assets/img/` y están en la precarga del SW.
+- Verificación de las 58 imágenes con `naturalWidth > 0` tras forzar su decodificación.
+- Comprobación de las 11 claves `data-illustration` contra `window.CONTENT_IMAGES` (ruta y alt coincidentes).
+- Prueba del visor ampliado desde la portada y desde una galería, cierre con Escape y retorno de foco.
+- Comprobación de que marcar y desmarcar una actividad del itinerario deja `localStorage` sin diferencias.
+- Comprobación de que la caché `ct26-v3.2.0` contiene la portada, la configuración y las 58 imágenes.
 
 ---
 
@@ -360,6 +385,15 @@ Verificación final en iframe (anchos efectivos 375 px y 753 px, equivalentes a 
 | El asistente no tenía un flujo claro de clave ni de errores. | Se añadieron OAuth/PKCE, clave manual, validación, estados de carga, error y reintento. |
 | La app anterior no era una PWA completa ni tenía respaldo. | Se reescribieron manifest, SW, iconos, exportación/importación y reinicio. |
 | Varias fotos de experiencias y de vestuario no representaban el lugar o la persona indicada. | Se sustituyeron por imágenes correctas (Wikimedia Commons/Unsplash CC0 o dominio público), se etiquetaron como referencias y se documentaron créditos y licencias. |
+| La interfaz anterior era funcional pero no tenía un lenguaje visual de revista. | Se rediseñaron portada, encabezados, galerías y visor ampliado con paleta nocturna y composición editorial, sin alterar datos ni funciones. |
+| Algunas imágenes nuevas no coincidían con su título o su pie (bolso, organizador, puntos fotográficos, Brooklyn, nieve y kit tecnológico). | Se revisaron visualmente y se corrigieron ruta, etiqueta, pie y texto alternativo para que cada imagen correspondiera a su contenido. |
+| Las galerías y el lookbook tenían alturas fijas que recortaban los pies de foto. | Se pasó a `height:auto` con proporción estable (`aspect-ratio`) y se ajustaron las alturas de la tira, los dúos y las tarjetas. |
+| El lookbook mostraba una quinta tarjeta en una fila suelta en escritorio. | Se fijó en 5 columnas en escritorio, 3 en tablet y 2 en móvil. |
+| La imagen de Bethesda (otoño) no encajaba en la tira navideña de Inicio y el neceser se repetía en dos galerías. | Se sustituyó Bethesda por CityCenterDC y el neceser duplicado por el conjunto de accesorios beige. |
+| El look elegante conservaba una insignia «3/3» incrustada en la imagen original. | Se recortó la franja superior y se reoptimizó a WebP. |
+| Varias imágenes eran demasiado pesadas para una PWA móvil. | Se recompilaron a menor resolución y calidad controlada; el total quedó en ~6,35 MB. |
+| En móvil la portada ocultaba el Capitolio detrás del texto. | Se ajustó el degradado y la textura del titular en anchos ≤560 px. |
+| El verificador temporal de anchos de escritorio seguía en la carpeta. | Se eliminó `_preview-desktop.html` antes de la entrega. |
 
 ---
 
@@ -406,7 +440,7 @@ Las rutas del manifest y del SW son relativas (`./`), por lo que funcionan en la
 Al modificar HTML, CSS, JS o imágenes:
 
 1. Cambiar `APP_VERSION` en `index.html` y la versión visible en Datos.
-2. Cambiar `CACHE` en `sw.js` (`ct26-v3.1.1` → nueva versión).
+2. Cambiar `CACHE` en `sw.js` (`ct26-v3.2.0` → nueva versión).
 3. Revisar la lista `SHELL`/`IMAGES` si se añaden o eliminan recursos.
 4. Volver a probar instalación, offline y actualización.
 5. Exportar un respaldo antes de cambiar datos de usuario.
@@ -415,4 +449,4 @@ Al modificar HTML, CSS, JS o imágenes:
 
 ## 14. Conclusión
 
-La entrega cumple el objetivo funcional: una guía de viaje premium, instalable, utilizable sin conexión para lo esencial, con itinerario de 11 jornadas, mapas, tren, clima, equipaje, reservas, presupuesto, diario y asistente BYOP. Las funciones críticas fueron probadas y las limitaciones se declaran de forma explícita. Las fechas y el tren quedaron alineados con el plan familiar confirmado; la hora del vuelo, las direcciones exactas y los números de reserva siguen pendientes y quedan registrados en `INFORME_INCONSISTENCIAS.md` para que la familia los complete antes de salir.
+La entrega cumple el objetivo funcional: una guía de viaje premium, instalable, utilizable sin conexión para lo esencial, con itinerario de 11 jornadas, mapas, tren, clima, equipaje, reservas, presupuesto, diario y asistente BYOP. La versión **3.2.0** añade un rediseño editorial con portada, capítulos, galerías y visor ampliado, apoyado en 58 imágenes WebP locales y una configuración editable, sin alterar los textos ni los datos del viaje. Las funciones críticas fueron probadas y las limitaciones se declaran de forma explícita. Las fechas y el tren quedaron alineados con el plan familiar confirmado; la hora del vuelo, las direcciones exactas y los números de reserva siguen pendientes y quedan registrados en `INFORME_INCONSISTENCIAS.md` para que la familia los complete antes de salir.

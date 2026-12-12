@@ -678,6 +678,165 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .photo-count{position:absolute;right:6px;bottom:6px;background:rgba(4,18,29,.82);border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;font-size:9.5px;color:var(--cream)}
 @media (max-width:640px){.inspo-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* =========================================================================
+   SISTEMA EDITORIAL 3.2 — portada de revista, capítulos ilustrados y galerías
+   ========================================================================= */
+:root{
+  --ink:#03111b;
+  --panel:#082436;
+  --panel-2:#0a2d42;
+  --paper-soft:#f4ead8;
+  --rule:rgba(240,210,154,.28);
+  --rule-strong:rgba(240,210,154,.52);
+  --radius:16px;
+  --radius-sm:12px;
+  --radius-xs:8px;
+}
+body{
+  background:
+    radial-gradient(1200px 760px at 84% -10%,rgba(24,92,120,.40),transparent 62%),
+    radial-gradient(900px 620px at -8% 18%,rgba(147,51,66,.16),transparent 62%),
+    radial-gradient(760px 540px at 58% 110%,rgba(216,180,111,.09),transparent 70%),
+    linear-gradient(180deg,#03111b 0%,#061826 46%,#04121c 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px) 0 0/128px 128px,
+    linear-gradient(0deg,rgba(255,255,255,.012) 1px,transparent 1px) 0 0/128px 128px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 18%,#000 0%,transparent 72%);
+}
+h1,h2,h3,h4{text-wrap:balance}
+.hero h1{text-wrap:balance}
+.card{border-radius:var(--radius);border-color:rgba(255,255,255,.085);background:linear-gradient(160deg,rgba(12,44,62,.94),rgba(5,24,38,.975))}
+.card.soft{background:linear-gradient(160deg,rgba(10,38,55,.84),rgba(5,22,35,.96))}
+.card.gold{box-shadow:inset 0 1px 0 rgba(240,210,154,.12),var(--shadow-sm)}
+.stat{border-radius:12px}
+.notice{border-radius:0 8px 8px 0}
+.btn{border-radius:9px}
+.tag,.pill,.chip{border-radius:4px}
+.eyebrow{letter-spacing:.24em}
+.section-head h2,.hero h1{letter-spacing:-.026em}
+
+/* Portada editorial */
+.editorial-hero{min-height:640px;border-radius:22px;border-color:var(--rule);box-shadow:0 34px 90px rgba(0,0,0,.48)}
+.editorial-hero .hero-media img{object-position:center 42%;filter:saturate(.94) contrast(1.03)}
+.editorial-hero::before{background:linear-gradient(90deg,rgba(3,17,27,.975) 0%,rgba(3,17,27,.86) 40%,rgba(3,17,27,.30) 68%,rgba(3,17,27,.68) 100%),linear-gradient(0deg,rgba(3,17,27,.96),rgba(3,17,27,.05) 62%)}
+.editorial-hero::after{content:"";position:absolute;inset:13px;border:1px solid rgba(240,210,154,.20);border-radius:15px;pointer-events:none;z-index:1}
+.editorial-hero .hero-inner{position:relative;z-index:2;grid-template-columns:minmax(0,1.12fr) minmax(310px,.78fr);gap:clamp(24px,4vw,54px);align-items:stretch}
+.hero-aside{display:flex;flex-direction:column;gap:14px;justify-content:flex-end;min-width:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:10px}
+.hero-kicker::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-rule{height:1px;max-width:230px;margin:18px 0 16px;background:linear-gradient(90deg,var(--gold),rgba(216,180,111,.08))}
+.hero-postcard{margin:0;position:relative;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--ink);box-shadow:0 26px 60px rgba(0,0,0,.46)}
+.hero-postcard .media-zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;position:relative}
+.hero-postcard img{width:100%;height:clamp(190px,24vw,280px);object-fit:cover;object-position:center 55%;transition:transform .8s var(--ease)}
+.hero-postcard:hover img{transform:scale(1.035)}
+.hero-postcard figcaption{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(0deg,rgba(3,17,27,.94),transparent);display:flex;flex-direction:column;gap:2px;z-index:2;pointer-events:none}
+.hero-postcard figcaption b{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold-2);font-family:var(--sans)}
+.hero-postcard figcaption span{font-size:10.5px;color:#d5e2e7;line-height:1.4}
+.hero-postcard .postcard-number{position:absolute;left:10px;top:10px;z-index:2;background:rgba(3,17,27,.72);border:1px solid var(--rule);border-radius:2px;padding:2px 7px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);backdrop-filter:blur(6px)}
+.countdown-card{border-radius:10px;background:rgba(4,21,34,.78);border-color:var(--rule);box-shadow:0 22px 55px rgba(0,0,0,.34)}
+.countdown div{border-radius:5px;background:rgba(255,255,255,.035)}
+.hero-photo-credit{right:20px;bottom:14px}
+.media-zoom{position:relative}
+.look-card .media-zoom,.gallery-4 .media-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;overflow:hidden}
+.editorial-duo .media-zoom{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;overflow:hidden}
+.look-card .media-zoom img,.gallery-4 .media-zoom img,.editorial-duo .media-zoom img{display:block}
+.media-zoom::after{content:"⤢";position:absolute;right:10px;top:10px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(3,17,27,.78);border:1px solid var(--rule);color:var(--gold-2);font-size:13px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;z-index:3;pointer-events:none}
+.media-zoom:hover::after,.media-zoom:focus-visible::after{opacity:1;transform:none}
+
+/* Capítulos con imagen junto al título */
+.section-head.with-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:clamp(20px,3vw,42px);align-items:end;position:relative;padding-top:14px;margin:4px 0 24px;flex-wrap:nowrap}
+.section-head.with-media::before{content:attr(data-chapter);position:absolute;left:-3px;top:-30px;font-family:var(--serif);font-size:clamp(56px,7vw,88px);line-height:1;color:rgba(240,210,154,.085);pointer-events:none;letter-spacing:-.04em}
+.section-head-copy{position:relative;z-index:1;max-width:730px;min-width:0}
+.section-head-copy .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.section-head.with-media h2{max-width:15ch}
+.section-head.with-media .sub{max-width:640px;font-size:13.5px}
+.section-media{margin:0;position:relative;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--ink);box-shadow:0 22px 55px rgba(0,0,0,.32)}
+.section-media .media-zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;position:relative;overflow:hidden}
+.section-media img{width:100%;height:clamp(220px,25vw,300px);object-fit:cover;transition:transform .75s var(--ease)}
+.section-media:hover img{transform:scale(1.035)}
+.section-media figcaption{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(0deg,rgba(3,17,27,.94),transparent);display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:9.5px;color:#d7e3e7;line-height:1.4;z-index:2;pointer-events:none}
+.section-media figcaption b{color:var(--gold-2);font-weight:800;font-size:8.5px;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap}
+.section-media .frame-tag{position:absolute;left:10px;top:10px;z-index:2;background:rgba(3,17,27,.76);border:1px solid var(--rule);border-radius:2px;padding:3px 7px;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);backdrop-filter:blur(6px)}
+
+/* Galerías editoriales */
+.editorial-section{margin-top:20px}
+.editorial-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 13px;border-bottom:1px solid var(--rule);padding-bottom:11px}
+.editorial-heading h3{font-size:clamp(21px,2.6vw,28px);margin:0}
+.editorial-heading p{margin:0;max-width:540px;font-size:11.5px;color:var(--muted);text-align:right;line-height:1.5}
+.lookbook{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.look-card{margin:0;position:relative;border:1px solid var(--line-soft);border-radius:5px;overflow:hidden;background:#061b29;min-width:0}
+.look-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .65s var(--ease)}
+.look-card:hover img{transform:scale(1.045)}
+.look-card figcaption{position:absolute;inset:auto 0 0 0;padding:32px 11px 10px;background:linear-gradient(0deg,rgba(3,17,27,.95),rgba(3,17,27,.08));display:flex;flex-direction:column;gap:2px;z-index:2}
+.look-card figcaption b{font-size:12.5px;color:var(--cream);font-family:var(--sans);font-weight:750;line-height:1.3}
+.look-card figcaption span{font-size:10px;color:#b9c9d1;line-height:1.42}
+.look-card .look-num{position:absolute;left:9px;top:9px;z-index:2;font-family:var(--serif);font-size:11px;color:var(--gold-2);border:1px solid var(--rule);background:rgba(3,17,27,.62);padding:1px 6px;border-radius:2px}
+.gallery-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gallery-4 figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line-soft);border-radius:4px;background:#061b29;min-width:0}
+.gallery-4 img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .65s var(--ease)}
+.gallery-4 figure:hover img{transform:scale(1.045)}
+.gallery-4 figcaption{position:absolute;inset:auto 0 0 0;padding:28px 10px 8px;background:linear-gradient(0deg,rgba(3,17,27,.94),transparent);font-size:10px;color:#d6e1e5;line-height:1.4;z-index:2}
+.gallery-4 .gallery-label{position:absolute;left:8px;top:8px;z-index:2;background:rgba(3,17,27,.72);border:1px solid var(--rule);border-radius:2px;padding:2px 6px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+.editorial-duo{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-top:18px}
+.editorial-duo figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:4px;background:#061b29;min-height:240px}
+.editorial-duo img{width:100%;height:100%;min-height:240px;object-fit:cover}
+.editorial-duo figcaption{position:absolute;inset:auto 0 0 0;padding:34px 14px 11px;background:linear-gradient(0deg,rgba(3,17,27,.94),transparent);font-size:10.5px;color:#dbe6ea;line-height:1.45;z-index:2}
+.editorial-duo figcaption b{display:block;color:var(--gold-2);font-size:8.5px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:3px}
+.editorial-strip{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:10px;margin-top:18px}
+.editorial-strip figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line-soft);border-radius:4px;height:250px;background:#061b29}
+.editorial-strip img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease)}
+.editorial-strip figure:hover img{transform:scale(1.04)}
+.editorial-strip figcaption{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(0deg,rgba(3,17,27,.94),transparent);font-size:10px;color:#e3ecef;line-height:1.4;letter-spacing:.03em;z-index:2}
+.editorial-strip figcaption b{display:block;font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-2);margin-bottom:2px}
+.gallery-note{font-size:10.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+
+@media (max-width:1080px){
+  .editorial-hero{min-height:0}
+  .editorial-hero .hero-inner{grid-template-columns:1fr;align-items:start}
+  .hero-aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:12px}
+  .hero-postcard img{height:230px}
+  .section-head.with-media{grid-template-columns:1fr;align-items:start;gap:18px}
+  .section-media{max-width:640px}
+  .section-media img{height:clamp(210px,32vw,300px)}
+  .lookbook{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .editorial-strip{grid-template-columns:1.35fr 1fr 1fr}
+  .editorial-strip figure{height:220px}
+  .editorial-strip figure:last-child{grid-column:2/-1}
+}
+@media (max-width:820px){
+  .hero-aside{grid-template-columns:1fr}
+  .hero-postcard img{height:220px}
+  .lookbook{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editorial-strip{grid-template-columns:1fr 1fr}
+  .editorial-strip figure:last-child{grid-column:auto}
+  .editorial-duo{grid-template-columns:1fr}
+  .editorial-duo figure{height:300px;min-height:0}
+  .editorial-duo img{height:100%;min-height:0}
+}
+@media (max-width:560px){
+  .editorial-hero::before{background:linear-gradient(180deg,rgba(3,17,27,.82) 0%,rgba(3,17,27,.56) 34%,rgba(3,17,27,.80) 62%,rgba(3,17,27,.97) 100%)}
+  .editorial-hero .hero-copy{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .editorial-hero .hero-inner{padding:24px 18px 20px}
+  .editorial-hero::after{inset:8px;border-radius:16px}
+  .section-head.with-media::before{font-size:54px;top:-18px}
+  .section-head.with-media h2{max-width:none}
+  .section-media figcaption{font-size:9px}
+  .editorial-heading{flex-direction:column;align-items:flex-start;gap:6px}
+  .editorial-heading p{text-align:left}
+  .lookbook,.gallery-4{grid-template-columns:1fr 1fr;gap:8px}
+  .look-card figcaption b{font-size:11px}
+  .look-card figcaption span{font-size:9px}
+  .editorial-strip{grid-template-columns:1fr}
+  .editorial-strip figure{height:210px}
+  .hero-postcard figcaption span{font-size:10px}
+  .media-zoom::after{opacity:1;transform:none}
+}
+
 /* ---------- Impresión ---------- */
 @media print{
   :root{--cream:#111;--mist:#333;--muted:#555;--gold:#7a5a1d}
@@ -764,15 +923,16 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= INICIO ================= -->
   <section class="view" id="inicio" data-view="inicio" aria-labelledby="inicioTitle">
-    <div class="hero">
-      <div class="hero-media"><img src="assets/img/rockefeller-tree.webp" alt="Árbol de Navidad iluminado en el Rockefeller Center, Nueva York" width="1200" height="1460" fetchpriority="high"></div>
+    <div class="hero editorial-hero">
+      <div class="hero-media"><img src="assets/img/interfaz/portada-capitolio.webp" alt="Capitolio de Estados Unidos nevado, con el árbol de Navidad encendido y luces cálidas al atardecer" width="1600" height="1600" fetchpriority="high" data-illustration="hero.main"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow">Una guía familiar hecha para recordar</div>
+          <div class="hero-kicker">Edición especial · Navidad 2026</div>
           <h1 id="inicioTitle">Family Christmas<br><em>Trip</em> 2026</h1>
           <p class="hero-sub">Once días entre el alma monumental de Washington D. C. y la luz de Nueva York. Un solo lugar para el itinerario, las maletas, las reservas, el presupuesto y los recuerdos.</p>
+          <div class="hero-rule" aria-hidden="true"></div>
           <div class="hero-chips">
-            <span class="tag">🗽 Washington · 20–23 dic</span>
+            <span class="tag">🏛️ Washington · 20–23 dic</span>
             <span class="tag">🚆 Amtrak · 23 dic</span>
             <span class="tag">🎄 Nueva York · 23–30 dic</span>
           </div>
@@ -781,18 +941,27 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
             <button class="btn secondary" type="button" data-view-link="maletas">Preparar las maletas</button>
           </div>
         </div>
-        <aside class="countdown-card" aria-label="Cuenta regresiva del viaje">
-          <div class="label" id="countdownLabel">Faltan para el viaje</div>
-          <div class="countdown" aria-live="polite">
-            <div><b id="countDays">—</b><small>días</small></div>
-            <div><b id="countHours">—</b><small>horas</small></div>
-            <div><b id="countMins">—</b><small>min</small></div>
-            <div><b id="countSecs">—</b><small>seg</small></div>
-          </div>
-          <p class="countdown-note" id="countdownNote">Salida de Medellín · 20 de diciembre de 2026</p>
-        </aside>
+        <div class="hero-aside">
+          <figure class="hero-postcard">
+            <span class="postcard-number">Nueva York · Midtown</span>
+            <button class="media-zoom" type="button" data-zoom-src="assets/img/interfaz/portada-rockefeller.webp" data-zoom-alt="Árbol de Navidad del Rockefeller Center de noche, con luces doradas y nieve" aria-label="Ampliar la fotografía del árbol del Rockefeller Center">
+              <img src="assets/img/interfaz/portada-rockefeller.webp" alt="Árbol de Navidad del Rockefeller Center de noche, con luces doradas y nieve" width="1400" height="1400" loading="lazy" data-illustration="hero.inset">
+            </button>
+            <figcaption><b>Rockefeller Center</b><span>La luz dorada que cierra el viaje, a pocas calles del hotel.</span></figcaption>
+          </figure>
+          <aside class="countdown-card" aria-label="Cuenta regresiva del viaje">
+            <div class="label" id="countdownLabel">Faltan para el viaje</div>
+            <div class="countdown" aria-live="polite">
+              <div><b id="countDays">—</b><small>días</small></div>
+              <div><b id="countHours">—</b><small>horas</small></div>
+              <div><b id="countMins">—</b><small>min</small></div>
+              <div><b id="countSecs">—</b><small>seg</small></div>
+            </div>
+            <p class="countdown-note" id="countdownNote">Salida de Medellín · 20 de diciembre de 2026</p>
+          </aside>
+        </div>
       </div>
-      <span class="hero-photo-credit">Imagen: documento Travel to USA</span>
+      <span class="hero-photo-credit">Portada: referencias visuales de la familia · Imágenes de los documentos del viaje</span>
     </div>
 
     <div class="dash-stats" aria-label="Resumen del viaje">
@@ -869,11 +1038,23 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
       </div>
     </div>
 
-    <div class="photo-strip" aria-label="Fotografías navideñas de las fuentes">
-      <figure><img src="assets/img/washington-arbol.webp" alt="Árbol Nacional de Navidad frente al Monumento a Washington" loading="lazy" width="618" height="348"><figcaption>Washington · National Christmas Tree y el Monumento a Washington</figcaption></figure>
-      <figure><img src="assets/img/washington-citycenter.webp" alt="Calle de CityCenterDC decorada con luces blancas de temporada" loading="lazy" width="527" height="352"><figcaption>Washington · luces de temporada en CityCenterDC</figcaption></figure>
-      <figure><img src="assets/img/rockefeller-tree.webp" alt="Árbol de Navidad iluminado en el Rockefeller Center" loading="lazy" width="1200" height="1460"><figcaption>Nueva York · árbol de Rockefeller Center</figcaption></figure>
-      <figure><img src="assets/img/quinta-avenida.webp" alt="Calle comercial de Nueva York con decoración navideña y soldados de juguete" loading="lazy" width="696" height="464"><figcaption>Nueva York · ambiente navideño en la calle</figcaption></figure>
+    <div class="editorial-strip" aria-label="Fotografías navideñas de las fuentes">
+      <figure>
+        <img src="assets/img/washington/arbol-nacional-noche.webp" alt="Árbol Nacional de Navidad iluminado frente al Monumento a Washington, de noche" loading="lazy" width="618" height="348">
+        <figcaption><b>Washington D. C.</b>National Christmas Tree y el Monumento a Washington bajo las luces.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/washington-citycenter.webp" alt="Mujer con abrigo azul bajo los arcos de luces blancas de CityCenterDC en Washington" loading="lazy" width="527" height="352">
+        <figcaption><b>CityCenterDC</b>Arcos de luz y escaparates: el paseo navideño en Washington.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/new-york/brooklyn-bridge-park.webp" alt="Mujer con abrigo negro caminando por el paseo peatonal del puente de Brooklyn, con una torre de piedra al fondo" loading="lazy" width="1024" height="1572">
+        <figcaption><b>Brooklyn</b>El paseo peatonal del puente, una de las caminatas del viaje.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/quinta-avenida.webp" alt="Calle comercial de Nueva York con decoración navideña y soldados de juguete" loading="lazy" width="696" height="464">
+        <figcaption><b>Quinta Avenida</b>Escaparates, luces y el ritmo de la ciudad en diciembre.</figcaption>
+      </figure>
     </div>
 
     <div class="notice" style="margin-top:14px">
@@ -883,15 +1064,22 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= ITINERARIO ================= -->
   <section class="view" id="itinerario" data-view="itinerario" aria-labelledby="itinerarioTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="01">
+      <div class="section-head-copy">
         <span class="eyebrow">Del National Mall a Brooklyn</span>
         <h2 id="itinerarioTitle">Itinerario día a día</h2>
         <p class="sub">Once jornadas construidas con el plan familiar confirmado. Las actividades están agrupadas por zonas, tienen horarios orientativos y se pueden marcar como realizadas; tus notas quedan guardadas en este dispositivo.</p>
+        <div class="actions">
+          <button class="btn secondary small" type="button" data-action="print-guide">Imprimir guía</button>
+        </div>
       </div>
-      <div class="actions">
-        <button class="btn secondary small" type="button" data-action="print-guide">Imprimir guía</button>
-      </div>
+      <figure class="section-media">
+        <span class="frame-tag">Washington · diciembre</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/washington/capitol-escaleras-noche.webp" data-zoom-alt="Escaleras de piedra que suben hacia un árbol de Navidad iluminado entre edificios de Washington" aria-label="Ampliar la fotografía de las escaleras con el árbol de Navidad">
+          <img src="assets/img/washington/capitol-escaleras-noche.webp" alt="Escaleras de piedra que suben hacia un árbol de Navidad iluminado entre edificios de Washington" width="768" height="576" loading="lazy" data-illustration="sections.itinerario">
+        </button>
+        <figcaption><b>20–23 dic</b><span>Luces de diciembre: la ciudad abre la ruta entre monumentos y museos.</span></figcaption>
+      </figure>
     </div>
     <div class="notice" style="margin-bottom:12px"><b>Horarios:</b> los horarios de las actividades son orientativos y pueden cambiar por clima, reservas, cansancio o necesidades de la familia. Las cinco entradas señaladas siguen pendientes de reservar. Los datos del tren del 23 de diciembre se completan con tu billete real en la sección «El tren».</div>
     <div class="filterbar">
@@ -920,13 +1108,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= MAPAS ================= -->
   <section class="view" id="mapas" data-view="mapas" aria-labelledby="mapasTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="02">
+      <div class="section-head-copy">
         <span class="eyebrow">Orientarse sin perder tiempo</span>
         <h2 id="mapasTitle">Mapas y rutas</h2>
         <p class="sub">Vistas de zona, puntos de interés agrupados por jornada y enlaces directos a Google Maps. No se inventan coordenadas: cada enlace busca el lugar por su nombre o dirección documentada.</p>
+        <div class="actions"><button class="btn ghost small" type="button" data-action="print-maps">Imprimir puntos</button></div>
       </div>
-      <div class="actions"><button class="btn ghost small" type="button" data-action="print-maps">Imprimir puntos</button></div>
+      <figure class="section-media">
+        <span class="frame-tag">National Mall</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/washington/national-mall-nieve.webp" data-zoom-alt="Lincoln Memorial y el National Mall cubiertos de nieve, con visitantes caminando" aria-label="Ampliar la fotografía del National Mall nevado">
+          <img src="assets/img/washington/national-mall-nieve.webp" alt="Lincoln Memorial y el National Mall cubiertos de nieve, con visitantes caminando" width="1200" height="800" loading="lazy" data-illustration="sections.mapas">
+        </button>
+        <figcaption><b>Washington</b><span>El eje monumental, de Lincoln a Capitolio, bajo la nieve.</span></figcaption>
+      </figure>
     </div>
     <div class="notice" style="margin-bottom:14px"><b>Requiere conexión.</b> Los mapas incrustados y las rutas se cargan desde Google Maps. La información del itinerario y las listas sigue disponible sin internet.</div>
     <div class="map-layout">
@@ -962,13 +1157,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= TREN ================= -->
   <section class="view" id="tren" data-view="tren" aria-labelledby="trenTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="03">
+      <div class="section-head-copy">
         <span class="eyebrow">Miércoles 23 de diciembre de 2026</span>
         <h2 id="trenTitle">El tren a Nueva York</h2>
         <p class="sub">Washington Union Station → Moynihan Train Hall / Penn Station. El plan familiar reserva la salida a la 1:25 p. m. y la llegada a las 4:50 p. m.; guarda aquí los datos reales de tu billete.</p>
+        <div class="actions"><button class="btn secondary small" type="button" data-action="print-train">Imprimir datos</button></div>
       </div>
-      <div class="actions"><button class="btn secondary small" type="button" data-action="print-train">Imprimir datos</button></div>
+      <figure class="section-media">
+        <span class="frame-tag">Amtrak · 23 dic</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/union-station.webp" data-zoom-alt="Interior histórico de Washington Union Station" aria-label="Ampliar la fotografía de Union Station">
+          <img src="assets/img/union-station.webp" alt="Interior histórico de Washington Union Station" width="1200" height="800" loading="lazy" data-illustration="sections.tren">
+        </button>
+        <figcaption><b>Union Station</b><span>Llega con margen: el andén se anuncia poco antes.</span></figcaption>
+      </figure>
     </div>
     <div class="train-hero" aria-label="Trayecto del tren">
       <div class="station"><div class="ico" aria-hidden="true">🚉</div><div><b>Washington Union Station</b><small>50 Massachusetts Avenue NE, Washington, DC</small></div></div>
@@ -1046,13 +1248,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= CLIMA ================= -->
   <section class="view" id="clima" data-view="clima" aria-labelledby="climaTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="04">
+      <div class="section-head-copy">
         <span class="eyebrow">Frío, viento y capas</span>
         <h2 id="climaTitle">Clima y vestuario</h2>
         <p class="sub">Diciembre en Washington y Nueva York es frío, ventoso y con posibilidad de lluvia; puede nevar, pero no conviene planear suponiendo nieve. Aquí separamos las referencias históricas del pronóstico real.</p>
+        <div class="actions"><button class="btn secondary small" type="button" id="refreshWeather">Actualizar pronóstico</button></div>
       </div>
-      <div class="actions"><button class="btn secondary small" type="button" id="refreshWeather">Actualizar pronóstico</button></div>
+      <figure class="section-media">
+        <span class="frame-tag">Look de invierno</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/look-nieve.webp" data-zoom-alt="Mujer con abrigo largo gris, bufanda de punto crema y bolso vino en una calle nevada" aria-label="Ampliar la fotografía del look de invierno">
+          <img src="assets/img/vestuario/look-nieve.webp" alt="Mujer con abrigo largo gris, bufanda de punto crema y bolso vino en una calle nevada" width="1024" height="683" loading="lazy" data-illustration="sections.clima">
+        </button>
+        <figcaption><b>Capas reales</b><span>Abrigo largo, térmica, gorro, guantes y suela con agarre.</span></figcaption>
+      </figure>
     </div>
     <div class="notice" style="margin-bottom:14px"><b>Cómo leer esta sección.</b> Las «normales» y rangos vienen de los documentos y de las referencias del National Weather Service. El bloque «en vivo» consulta Open-Meteo y solo es útil a pocos días del viaje. Un pronóstico con tanta antelación no es una garantía.</div>
     <div class="grid-2" style="margin-bottom:14px">
@@ -1104,20 +1313,183 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
         <p class="source-note">El pronóstico en vivo se obtiene de Open-Meteo para el centro de cada ciudad y se guarda temporalmente en este dispositivo. No sustituye los avisos oficiales del National Weather Service.</p>
       </div>
     </div>
+
+    <div class="editorial-section">
+      <div class="editorial-heading">
+        <h3>Looks para el viaje</h3>
+        <p>Ideas reales de combinación para las jornadas de diciembre. Las capas y el calzado mandan; el color es el detalle.</p>
+      </div>
+      <div class="lookbook">
+        <figure class="look-card">
+          <span class="look-num">01</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/look-elegante.webp" data-zoom-alt="Mujer con abrigo largo claro y bufanda frente a un edificio de piedra" aria-label="Ampliar el look elegante">
+            <img src="assets/img/vestuario/look-elegante.webp" alt="Mujer con abrigo largo claro y bufanda frente a un edificio de piedra" loading="lazy" width="886" height="1118">
+          </button>
+          <figcaption><b>Cena y mirador</b><span>Abrigo largo, bufanda y botas limpias para el 24 y el 29.</span></figcaption>
+        </figure>
+        <figure class="look-card">
+          <span class="look-num">02</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/look-casual.webp" data-zoom-alt="Mujer con abrigo gris amplio, jersey de cuello alto y jeans" aria-label="Ampliar el look casual">
+            <img src="assets/img/vestuario/look-casual.webp" alt="Mujer con abrigo gris amplio, jersey de cuello alto y jeans" loading="lazy" width="720" height="817">
+          </button>
+          <figcaption><b>Museos y Central Park</b><span>Jeans, abrigo amplio y zapatillas cómodas para caminar todo el día.</span></figcaption>
+        </figure>
+        <figure class="look-card">
+          <span class="look-num">03</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/look-vino.webp" data-zoom-alt="Mujer con abrigo vino tinto, falda y bufanda clara" aria-label="Ampliar el look vino">
+            <img src="assets/img/vestuario/look-vino.webp" alt="Mujer con abrigo vino tinto, falda y bufanda clara" loading="lazy" width="796" height="1024">
+          </button>
+          <figcaption><b>Nochebuena</b><span>Vino, camel y crema: un acento cálido para las fotos nocturnas.</span></figcaption>
+        </figure>
+        <figure class="look-card">
+          <span class="look-num">04</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/look-lluvia.webp" data-zoom-alt="Mujer con abrigo negro, bufanda roja y paraguas en una calle urbana" aria-label="Ampliar el look de lluvia">
+            <img src="assets/img/vestuario/look-lluvia.webp" alt="Mujer con abrigo negro, bufanda roja y paraguas en una calle urbana" loading="lazy" width="900" height="1125">
+          </button>
+          <figcaption><b>Día de lluvia</b><span>Referencia de estilo de archivo: paraguas, capa impermeable y color.</span></figcaption>
+        </figure>
+        <figure class="look-card">
+          <span class="look-num">05</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/look-llegada.webp" data-zoom-alt="Mujer con abrigo largo y maleta frente a una casa de ladrillo en Nueva York" aria-label="Ampliar el look de llegada">
+            <img src="assets/img/vestuario/look-llegada.webp" alt="Mujer con abrigo largo y maleta frente a una casa de ladrillo en Nueva York" loading="lazy" width="900" height="1204">
+          </button>
+          <figcaption><b>Llegada y tren</b><span>Capas fáciles de quitar y una maleta que se mueve sola.</span></figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note">Las imágenes son referencias de estilo de los documentos del viaje. No reproducen exactamente el vestuario de cada persona ni el aspecto de los lugares en las fechas del viaje. La foto de lluvia es una referencia editorial de archivo, no una calle de Nueva York.</p>
+    </div>
+
+    <div class="editorial-section">
+      <div class="editorial-heading">
+        <h3>Cápsulas que combinan</h3>
+        <p>Menos prendas, más combinaciones. Estas paletas permiten vestir once días con una maleta manejable.</p>
+      </div>
+      <div class="gallery-4">
+        <figure>
+          <span class="gallery-label">Camel</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/capsula-camel.webp" data-zoom-alt="Cápsula de invierno en tonos camel, crema, gris y negro" aria-label="Ampliar la cápsula camel">
+            <img src="assets/img/vestuario/capsula-camel.webp" alt="Cápsula de invierno en tonos camel, crema, gris y negro" loading="lazy" width="980" height="980">
+          </button>
+          <figcaption>Camel, crema y gris para monumentos y paseos.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Vino</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/capsula-vino.webp" data-zoom-alt="Cápsula de invierno con abrigo camel, punto crema y acentos vino" aria-label="Ampliar la cápsula vino">
+            <img src="assets/img/vestuario/capsula-vino.webp" alt="Cápsula de invierno con abrigo camel, punto crema y acentos vino" loading="lazy" width="1200" height="1210">
+          </button>
+          <figcaption>Vino y camel para la Nochebuena y las luces.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Neutra</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/capsula-neutra.webp" data-zoom-alt="Tabla de cápsula neutral con prendas, calzado y accesorios de invierno" aria-label="Ampliar la cápsula neutra">
+            <img src="assets/img/vestuario/capsula-neutra.webp" alt="Tabla de cápsula neutral con prendas, calzado y accesorios de invierno" loading="lazy" width="746" height="494">
+          </button>
+          <figcaption>Beige, gris y negro: todo combina con todo.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Él</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/vestuario/capsula-hombre.webp" data-zoom-alt="Cápsula masculina de invierno con abrigo gris, punto, jeans y botas" aria-label="Ampliar la cápsula masculina">
+            <img src="assets/img/vestuario/capsula-hombre.webp" alt="Cápsula masculina de invierno con abrigo gris, punto, jeans y botas" loading="lazy" width="1200" height="675">
+          </button>
+          <figcaption>Abrigo, punto y botas: la base de cada jornada.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="editorial-section">
+      <div class="editorial-heading">
+        <h3>Detalles que cambian el paseo</h3>
+        <p>Gorro, guantes, bufanda y calzado con agarre. Son las piezas que más se agradecen en el Mall y en el puente.</p>
+      </div>
+      <div class="gallery-4">
+        <figure>
+          <span class="gallery-label">Abrigo</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/accesorios/accesorios-nieve.webp" data-zoom-alt="Mujer con gorro y guantes de punto en un paisaje nevado" aria-label="Ampliar la fotografía de accesorios de nieve">
+            <img src="assets/img/accesorios/accesorios-nieve.webp" alt="Mujer con gorro y guantes de punto en un paisaje nevado" loading="lazy" width="1024" height="1024">
+          </button>
+          <figcaption>Gorro que cubre las orejas y guantes táctiles.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Calzado</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/accesorios/botas-invierno.webp" data-zoom-alt="Botas negras de invierno con forro y suela de agarre" aria-label="Ampliar la fotografía de las botas de invierno">
+            <img src="assets/img/accesorios/botas-invierno.webp" alt="Botas negras de invierno con forro y suela de agarre" loading="lazy" width="1024" height="1024">
+          </button>
+          <figcaption>Botas impermeables, forradas y con suela firme: estrénalas antes de viajar.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Texturas</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/accesorios/bufanda-guantes-nieve.webp" data-zoom-alt="Bufanda de cuadros, guantes negros y calcetines claros sobre madera" aria-label="Ampliar la fotografía de bufanda y guantes">
+            <img src="assets/img/accesorios/bufanda-guantes-nieve.webp" alt="Bufanda de cuadros, guantes negros y calcetines claros sobre madera" loading="lazy" width="835" height="557">
+          </button>
+          <figcaption>Bufanda amplia, guantes y una muda de calcetines.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Neutros</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/accesorios-beige.webp" data-zoom-alt="Conjunto de punto beige: gorro, orejeras, guantes y bufanda" aria-label="Ampliar la fotografía del conjunto de accesorios beige">
+            <img src="assets/img/accesorios-beige.webp" alt="Conjunto de punto beige: gorro, orejeras, guantes y bufanda" loading="lazy" width="314" height="314">
+          </button>
+          <figcaption>Gorro, orejeras, guantes y bufanda en el mismo tono.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="editorial-section">
+      <div class="editorial-heading">
+        <h3>Vestuario para las fotos</h3>
+        <p>Cuatro momentos del viaje y una idea sencilla: un color que destaque sobre la piedra, la nieve o las luces.</p>
+      </div>
+      <div class="gallery-4">
+        <figure>
+          <span class="gallery-label">Lincoln</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/lincoln-memorial-nieve.webp" data-zoom-alt="Lincoln Memorial nevado al atardecer" aria-label="Ampliar la fotografía del Lincoln Memorial">
+            <img src="assets/img/lincoln-memorial-nieve.webp" alt="Lincoln Memorial nevado al atardecer" loading="lazy" width="1200" height="800">
+          </button>
+          <figcaption>Piedra clara: camel, vino o azul noche.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Escaparates</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/new-york/escaparate-navideno.webp" data-zoom-alt="Mujer con abrigo negro y bufanda de punto camel frente a un escaparate navideño iluminado" aria-label="Ampliar la fotografía del escaparate navideño">
+            <img src="assets/img/new-york/escaparate-navideno.webp" alt="Mujer con abrigo negro y bufanda de punto camel frente a un escaparate navideño iluminado" loading="lazy" width="1000" height="1250">
+          </button>
+          <figcaption>Luces cálidas: negro, camel y un detalle de punto.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Reflecting Pool</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/new-york/central-park-lago.webp" data-zoom-alt="Mujer con abrigo camel y bufanda de cuadros frente al Reflecting Pool, con el Monumento a Washington al fondo" aria-label="Ampliar la fotografía del Reflecting Pool">
+            <img src="assets/img/new-york/central-park-lago.webp" alt="Mujer con abrigo camel y bufanda de cuadros frente al Reflecting Pool, con el Monumento a Washington al fondo" loading="lazy" width="1024" height="1536">
+          </button>
+          <figcaption>Agua y piedra clara: camel, negro y botas altas.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Nieve</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/new-york/brooklyn-bridge-nieve.webp" data-zoom-alt="Mujer con abrigo y gorro blancos junto a un canal nevado" aria-label="Ampliar la fotografía del look de nieve">
+            <img src="assets/img/new-york/brooklyn-bridge-nieve.webp" alt="Mujer con abrigo y gorro blancos junto a un canal nevado" loading="lazy" width="900" height="1122">
+          </button>
+          <figcaption>Blanco sobre nieve: el abrigo claro gana protagonismo.</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- ================= MALETAS ================= -->
   <section class="view" id="maletas" data-view="maletas" aria-labelledby="maletasTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="05">
+      <div class="section-head-copy">
         <span class="eyebrow">Una cápsula para once días de invierno</span>
         <h2 id="maletasTitle">Maletas: él, ella y la lista maestra</h2>
         <p class="sub">Dos espacios independientes construidos con «Travel to USA» y «Travel to USA1», más una lista maestra de preparación. Marca lo empacado, ajusta cantidades, agrega tus propios elementos y exporta o imprime.</p>
+        <div class="actions">
+          <button class="btn ghost small" type="button" id="packExport">Exportar lista</button>
+          <button class="btn secondary small" type="button" id="packPrint">Imprimir lista</button>
+        </div>
       </div>
-      <div class="actions">
-        <button class="btn ghost small" type="button" id="packExport">Exportar lista</button>
-        <button class="btn secondary small" type="button" id="packPrint">Imprimir lista</button>
-      </div>
+      <figure class="section-media">
+        <span class="frame-tag">Equipaje · cápsula</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/actividades/packing-suitcase.webp" data-zoom-alt="Maleta abierta con ropa de invierno, gorro, guantes y calcetines organizados" aria-label="Ampliar la fotografía de la maleta abierta">
+          <img src="assets/img/actividades/packing-suitcase.webp" alt="Maleta abierta con ropa de invierno, gorro, guantes y calcetines organizados" width="392" height="392" loading="lazy" data-illustration="sections.maletas">
+        </button>
+        <figcaption><b>Una sola cápsula</b><span>Capas que combinan, calzado probado y margen para compras.</span></figcaption>
+      </figure>
     </div>
     <div class="segmented" role="tablist" aria-label="Elegir lista de equipaje" style="margin-bottom:14px">
       <button type="button" role="tab" data-packtab="mi" aria-selected="true" id="tab-mi">Mi maleta</button>
@@ -1136,6 +1508,45 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
         <div class="progress wine" style="width:180px;max-width:100%;margin:8px 0 0"><span id="packBar"></span></div>
       </div>
     </div>
+
+    <div class="editorial-section">
+      <div class="editorial-heading">
+        <h3>Dentro de la maleta</h3>
+        <p>Cuatro piezas que ordenan el equipaje y evitan abrir todo en el hotel: cubos, organizador, neceser y mochila de cabina.</p>
+      </div>
+      <div class="gallery-4">
+        <figure>
+          <span class="gallery-label">Cubos</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/actividades/packing-cubes.webp" data-zoom-alt="Cubos organizadores de equipaje dentro de una maleta abierta" aria-label="Ampliar la fotografía de los cubos de equipaje">
+            <img src="assets/img/actividades/packing-cubes.webp" alt="Cubos organizadores de equipaje dentro de una maleta abierta" loading="lazy" width="728" height="409">
+          </button>
+          <figcaption>Ropa por capas y categorías, visible de un vistazo.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Esenciales</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/organizador-equipaje.webp" data-zoom-alt="Objetos esenciales de viaje sobre madera: pasaporte, tarjeta de embarque, móvil, billetera, auriculares y neceser" aria-label="Ampliar la fotografía de los esenciales de viaje">
+            <img src="assets/img/organizador-equipaje.webp" alt="Objetos esenciales de viaje sobre madera: pasaporte, tarjeta de embarque, móvil, billetera, auriculares y neceser" loading="lazy" width="1000" height="1000">
+          </button>
+          <figcaption>Pasaporte, boarding pass, efectivo y lo indispensable, a la vista.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Neceser</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/accesorios/neceser-viaje.webp" data-zoom-alt="Neceser de viaje con productos de aseo, cepillo, cortaúñas y maquinilla sobre fondo claro" aria-label="Ampliar la fotografía del neceser de viaje">
+            <img src="assets/img/accesorios/neceser-viaje.webp" alt="Neceser de viaje con productos de aseo, cepillo, cortaúñas y maquinilla sobre fondo claro" loading="lazy" width="433" height="433">
+          </button>
+          <figcaption>Aseo personal y herramientas de viaje, cada una en su sitio.</figcaption>
+        </figure>
+        <figure>
+          <span class="gallery-label">Cabina</span>
+          <button class="media-zoom" type="button" data-zoom-src="assets/img/mochila-cabina.webp" data-zoom-alt="Mochila de cabina con documentos, tecnología y una muda completa" aria-label="Ampliar la fotografía de la mochila de cabina">
+            <img src="assets/img/mochila-cabina.webp" alt="Mochila de cabina con documentos, tecnología y una muda completa" loading="lazy" width="653" height="357">
+          </button>
+          <figcaption>Documentos, medicamentos, power bank y una muda completa.</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note">Las imágenes son referencias de organización tomadas de los documentos del viaje; adapta cantidades y medidas a tu aerolínea y a Amtrak.</p>
+    </div>
+
     <div class="grid-2" style="align-items:start">
       <div class="card soft" style="padding:15px">
         <div class="row between" style="margin-bottom:8px">
@@ -1164,22 +1575,45 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= RESERVAS ================= -->
   <section class="view" id="reservas" data-view="reservas" aria-labelledby="reservasTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="06">
+      <div class="section-head-copy">
         <span class="eyebrow">Navidad en Washington y Nueva York</span>
         <h2 id="reservasTitle">Experiencias y reservas</h2>
         <p class="sub">Las cinco entradas pendientes de reservar y los planes gratuitos del viaje, con ubicación, enlace oficial y un espacio para tu confirmación. La app no compra ni simula reservas.</p>
+        <div class="actions">
+          <select class="field" id="expStatusFilter" style="max-width:190px" aria-label="Filtrar por estado">
+            <option value="all">Todos los estados</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="reservada">Reservadas</option>
+            <option value="realizada">Realizadas</option>
+          </select>
+        </div>
       </div>
-      <div class="actions">
-        <select class="field" id="expStatusFilter" style="max-width:190px" aria-label="Filtrar por estado">
-          <option value="all">Todos los estados</option>
-          <option value="pendiente">Pendientes</option>
-          <option value="reservada">Reservadas</option>
-          <option value="realizada">Realizadas</option>
-        </select>
-      </div>
+      <figure class="section-media">
+        <span class="frame-tag">Nueva York · Midtown</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/new-york/rockefeller-prometeo.webp" data-zoom-alt="Mujer con abrigo rojo junto a la estatua dorada de Prometeo en Rockefeller Center" aria-label="Ampliar la fotografía de Rockefeller Center">
+          <img src="assets/img/new-york/rockefeller-prometeo.webp" alt="Mujer con abrigo rojo junto a la estatua dorada de Prometeo en Rockefeller Center" width="768" height="960" loading="lazy" data-illustration="sections.reservas">
+        </button>
+        <figcaption><b>Rockefeller Center</b><span>El plan navideño que conviene reservar y confirmar con antelación.</span></figcaption>
+      </figure>
     </div>
     <div class="notice" style="margin-bottom:14px"><b>Cinco reservas pendientes.</b> Capitolio y Biblioteca del Congreso (22 de diciembre), ferry a la Estatua de la Libertad (26), Museo Americano de Historia Natural (28) y Top of the Rock o SUMMIT (29). Los campos de confirmación empiezan vacíos; la app no inventa números ni horarios.</div>
+
+    <div class="editorial-duo" aria-label="Ambiente navideño de las experiencias">
+      <figure>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/washington/pista-hielo.webp" data-zoom-alt="Pista de hielo de temporada con patinadores y un edificio neoclásico al fondo" aria-label="Ampliar la fotografía de la pista de hielo">
+          <img src="assets/img/washington/pista-hielo.webp" alt="Pista de hielo de temporada con patinadores y un edificio neoclásico al fondo" loading="lazy" width="1024" height="819">
+        </button>
+        <figcaption><b>Pista de hielo · temporada</b>Imagen ilustrativa de una pista de hielo navideña; confirma la ubicación, el horario y las entradas con el operador oficial.</figcaption>
+      </figure>
+      <figure>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/rockefeller-tree.webp" data-zoom-alt="Árbol de Navidad del Rockefeller Center iluminado de noche" aria-label="Ampliar la fotografía del árbol del Rockefeller Center">
+          <img src="assets/img/rockefeller-tree.webp" alt="Árbol de Navidad del Rockefeller Center iluminado de noche" loading="lazy" width="1200" height="1460">
+        </button>
+        <figcaption><b>Rockefeller Center</b>El árbol y la pista son parte del paseo; la reserva del mirador se gestiona aparte.</figcaption>
+      </figure>
+    </div>
+
     <div class="segmented" role="group" aria-label="Filtrar experiencias por ciudad" style="margin-bottom:14px">
       <button type="button" data-expfilter="all" aria-pressed="true">Todas</button>
       <button type="button" data-expfilter="washington" aria-pressed="false">Washington</button>
@@ -1191,16 +1625,23 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= PRESUPUESTO ================= -->
   <section class="view" id="presupuesto" data-view="presupuesto" aria-labelledby="presupuestoTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="07">
+      <div class="section-head-copy">
         <span class="eyebrow">Dólares, pesos y control real</span>
         <h2 id="presupuestoTitle">Presupuesto del viaje</h2>
         <p class="sub">Define un monto total, registra gastos por categoría y ciudad, consulta el saldo y convierte a COP con una tasa real fechada. Todo se guarda en este dispositivo.</p>
+        <div class="actions">
+          <button class="btn ghost small" type="button" id="exportExpenses">Exportar CSV</button>
+          <button class="btn ghost small" type="button" id="exportExpensesJson">Exportar JSON</button>
+        </div>
       </div>
-      <div class="actions">
-        <button class="btn ghost small" type="button" id="exportExpenses">Exportar CSV</button>
-        <button class="btn ghost small" type="button" id="exportExpensesJson">Exportar JSON</button>
-      </div>
+      <figure class="section-media">
+        <span class="frame-tag">Lo esencial</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/accesorios/bolso-recorrido.webp" data-zoom-alt="Bolso cruzado negro con gafas de sol, móvil, cartera y protector solar sobre fondo claro" aria-label="Ampliar la fotografía del bolso de paseo">
+          <img src="assets/img/accesorios/bolso-recorrido.webp" alt="Bolso cruzado negro con gafas de sol, móvil, cartera y protector solar sobre fondo claro" width="1024" height="1024" loading="lazy" data-illustration="sections.presupuesto">
+        </button>
+        <figcaption><b>Lo que sí vale la pena</b><span>Tarjeta, efectivo pequeño y una sola billetera para todo el viaje.</span></figcaption>
+      </figure>
     </div>
     <div class="card soft" style="margin-bottom:14px">
       <div class="budget-stats">
@@ -1275,13 +1716,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= DIARIO ================= -->
   <section class="view" id="diario" data-view="diario" aria-labelledby="diarioTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="08">
+      <div class="section-head-copy">
         <span class="eyebrow">Lo que no cabe en una foto</span>
         <h2 id="diarioTitle">Diario de viaje</h2>
         <p class="sub">Fecha, ciudad, lugar, valoración, etiquetas y fotografías del dispositivo. Los recuerdos se guardan en este navegador; puedes exportarlos en la copia de seguridad.</p>
+        <div class="actions"><button class="btn secondary small" type="button" id="diaryNew">Nuevo recuerdo</button></div>
       </div>
-      <div class="actions"><button class="btn secondary small" type="button" id="diaryNew">Nuevo recuerdo</button></div>
+      <figure class="section-media">
+        <span class="frame-tag">Central Park · invierno</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/new-york/central-park-nieve.webp" data-zoom-alt="Paseo nevado de Central Park con árboles sin hojas y varias personas caminando" aria-label="Ampliar la fotografía de Central Park nevado">
+          <img src="assets/img/new-york/central-park-nieve.webp" alt="Paseo nevado de Central Park con árboles sin hojas y varias personas caminando" width="1200" height="675" loading="lazy" data-illustration="sections.diario">
+        </button>
+        <figcaption><b>El recuerdo que queda</b><span>Un paseo, una fecha y la voz de quienes estaban allí.</span></figcaption>
+      </figure>
     </div>
     <div class="diary-layout">
       <div class="card">
@@ -1319,13 +1767,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= ASISTENTE ================= -->
   <section class="view" id="asistente" data-view="asistente" aria-labelledby="asistenteTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="09">
+      <div class="section-head-copy">
         <span class="eyebrow">BYOP · Bring Your Own Pollen</span>
         <h2 id="asistenteTitle">Asistente turístico con IA</h2>
         <p class="sub">Un asistente para resolver dudas del viaje con el contexto de esta guía. Usa Pollinations con tu propia clave; la app no incluye ninguna clave ni la envía a ningún servidor propio.</p>
+        <div class="actions"><button class="btn ghost small" type="button" id="chatClear">Limpiar conversación</button></div>
       </div>
-      <div class="actions"><button class="btn ghost small" type="button" id="chatClear">Limpiar conversación</button></div>
+      <figure class="section-media">
+        <span class="frame-tag">Kit de viaje</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/actividades/electronica-viaje.webp" data-zoom-alt="Escritorio con mochila, regleta, cables, adaptador de viaje y cuaderno" aria-label="Ampliar la fotografía del equipo tecnológico de viaje">
+          <img src="assets/img/actividades/electronica-viaje.webp" alt="Escritorio con mochila, regleta, cables, adaptador de viaje y cuaderno" width="480" height="320" loading="lazy" data-illustration="sections.asistente">
+        </button>
+        <figcaption><b>Todo a mano</b><span>Cables, batería y una lista clara para no depender de la señal.</span></figcaption>
+      </figure>
     </div>
     <div class="ai-layout">
       <div class="stack">
@@ -1398,13 +1853,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
   <!-- ================= DATOS ================= -->
   <section class="view" id="datos" data-view="datos" aria-labelledby="datosTitle" hidden>
-    <div class="section-head">
-      <div>
+    <div class="section-head with-media" data-chapter="10">
+      <div class="section-head-copy">
         <span class="eyebrow">Privacidad, respaldo y PWA</span>
         <h2 id="datosTitle">Datos y respaldo</h2>
         <p class="sub">Tus listas, gastos, notas, reservas, diario y preferencias viven en este navegador. Exporta una copia antes de cambiar de dispositivo o de borrar los datos del navegador.</p>
+        <div class="actions"><button class="btn secondary small" type="button" id="installBtn2">Instalar aplicación</button></div>
       </div>
-      <div class="actions"><button class="btn secondary small" type="button" id="installBtn2">Instalar aplicación</button></div>
+      <figure class="section-media">
+        <span class="frame-tag">Documentos · copia</span>
+        <button class="media-zoom" type="button" data-zoom-src="assets/img/actividades/documentos-viaje.webp" data-zoom-alt="Pasaporte, tarjetas y billetera de viaje junto a una libreta y un ordenador" aria-label="Ampliar la fotografía de los documentos de viaje">
+          <img src="assets/img/actividades/documentos-viaje.webp" alt="Pasaporte, tarjetas y billetera de viaje junto a una libreta y un ordenador" width="1400" height="764" loading="lazy" data-illustration="sections.datos">
+        </button>
+        <figcaption><b>Antes de salir</b><span>Una copia digital y otra en papel: pasaporte, reservas y contactos.</span></figcaption>
+      </figure>
     </div>
     <div class="data-grid">
       <div class="card">
@@ -1435,7 +1897,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
         <h3>Funcionamiento sin conexión</h3>
         <p class="small">El service worker guarda el HTML, los estilos, las imágenes y los archivos PWA. Sin internet puedes consultar el itinerario, las listas, el tren, las reservas y el diario. El clima en vivo, los mapas, la conversión de moneda y el asistente requieren conexión.</p>
         <div class="kv"><span>Service worker</span><b id="swStatus">Comprobando…</b></div>
-        <div class="kv"><span>Versión de caché</span><b>ct26-v3.1.2</b></div>
+        <div class="kv"><span>Versión de caché</span><b>ct26-v3.2.0</b></div>
         <div class="kv"><span>Instalación</span><b id="pwaStatus">Depende del navegador</b></div>
         <p class="source-note">Para instalar la PWA necesitas Chrome o Edge y una URL HTTPS o localhost. Abrir el archivo con doble clic permite ver la app, pero no activa la instalación ni el modo offline.</p>
       </div>
@@ -1517,6 +1979,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 <div id="modalRoot"></div>
 <div id="lightboxRoot"></div>
 
+<script src="assets/data/ilustraciones.js"></script>
 <script>
 
 /* =========================================================================
@@ -1526,7 +1989,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
    ========================================================================= */
 'use strict';
 
-const APP_VERSION = '3.1.2';
+const APP_VERSION = '3.2.0';
 const STORAGE_PREFIX = 'ct26.';
 const TRIP_START = new Date('2026-12-20T01:00:00-05:00');
 const TRIP_END = new Date('2026-12-31T00:00:00-05:00');
@@ -3393,10 +3856,10 @@ const OUTFITS_MI = [
 ];
 
 const OUTFITS_ELLA = [
-  { image: 'assets/img/ella-abrigo-azul.webp', title: 'Abrigo de invierno', desc: 'Abrigo de paño azul, gorro de piel y cuello de punto: capas cálidas para los paseos largos.' },
-  { image: 'assets/img/washington-citycenter.webp', title: 'Noche de luces', desc: 'Suéter vino tinto, abrigo oscuro y bufanda bonita para las salidas nocturnas de Midtown. La imagen muestra luces de temporada en Washington.' },
-  { image: 'assets/img/accesorios-beige.webp', title: 'Accesorios neutros', desc: 'Gorro, guantes y complementos en tonos beige para completar las capas cálidas de Central Park.' },
-  { image: 'assets/img/bufanda-guantes.webp', title: 'Bufanda y guantes', desc: 'Texturas cálidas y un toque de color para el viento del East River y los paseos largos por Brooklyn.' }
+  { image: 'assets/img/vestuario/look-nieve.webp', title: 'Llegada y paseo', desc: 'Abrigo largo gris, bufanda de punto crema y bolso vino. Capas cálidas y calzado con agarre para la primera caminata.' },
+  { image: 'assets/img/vestuario/look-casual.webp', title: 'Museos y Central Park', desc: 'Abrigo gris amplio, jersey de cuello alto, jeans y zapatillas. Una base fácil de quitar en interiores calefaccionados.' },
+  { image: 'assets/img/vestuario/look-vino.webp', title: 'Nochebuena', desc: 'Abrigo vino tinto, falda, bufanda clara y botas altas. Un acento de color que destaca en las fotos nocturnas.' },
+  { image: 'assets/img/vestuario/look-elegante.webp', title: 'Mirador y última cena', desc: 'Abrigo largo claro, bufanda y conjunto sobrio. Elegante sin renunciar a las capas térmicas.' }
 ];
 
 const DAILY_ELLA = [
@@ -3662,7 +4125,22 @@ function showLightbox(src, alt = 'Fotografía del diario') {
   root.innerHTML = `<div class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la fotografía"><button class="close" type="button" aria-label="Cerrar">✕</button><img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}"></div>`;
   const close = () => { root.innerHTML = ''; };
   $('.lightbox', root).addEventListener('click', e => { if (e.target.classList.contains('lightbox') || e.target.classList.contains('close')) close(); });
+  $('.close', root)?.focus();
   document.addEventListener('keydown', function onEsc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onEsc); } });
+}
+function applyIllustrations() {
+  const cfg = window.CONTENT_IMAGES;
+  if (!cfg) return;
+  $$('[data-illustration]').forEach(el => {
+    const parts = String(el.dataset.illustration || '').split('.');
+    let node = cfg;
+    for (const part of parts) node = node && node[part];
+    if (!node || !node.src) return;
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    if (!img) return;
+    img.src = node.src;
+    if (node.alt) img.alt = node.alt;
+  });
 }
 function openAuditNotes() {
   const body = `<div class="small" style="display:grid;gap:10px">
@@ -3728,6 +4206,15 @@ function closeDrawer() {
 }
 function initNavigation() {
   document.addEventListener('click', e => {
+    const zoom = e.target.closest('.media-zoom');
+    if (zoom) {
+      e.preventDefault();
+      const img = zoom.querySelector('img');
+      const src = zoom.dataset.zoomSrc || (img && img.currentSrc) || (img && img.src);
+      const alt = zoom.dataset.zoomAlt || (img && img.alt) || 'Fotografía del viaje';
+      if (src) showLightbox(src, alt);
+      return;
+    }
     const link = e.target.closest('[data-view-link]');
     if (link) {
       e.preventDefault();
@@ -4329,7 +4816,7 @@ function packInspiration(tab) {
         <span class="eyebrow">Antes de cerrar</span>
         <h3 style="font-size:20px;margin:4px 0 8px">La última pasada</h3>
         <div class="inspo-grid two">
-          <figure class="inspo-card"><img src="assets/img/organizador-equipaje.webp" alt="Organizadores de equipaje" loading="lazy"><figcaption><b>Organizadores</b><span>Separa capas, ropa interior y calzado para encontrar todo rápido.</span></figcaption></figure>
+          <figure class="inspo-card"><img src="assets/img/organizador-equipaje.webp" alt="Objetos esenciales de viaje: pasaporte, móvil, cartera, auriculares y neceser" loading="lazy"><figcaption><b>Esenciales</b><span>Pasaporte, cargadores y aseo: lo que no puede faltar.</span></figcaption></figure>
           <figure class="inspo-card"><img src="assets/img/mochila-cabina.webp" alt="Mochila de cabina" loading="lazy"><figcaption><b>Mochila de cabina</b><span>Documentos, medicamentos, power bank y una muda completa.</span></figcaption></figure>
           <figure class="inspo-card"><img src="assets/img/neceser.webp" alt="Neceser de viaje" loading="lazy"><figcaption><b>Neceser</b><span>Líquidos en tamaño de viaje y bolsa transparente para el control.</span></figcaption></figure>
           <figure class="inspo-card"><img src="assets/img/tecnologia-viaje.webp" alt="Tecnología de viaje" loading="lazy"><figcaption><b>Tecnología</b><span>Cables, adaptador tipo A/B, cámara y batería externa en cabina.</span></figcaption></figure>
@@ -4361,7 +4848,7 @@ function packInspiration(tab) {
       </div>
     </div>
     <div class="card soft">
-      <figure class="inspo-card wide"><img src="assets/img/el-outfits.webp" alt="Propuestas de conjuntos de invierno para él" loading="lazy"><figcaption><b>Paleta sobria y cálida</b><span>Gris, negro, camel y azul marino combinan con las fotos de monumentos, luces y skyline.</span></figcaption></figure>
+      <figure class="inspo-card wide"><img src="assets/img/el-outfits.webp" alt="Propuestas de conjuntos de invierno para él" loading="lazy" width="627" height="471"><figcaption><b>Paleta sobria y cálida</b><span>Gris, negro, camel y azul marino combinan con las fotos de monumentos, luces y skyline.</span></figcaption></figure>
     </div>
     <div class="notice"><b>No olvides:</b> guantes táctiles para fotografiar, bufanda gruesa, gorro que cubra las orejas y una segunda bolsa plegable para compras.</div>
   </div>`;
@@ -5885,6 +6372,7 @@ function initSnow() {
 
 /* ---------- Arranque ---------- */
 async function init() {
+  applyIllustrations();
   initSnow();
   updateOnlineStatus();
   initPWA();

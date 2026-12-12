@@ -3,11 +3,12 @@
    network-first con respaldo en caché; recursos estáticos
    stale-while-revalidate. Las APIs externas no se cachean. */
 
-const CACHE = 'ct26-v3.1.1';
+const CACHE = 'ct26-v3.2.0';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './assets/data/ilustraciones.js',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
@@ -16,6 +17,15 @@ const SHELL = [
 ];
 const IMAGES = [
   './assets/img/accesorios-beige.webp',
+  './assets/img/accesorios/accesorios-nieve.webp',
+  './assets/img/accesorios/bolso-recorrido.webp',
+  './assets/img/accesorios/botas-invierno.webp',
+  './assets/img/accesorios/bufanda-guantes-nieve.webp',
+  './assets/img/accesorios/neceser-viaje.webp',
+  './assets/img/actividades/documentos-viaje.webp',
+  './assets/img/actividades/electronica-viaje.webp',
+  './assets/img/actividades/packing-cubes.webp',
+  './assets/img/actividades/packing-suitcase.webp',
   './assets/img/amnh.webp',
   './assets/img/brooklyn-bridge-snow.webp',
   './assets/img/bufanda-guantes.webp',
@@ -41,7 +51,29 @@ const IMAGES = [
   './assets/img/top-of-rock.webp',
   './assets/img/union-station.webp',
   './assets/img/washington-arbol.webp',
-  './assets/img/washington-citycenter.webp'
+  './assets/img/washington-citycenter.webp',
+  './assets/img/interfaz/portada-capitolio.webp',
+  './assets/img/interfaz/portada-rockefeller.webp',
+  './assets/img/new-york/brooklyn-bridge-nieve.webp',
+  './assets/img/new-york/brooklyn-bridge-park.webp',
+  './assets/img/new-york/central-park-lago.webp',
+  './assets/img/new-york/central-park-nieve.webp',
+  './assets/img/new-york/escaparate-navideno.webp',
+  './assets/img/new-york/rockefeller-prometeo.webp',
+  './assets/img/vestuario/capsula-camel.webp',
+  './assets/img/vestuario/capsula-hombre.webp',
+  './assets/img/vestuario/capsula-neutra.webp',
+  './assets/img/vestuario/capsula-vino.webp',
+  './assets/img/vestuario/look-casual.webp',
+  './assets/img/vestuario/look-elegante.webp',
+  './assets/img/vestuario/look-llegada.webp',
+  './assets/img/vestuario/look-lluvia.webp',
+  './assets/img/vestuario/look-nieve.webp',
+  './assets/img/vestuario/look-vino.webp',
+  './assets/img/washington/arbol-nacional-noche.webp',
+  './assets/img/washington/capitol-escaleras-noche.webp',
+  './assets/img/washington/national-mall-nieve.webp',
+  './assets/img/washington/pista-hielo.webp'
 ];
 
 self.addEventListener('install', event => {

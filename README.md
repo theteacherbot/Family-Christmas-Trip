@@ -18,6 +18,20 @@ La app reúne el itinerario, los mapas, los datos del tren, el clima, las maleta
 - Exportación e importación de copias JSON.
 - Funcionamiento offline mediante service worker.
 
+## Diseño editorial e ilustraciones
+
+La versión **3.2.0** incorpora un rediseño inspirado en una revista de viajes: azul medianoche, azul hielo, dorado champán, crema y vino; reglas finas, numeración de capítulo y fotografías enmarcadas.
+
+- **Portada**: Capitolio nevado como fondo, inserto del árbol del Rockefeller Center y cuenta atrás.
+- **Encabezados de capítulo** con imagen lateral o inferior según el ancho de pantalla.
+- **Galerías editoriales**: looks de vestuario, cápsulas, accesorios, puntos fotográficos, interior de la maleta y dúos de reservas.
+- **Visor ampliado (lightbox)** para las imágenes de portada, encabezados y galerías.
+- **Lookbook responsive**: 5 columnas en escritorio, 3 en tablet y 2 en móvil.
+
+Las imágenes viven en `assets/img/` (58 archivos WebP, ~6,35 MB) y se organizan en `interfaz/`, `washington/`, `new-york/`, `vestuario/`, `accesorios/` y `actividades/`, además de los archivos de nivel superior heredados.
+
+La configuración editable está en `assets/data/ilustraciones.js`: expone `window.CONTENT_IMAGES` con la portada, los encabezados de sección y las galerías (ruta, texto alternativo y pie). El HTML usa `data-illustration` y `applyIllustrations()` como respaldo si la configuración no está disponible.
+
 ## Cómo abrirla
 
 Para probar la PWA completa, usa un servidor local:
@@ -49,4 +63,4 @@ Las imágenes externas y sus licencias se detallan en `CREDITOS.md`.
 
 ## Versión
 
-**3.1.2** · caché `ct26-v3.1.2`
+**3.2.0** · caché `ct26-v3.2.0`
