@@ -1,7 +1,7 @@
 # Informe de inconsistencias documentales — Family Christmas Trip 2026
 
 **Aplicación:** Family Christmas Trip 2026 (PWA familiar)
-**Versión de la app:** 3.2.0
+**Versión de la app:** 3.2.1
 **Fecha del informe:** 11 de diciembre de 2026
 **Plan de referencia:** información familiar confirmada para el viaje del 20 al 30 de diciembre de 2026.
 
@@ -9,7 +9,7 @@
 
 ## 1. Resumen de hallazgos
 
-La familia confirmó un plan que sustituye las fechas y el orden de las guías anteriores. Las contradicciones que quedaban abiertas en la versión 3.0.2 se cierran con ese plan: Washington del 20 al 23, tren Amtrak el 23 de 1:25 p. m. a 4:50 p. m., Nueva York del 23 al 30 y regreso a Medellín en la madrugada del 30. La versión **3.2.0** no modifica fechas, reservas ni datos: solo incorpora el rediseño editorial y las nuevas imágenes, con sus pies y etiquetas ajustados.
+La familia confirmó un plan que sustituye las fechas y el orden de las guías anteriores. Las contradicciones que quedaban abiertas en la versión 3.0.2 se cierran con ese plan: Washington del 20 al 23, tren Amtrak el 23 de 1:25 p. m. a 4:50 p. m., Nueva York del 23 al 30 y regreso a Medellín en la madrugada del 30. La versión **3.2.1** no modifica fechas, reservas ni datos: mantiene el rediseño editorial y las nuevas imágenes, y corrige solo la presentación de las fotografías del itinerario para que se vean completas.
 
 | ID | Tema | Estado | Resolución aplicada |
 |---|---|---|---|
@@ -185,7 +185,7 @@ La tabla original 20–29 se conserva en un bloque desplegable para trazabilidad
 
 ---
 
-## 8. Nota sobre las imágenes de la versión 3.2.0
+## 8. Nota sobre las imágenes de la versión 3.2.0 y la corrección 3.2.1
 
 El rediseño editorial añade 31 imágenes WebP nuevas a las 27 existentes (58 en total). Provienen de los documentos familiares `Travel to USA.docx` y `Travel to USA1.docx` y de las dos referencias visuales de la familia (`referencia-interfaz-1` y `referencia-interfaz-2`), optimizadas para uso offline. No se descargaron imágenes nuevas de internet para esta versión.
 
@@ -197,6 +197,7 @@ Criterios aplicados:
 - No se duplicaron imágenes para rellenar espacios y se retiró el neceser repetido de una galería.
 - No se alteraron textos, fechas, reservas ni datos funcionales; solo pies de foto, etiquetas y textos alternativos de las imágenes.
 - Todas las rutas son locales y están en la caché de la PWA; no hay enlaces externos de imagen.
+- La corrección 3.2.1 solo cambia la presentación de las 10 cabeceras del itinerario: la foto se ve completa, sin recorte, sobre un fondo desenfocado de la misma imagen; no se sustituyó ninguna imagen ni se alteraron textos o datos.
 
 ---
 

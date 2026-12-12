@@ -1,7 +1,7 @@
 FAMILY CHRISTMAS TRIP 2026 — GUÍA PWA FAMILIAR
 ===============================================
 
-Versión 3.2.0 · Washington D. C. (20–23 de diciembre), Amtrak (23) y Nueva York (23–30 de diciembre de 2026)
+Versión 3.2.1 · Washington D. C. (20–23 de diciembre), Amtrak (23) y Nueva York (23–30 de diciembre de 2026)
 
 Esta carpeta contiene una aplicación web progresiva (PWA) autocontenida. No necesita instalación, frameworks ni backend. Funciona en el navegador y puede instalarse en el móvil o el escritorio.
 
@@ -46,13 +46,15 @@ No borres ni muevas los archivos entre sí: el manifest y el service worker usan
 - Datos y respaldo: exportar/importar JSON, estadísticas, privacidad y reinicio total.
 - PWA: instalación, atajos, aviso de conexión y uso offline de lo esencial.
 
-Diseño editorial (versión 3.2.0):
+Diseño editorial (versión 3.2.1):
   La app tiene un tratamiento de revista: portada con el Capitolio nevado y
   un inserto del árbol del Rockefeller Center, capítulos numerados, reglas
   doradas, fotografías enmarcadas, galerías y visor ampliado. Las imágenes
   se adaptan a móvil, tablet y escritorio; el lookbook de vestuario pasa de
   2 a 5 columnas según el ancho. La configuración de las imágenes está en
   assets/data/ilustraciones.js y se puede editar sin tocar el HTML.
+  En el itinerario, las fotos de cada jornada se ven completas, sin recorte,
+  sobre un fondo desenfocado de la misma imagen.
 
 
 3. CÓMO PROBARLA RÁPIDAMENTE
@@ -312,7 +314,7 @@ Los mapas no cargan:
 Si modificas index.html, CSS, JavaScript o imágenes:
 
 1. Cambia APP_VERSION en index.html y la versión visible en Datos.
-2. Cambia CACHE en sw.js (por ejemplo, ct26-v3.2.0 → ct26-v3.2.1).
+2. Cambia CACHE en sw.js (por ejemplo, ct26-v3.2.1 → ct26-v3.2.2).
 3. Revisa las listas SHELL e IMAGES del service worker si añades o
    eliminas archivos.
 4. Prueba de nuevo: instalación, offline, navegación, respaldo e IA.

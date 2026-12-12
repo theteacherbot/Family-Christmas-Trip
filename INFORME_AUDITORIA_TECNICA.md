@@ -1,7 +1,7 @@
 # Informe de auditoría técnica — Family Christmas Trip 2026
 
 **Aplicación:** Family Christmas Trip 2026 (PWA familiar)
-**Versión entregada:** 3.2.0
+**Versión entregada:** 3.2.1
 **Fecha del informe:** 11 de diciembre de 2026
 **Ámbito:** auditoría, rediseño editorial, implementación y pruebas de la guía de viaje Washington D. C. (20–23 de diciembre), Amtrak (23 de diciembre) y Nueva York (23–30 de diciembre de 2026), con regreso a Medellín el 30.
 **Estado:** entrega funcional, probada en navegador de escritorio y en anchos móviles. Sin errores de consola en la carga y navegación normal.
@@ -24,6 +24,7 @@ Resultados principales:
 - **Respaldo JSON** de exportación e importación validada, sin incluir la clave de Pollinations.
 - **PWA instalable** y con funcionamiento offline del shell y de las vistas principales.
 - **Rediseño editorial 3.2.0**: portada con Capitolio y Rockefeller, capítulos numerados, galerías, visor ampliado y 58 imágenes WebP locales organizadas por tema.
+- **Corrección 3.2.1**: las cabeceras del itinerario muestran la fotografía completa, sin recorte ni zoom, sobre un fondo desenfocado de la misma imagen; el pie pasa debajo y el marco adopta una altura acorde con la proporción de cada foto.
 - **Lighthouse:** 100/100/100 en Accesibilidad, Buenas prácticas y SEO en la auditoría local. La puntuación de Rendimiento depende del equipo, la red y la extensión con la que se ejecute; no se declara aquí una cifra que no se haya medido de forma reproducible.
 
 No se inventaron fechas, horarios, reservas, precios, coordenadas ni datos personales. Tampoco se alteraron los textos ni los datos funcionales con motivo del rediseño: solo se ajustaron pies de foto, etiquetas y textos alternativos de las nuevas imágenes. Las contradicciones documentales se trasladaron al informe `INFORME_INCONSISTENCIAS.md`, y la app deja como campos editables los datos que dependen de reservas reales.
@@ -201,7 +202,7 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 
 ### 6.2 Service worker
 
-- Caché versionada: **`ct26-v3.2.0`**.
+- Caché versionada: **`ct26-v3.2.1`**.
 - Precarga del shell (HTML, manifest, iconos), de la configuración de ilustraciones y de las 58 imágenes WebP referenciadas por la interfaz.
 - La caché queda con **67 entradas** (shell, configuración e imágenes) tras la instalación.
 - Navegación: **network-first** con respaldo en caché; también responde con el shell ante un error 5xx del servidor o proxy.
@@ -348,7 +349,8 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 | 13 | Toda la información del plan familiar fue incorporada | **OK con salvedades** | Itinerario 20–30, tren del 23, alojamientos y reservas pendientes incorporados; hora del vuelo, dirección exacta y números de reserva siguen pendientes y se documentan en `INFORME_INCONSISTENCIAS.md`. |
 | 14 | Las fotografías corresponden a los lugares y están acreditadas | **OK** | 58 imágenes WebP, 65 elementos `<img>`, 0 rutas rotas, 0 sin alt y todas con dimensiones; 11 claves de ilustración resueltas; atribuciones y notas en `CREDITOS.md`. |
 | 15 | Las galerías y el visor ampliado funcionan | **OK** | Apertura desde portada, encabezados y galerías; foco en el botón de cierre; Escape cierra; sin errores de consola. |
-| 16 | Las imágenes nuevas cargan sin conexión | **OK** | Las 58 imágenes y `ilustraciones.js` están en la caché `ct26-v3.2.0`; carga desde caché verificada. |
+| 16 | Las imágenes nuevas cargan sin conexión | **OK** | Las 58 imágenes y `ilustraciones.js` están en la caché `ct26-v3.2.1`; carga desde caché verificada. |
+| 17 | Las 10 cabeceras del itinerario muestran la foto completa | **OK** | Medidas a 453 y 1020 px de ancho: `object-fit: contain` sin recorte ni desbordamiento; pies visibles y alturas adaptadas a foto horizontal, cuadrada o vertical. |
 
 ### 10.1 Pruebas adicionales
 
@@ -364,7 +366,8 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 - Comprobación de las 11 claves `data-illustration` contra `window.CONTENT_IMAGES` (ruta y alt coincidentes).
 - Prueba del visor ampliado desde la portada y desde una galería, cierre con Escape y retorno de foco.
 - Comprobación de que marcar y desmarcar una actividad del itinerario deja `localStorage` sin diferencias.
-- Comprobación de que la caché `ct26-v3.2.0` contiene la portada, la configuración y las 58 imágenes.
+- Comprobación de que la caché `ct26-v3.2.1` contiene la portada, la configuración y las 58 imágenes.
+- Revisión de las 10 cabeceras del itinerario en móvil y escritorio: imagen completa, sin recorte, pie legible y sin desbordamiento.
 
 ---
 
@@ -393,6 +396,7 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 | El look elegante conservaba una insignia «3/3» incrustada en la imagen original. | Se recortó la franja superior y se reoptimizó a WebP. |
 | Varias imágenes eran demasiado pesadas para una PWA móvil. | Se recompilaron a menor resolución y calidad controlada; el total quedó en ~6,35 MB. |
 | En móvil la portada ocultaba el Capitolio detrás del texto. | Se ajustó el degradado y la textura del titular en anchos ≤560 px. |
+| Las cabeceras del itinerario recortaban las fotos con `object-fit: cover` y el zoom impedía identificar el lugar. | Se muestran completas con `object-fit: contain` sobre un fondo desenfocado de la misma imagen; el pie pasa debajo y la altura del marco se adapta a la proporción horizontal, cuadrada o vertical. |
 | El verificador temporal de anchos de escritorio seguía en la carpeta. | Se eliminó `_preview-desktop.html` antes de la entrega. |
 
 ---
@@ -440,7 +444,7 @@ Las rutas del manifest y del SW son relativas (`./`), por lo que funcionan en la
 Al modificar HTML, CSS, JS o imágenes:
 
 1. Cambiar `APP_VERSION` en `index.html` y la versión visible en Datos.
-2. Cambiar `CACHE` en `sw.js` (`ct26-v3.2.0` → nueva versión).
+2. Cambiar `CACHE` en `sw.js` (`ct26-v3.2.1` → nueva versión).
 3. Revisar la lista `SHELL`/`IMAGES` si se añaden o eliminan recursos.
 4. Volver a probar instalación, offline y actualización.
 5. Exportar un respaldo antes de cambiar datos de usuario.
@@ -449,4 +453,4 @@ Al modificar HTML, CSS, JS o imágenes:
 
 ## 14. Conclusión
 
-La entrega cumple el objetivo funcional: una guía de viaje premium, instalable, utilizable sin conexión para lo esencial, con itinerario de 11 jornadas, mapas, tren, clima, equipaje, reservas, presupuesto, diario y asistente BYOP. La versión **3.2.0** añade un rediseño editorial con portada, capítulos, galerías y visor ampliado, apoyado en 58 imágenes WebP locales y una configuración editable, sin alterar los textos ni los datos del viaje. Las funciones críticas fueron probadas y las limitaciones se declaran de forma explícita. Las fechas y el tren quedaron alineados con el plan familiar confirmado; la hora del vuelo, las direcciones exactas y los números de reserva siguen pendientes y quedan registrados en `INFORME_INCONSISTENCIAS.md` para que la familia los complete antes de salir.
+La entrega cumple el objetivo funcional: una guía de viaje premium, instalable, utilizable sin conexión para lo esencial, con itinerario de 11 jornadas, mapas, tren, clima, equipaje, reservas, presupuesto, diario y asistente BYOP. La versión **3.2.1** añade un rediseño editorial con portada, capítulos, galerías y visor ampliado, apoyado en 58 imágenes WebP locales y una configuración editable, y corrige las cabeceras del itinerario para que cada fotografía se vea completa, sin recortes ni ampliaciones, sin alterar los textos ni los datos del viaje. Las funciones críticas fueron probadas y las limitaciones se declaran de forma explícita. Las fechas y el tren quedaron alineados con el plan familiar confirmado; la hora del vuelo, las direcciones exactas y los números de reserva siguen pendientes y quedan registrados en `INFORME_INCONSISTENCIAS.md` para que la familia los complete antes de salir.

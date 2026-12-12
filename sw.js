@@ -3,7 +3,7 @@
    network-first con respaldo en caché; recursos estáticos
    stale-while-revalidate. Las APIs externas no se cachean. */
 
-const CACHE = 'ct26-v3.2.0';
+const CACHE = 'ct26-v3.2.1';
 const SHELL = [
   './',
   './index.html',

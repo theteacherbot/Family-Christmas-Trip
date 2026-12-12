@@ -267,9 +267,13 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .day-main h3{font-size:clamp(22px,2.8vw,29px);margin:0 0 4px}
 .day-main .day-meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
 .day-main .day-summary{color:var(--mist);font-size:13.5px;margin:0 0 12px;max-width:820px}
-.day-photo{position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);background:#0a2232;height:clamp(160px,24vw,300px)}
-.day-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.day-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 10px;background:linear-gradient(0deg,rgba(4,18,29,.94),rgba(4,18,29,.35) 62%,transparent);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:11px;line-height:1.4;color:#e5edf0}
+.day-photo{position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);background:#0a2232}
+.day-photo-frame{position:relative;height:clamp(220px,26vw,330px);overflow:hidden;background:#0a2232;isolation:isolate}
+.day-photo--square .day-photo-frame{height:clamp(270px,34vw,400px)}
+.day-photo--portrait .day-photo-frame{height:clamp(320px,40vw,460px)}
+.day-photo-frame::before{content:"";position:absolute;inset:-18px;background-image:linear-gradient(180deg,rgba(4,18,29,.3),rgba(4,18,29,.56)),var(--photo);background-size:cover;background-position:center;filter:blur(18px) brightness(.5) saturate(.85);transform:scale(1.06);z-index:-1}
+.day-photo-frame img{position:absolute;inset:0;margin:auto;z-index:1;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;border:1px solid rgba(255,255,255,.1);box-shadow:0 16px 36px rgba(0,0,0,.38)}
+.day-photo figcaption{position:static;padding:10px 14px 11px;background:linear-gradient(180deg,rgba(8,28,42,.98),rgba(4,18,29,.98));border-top:1px solid rgba(216,180,111,.16);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:11px;line-height:1.4;color:#e5edf0}
 .day-photo .photo-tag{font-size:9px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:#0b1c27;background:var(--gold);border-radius:999px;padding:3px 7px;white-space:nowrap}
 .day-photo .photo-credit{font-size:9.5px;color:#b9c9d1}
 .day-photo figcaption>span:not(.photo-tag):not(.photo-credit){flex:1 1 auto;min-width:150px}
@@ -1897,7 +1901,7 @@ h1,h2,h3,h4{text-wrap:balance}
         <h3>Funcionamiento sin conexión</h3>
         <p class="small">El service worker guarda el HTML, los estilos, las imágenes y los archivos PWA. Sin internet puedes consultar el itinerario, las listas, el tren, las reservas y el diario. El clima en vivo, los mapas, la conversión de moneda y el asistente requieren conexión.</p>
         <div class="kv"><span>Service worker</span><b id="swStatus">Comprobando…</b></div>
-        <div class="kv"><span>Versión de caché</span><b>ct26-v3.2.0</b></div>
+        <div class="kv"><span>Versión de caché</span><b>ct26-v3.2.1</b></div>
         <div class="kv"><span>Instalación</span><b id="pwaStatus">Depende del navegador</b></div>
         <p class="source-note">Para instalar la PWA necesitas Chrome o Edge y una URL HTTPS o localhost. Abrir el archivo con doble clic permite ver la app, pero no activa la instalación ni el modo offline.</p>
       </div>
@@ -1989,7 +1993,7 @@ h1,h2,h3,h4{text-wrap:balance}
    ========================================================================= */
 'use strict';
 
-const APP_VERSION = '3.2.0';
+const APP_VERSION = '3.2.1';
 const STORAGE_PREFIX = 'ct26.';
 const TRIP_START = new Date('2026-12-20T01:00:00-05:00');
 const TRIP_END = new Date('2026-12-31T00:00:00-05:00');
@@ -2056,6 +2060,8 @@ const ITINERARY = [
     "photoCaption": "CityCenterDC, una de las paradas del primer paseo navideño.",
     "photoCredit": "Fotografía de los documentos del viaje",
     "photoPosition": "center 55%",
+    "photoWidth": 527,
+    "photoHeight": 352,
     "clothing": "Ropa cómoda para volar y capas fáciles de quitar. Abrigo, bufanda, gorro y guantes a mano en el equipaje de cabina: al llegar de madrugada el frío se nota.",
     "observations": "El horario de ingreso al apartamento puede condicionar el descanso de la tarde; confírmalo con el alojamiento. No se inventan horarios de vuelo, de check-in ni de ingreso.",
     "links": [
@@ -2140,6 +2146,8 @@ const ITINERARY = [
     "photoCaption": "El Lincoln Memorial nevado, uno de los hitos del eje monumental.",
     "photoCredit": "Victoria Stauffenberg · NPS / NPGallery · dominio público",
     "photoPosition": "center center",
+    "photoWidth": 1200,
+    "photoHeight": 668,
     "clothing": "Camiseta térmica, suéter, abrigo cortaviento, gorro, guantes y bufanda. Calzado cómodo e impermeable y una capa extra para el viento del Mall.",
     "observations": "El Mall está expuesto al viento y las distancias se sienten más largas de lo que parece en el mapa. La visita a la Casa Blanca es exterior: no se gestiona entrada al interior desde esta guía.",
     "links": [
@@ -2280,6 +2288,8 @@ const ITINERARY = [
     "photoCaption": "El Capitolio nevado al amanecer.",
     "photoCredit": "USCapitol · dominio público",
     "photoPosition": "center 45%",
+    "photoWidth": 1200,
+    "photoHeight": 692,
     "clothing": "Capas fáciles de quitar: los museos están muy calefaccionados. Camiseta térmica, suéter, abrigo, bufanda y calzado cómodo.",
     "observations": "El Capitolio y la Biblioteca del Congreso figuran como reservas pendientes. Confirma el pase, la hora de encuentro y los controles de seguridad antes de salir del apartamento.",
     "links": [
@@ -2388,6 +2398,8 @@ const ITINERARY = [
     "photoCaption": "La Gran Sala de Washington Union Station, antes de tomar el Amtrak.",
     "photoCredit": "Frank Schulenburg · Wikimedia Commons · CC BY-SA 4.0",
     "photoPosition": "center 50%",
+    "photoWidth": 1200,
+    "photoHeight": 1040,
     "clothing": "Conjunto cómodo para el tren y capas fáciles de quitar. Zapatos cómodos, bufanda y una chaqueta ligera para el interior; el abrigo, a mano.",
     "observations": "Los horarios de Amtrak son los del plan familiar: 1:25 p. m.–4:50 p. m. Confirma en el billete la vía, la puerta y cualquier cambio. La llegada al alojamiento es estimada y depende del Metro y del equipaje.",
     "links": [
@@ -2514,6 +2526,8 @@ const ITINERARY = [
     "photoCaption": "La Gran Sala de Grand Central Terminal.",
     "photoCredit": "D. Benjamin Miller · Wikimedia Commons · CC0",
     "photoPosition": "center 45%",
+    "photoWidth": 1200,
+    "photoHeight": 1147,
     "clothing": "Conjunto especial pero cómodo para la Nochebuena: suéter elegante, pantalón oscuro, abrigo camel o el más elegante, bufanda y calzado resistente.",
     "observations": "El 24 de diciembre algunos comercios y atracciones cierran antes. Confirma los horarios de Grand Central, la Biblioteca y Bryant Park. La cena especial es en el apartamento.",
     "links": [
@@ -2658,6 +2672,8 @@ const ITINERARY = [
     "photoCaption": "Bethesda Terrace y su fuente, en Central Park.",
     "photoCredit": "Julian Lupyan · Wikimedia Commons · CC0",
     "photoPosition": "center 55%",
+    "photoWidth": 1200,
+    "photoHeight": 898,
     "clothing": "Térmica, suéter grueso, abrigo, botas y guantes. Lleva una capa extra y una bebida caliente si el viento está fuerte.",
     "observations": "El 25 de diciembre muchos comercios, museos y restaurantes cierran o cambian horario. El plan familiar concentra el almuerzo y la cena en el apartamento.",
     "links": [
@@ -2738,6 +2754,8 @@ const ITINERARY = [
     "photoCaption": "La Estatua de la Libertad, destino del ferry del 26 de diciembre.",
     "photoCredit": "Elcobbola · Wikimedia Commons · dominio público",
     "photoPosition": "center 30%",
+    "photoWidth": 1200,
+    "photoHeight": 1658,
     "clothing": "Capas térmicas, abrigo cortaviento y calzado impermeable. En el agua el viento puede ser intenso; lleva gorro y guantes.",
     "observations": "La reserva del ferry está pendiente. Llega con margen al control de seguridad y confirma el punto de embarque en Battery Park. El Memorial exterior es gratuito; el museo requiere entrada.",
     "links": [
@@ -2854,6 +2872,8 @@ const ITINERARY = [
     "photoCaption": "El puente de Brooklyn bajo la nieve.",
     "photoCredit": "Emanuel Hahn · Unsplash / Wikimedia Commons · CC0",
     "photoPosition": "center center",
+    "photoWidth": 1200,
+    "photoHeight": 800,
     "clothing": "Jeans, suéter, abrigo, accesorios cálidos y calzado con buena suela. En el puente el viento es fuerte: bufanda, gorro y guantes son imprescindibles.",
     "observations": "Cruza el puente caminando solo si el clima y el viento lo permiten. Calcula la hora de regreso y el frío; al atardecer las fotos son mejores, pero la temperatura baja rápido.",
     "links": [
@@ -2970,6 +2990,8 @@ const ITINERARY = [
     "photoCaption": "La entrada del Museo Americano de Historia Natural, en Central Park West.",
     "photoCredit": "Ajay Suresh · Wikimedia Commons · CC BY 2.0",
     "photoPosition": "center 45%",
+    "photoWidth": 1200,
+    "photoHeight": 900,
     "clothing": "Capas térmicas y calzado cómodo. El museo está calefaccionado y el paseo por Central Park es al aire libre: alterna capas.",
     "observations": "La entrada al AMNH sigue pendiente de reserva. Confirma el horario, el tipo de entrada y las salas que queréis priorizar. El paseo por Central Park y Upper West Side es flexible.",
     "links": [
@@ -3072,6 +3094,8 @@ const ITINERARY = [
     "photoCaption": "Times Square, una de las paradas del último día completo en Nueva York.",
     "photoCredit": "Jakub Hałun · Wikimedia Commons · CC BY 4.0",
     "photoPosition": "center 55%",
+    "photoWidth": 1200,
+    "photoHeight": 801,
     "clothing": "Conjunto cómodo y bonito, abrigo, bufanda y zapatos resistentes. Deja espacio en la maleta para las compras y lleva la documentación a mano.",
     "observations": "La visita al mirador es opcional y la reserva sigue pendiente: elige Top of the Rock o SUMMIT según precio, horario y clima. El traslado al aeropuerto depende del horario del vuelo, que no está confirmado.",
     "links": [
@@ -4489,6 +4513,8 @@ function renderItinerary() {
   const notes = getStored(STORE_KEYS.notes, {});
   list.innerHTML = filteredDays.map(day => {
     const dayProgress = getDayProgress(day);
+    const photoRatio = day.photoWidth && day.photoHeight ? day.photoWidth / day.photoHeight : 1.5;
+    const photoShape = photoRatio > 1.4 ? 'landscape' : photoRatio >= 1 ? 'square' : 'portrait';
     return `<article class="day-card" id="${day.id}" data-day-card="${day.id}">
       <div class="day-side">
         <div class="weekday">${escapeHtml(day.weekday)}</div>
@@ -4512,8 +4538,10 @@ function renderItinerary() {
           </div>
         </div>
         <p class="day-summary">${escapeHtml(day.summary)}</p>
-        ${day.photo ? `<figure class="day-photo">
-          <img src="${escapeAttr(day.photo)}" alt="${escapeAttr(day.photoAlt || day.title)}" loading="lazy" width="1200" height="520" style="object-position:${escapeAttr(day.photoPosition || 'center')}">
+        ${day.photo ? `<figure class="day-photo day-photo--${photoShape}" style="--photo:url('${escapeAttr(day.photo)}')">
+          <div class="day-photo-frame">
+            <img src="${escapeAttr(day.photo)}" alt="${escapeAttr(day.photoAlt || day.title)}" loading="lazy" width="${day.photoWidth || 1200}" height="${day.photoHeight || 800}" style="object-position:${escapeAttr(day.photoPosition || 'center')}">
+          </div>
           <figcaption>
             <span class="photo-tag">Imagen de referencia</span>
             <span>${escapeHtml(day.photoCaption || '')}</span>

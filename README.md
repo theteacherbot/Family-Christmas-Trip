@@ -20,13 +20,14 @@ La app reúne el itinerario, los mapas, los datos del tren, el clima, las maleta
 
 ## Diseño editorial e ilustraciones
 
-La versión **3.2.0** incorpora un rediseño inspirado en una revista de viajes: azul medianoche, azul hielo, dorado champán, crema y vino; reglas finas, numeración de capítulo y fotografías enmarcadas.
+La versión **3.2.1** incorpora un rediseño inspirado en una revista de viajes: azul medianoche, azul hielo, dorado champán, crema y vino; reglas finas, numeración de capítulo y fotografías enmarcadas.
 
 - **Portada**: Capitolio nevado como fondo, inserto del árbol del Rockefeller Center y cuenta atrás.
 - **Encabezados de capítulo** con imagen lateral o inferior según el ancho de pantalla.
 - **Galerías editoriales**: looks de vestuario, cápsulas, accesorios, puntos fotográficos, interior de la maleta y dúos de reservas.
 - **Visor ampliado (lightbox)** para las imágenes de portada, encabezados y galerías.
 - **Lookbook responsive**: 5 columnas en escritorio, 3 en tablet y 2 en móvil.
+- **Cabeceras del itinerario (3.2.1)**: cada fotografía se muestra completa, sin recorte, sobre un fondo desenfocado de la misma imagen; el pie de foto pasa debajo y la altura del marco se adapta a la proporción horizontal, cuadrada o vertical.
 
 Las imágenes viven en `assets/img/` (58 archivos WebP, ~6,35 MB) y se organizan en `interfaz/`, `washington/`, `new-york/`, `vestuario/`, `accesorios/` y `actividades/`, además de los archivos de nivel superior heredados.
 
@@ -63,4 +64,4 @@ Las imágenes externas y sus licencias se detallan en `CREDITOS.md`.
 
 ## Versión
 
-**3.2.0** · caché `ct26-v3.2.0`
+**3.2.1** · caché `ct26-v3.2.1`
