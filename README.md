@@ -13,14 +13,14 @@ La app reúne el itinerario, los mapas, los datos del tren, el clima, las maleta
 - Listas de equipaje para él, ella y la lista maestra.
 - **10 tarjetas de experiencias**: 5 reservas pendientes y 5 planes adicionales.
 - Presupuesto en USD con conversión a COP.
-- Diario con fotografías y almacenamiento local.
+- Álbum familiar de recuerdos sin tope artificial de entradas o fotos; fotos originales en IndexedDB.
 - Asistente IA BYOP con Pollinations.
 - Exportación e importación de copias JSON.
 - Funcionamiento offline mediante service worker.
 
 ## Diseño editorial e ilustraciones
 
-La versión **3.2.1** incorpora un rediseño inspirado en una revista de viajes: azul medianoche, azul hielo, dorado champán, crema y vino; reglas finas, numeración de capítulo y fotografías enmarcadas.
+La versión **3.3.0** incorpora un rediseño inspirado en una revista de viajes: azul medianoche, azul hielo, dorado champán, crema y vino; reglas finas, numeración de capítulo y fotografías enmarcadas. Mantiene la corrección 3.2.1 de las cabeceras del itinerario.
 
 - **Portada**: Capitolio nevado como fondo, inserto del árbol del Rockefeller Center y cuenta atrás.
 - **Encabezados de capítulo** con imagen lateral o inferior según el ancho de pantalla.
@@ -49,6 +49,15 @@ http://127.0.0.1:8765/
 
 Abrir `index.html` con doble clic permite ver la interfaz, pero no activa el service worker, la instalación PWA ni el modo offline.
 
+## Álbum, almacenamiento y actualización
+
+- Cada recuerdo permite título, fecha, ciudad/lugar, narración y cualquier número de fotografías, dentro de la cuota disponible del navegador.
+- Las fotos se guardan en IndexedDB como Blobs originales, sin compresión, y sus metadatos se asocian al recuerdo. `localStorage` queda reservado para datos pequeños.
+- Al actualizar desde una versión anterior, la base `ct26-diary` sube de versión y migra fotos Base64 existentes de forma transaccional; la copia antigua `diaryFallback` se conserva si la migración no pudo verificarse.
+- Para reducir riesgos, haz una copia desde **Datos y respaldo → Exportar copia JSON** antes de limpiar datos del navegador, cambiar de dispositivo o restaurar.
+- Para actualizar una PWA instalada: con conexión, cierra otras pestañas de la app que aún estén abiertas, vuelve a abrirla y recarga. La caché nueva es `ct26-v3.3.0`; no desinstales ni borres los datos del sitio, pues recuerdos, fotos y versiones nuevas se actualizan sin cambiar el origen/URL.
+- Si el navegador indica que IndexedDB está bloqueada, cierra otras ventanas/pestañas antiguas de la app y vuelve a cargar; los datos existentes no se deben borrar.
+
 ## Documentación
 
 - `LEEME.txt`: instrucciones de uso, instalación, respaldo, privacidad y solución de problemas.
@@ -64,4 +73,4 @@ Las imágenes externas y sus licencias se detallan en `CREDITOS.md`.
 
 ## Versión
 
-**3.2.1** · caché `ct26-v3.2.1`
+**3.3.0** · caché `ct26-v3.3.0`

@@ -1,10 +1,10 @@
 # Informe de auditoría técnica — Family Christmas Trip 2026
 
 **Aplicación:** Family Christmas Trip 2026 (PWA familiar)
-**Versión entregada:** 3.2.1
+**Versión entregada:** 3.3.0
 **Fecha del informe:** 11 de diciembre de 2026
 **Ámbito:** auditoría, rediseño editorial, implementación y pruebas de la guía de viaje Washington D. C. (20–23 de diciembre), Amtrak (23 de diciembre) y Nueva York (23–30 de diciembre de 2026), con regreso a Medellín el 30.
-**Estado:** entrega funcional, probada en navegador de escritorio y en anchos móviles. Sin errores de consola en la carga y navegación normal.
+**Estado:** versión 3.3.0 implementada; sintaxis JS validada y flujos principales de álbum, migración y respaldo verificados en Chromium de escritorio. Agotamiento real, decisión afirmativa de borrado por interfaz y viewport móvil emulado siguen siendo limitaciones documentadas.
 
 ---
 
@@ -19,12 +19,13 @@ Resultados principales:
 - **Tres listas de equipaje** separadas (él, ella y lista maestra), con 110, 54 y 61 artículos base respectivamente, cantidades editables, artículos personalizados y reinicio con confirmación.
 - **10 experiencias/reservas**: 5 entradas pendientes de reservar y 5 planes adicionales, con estado, fecha, confirmación y notas.
 - **Presupuesto en USD** con gastos, saldo, gráfico por categoría, filtros y conversión a COP con tasa real fechada.
-- **Diario con fotografías** comprimidas en el dispositivo, almacenamiento en IndexedDB, edición, ampliación y borrado con confirmación.
+- **Álbum familiar 3.3.0**: recuerdos sin límite artificial, metadatos en IndexedDB y fotos originales como `Blob` en un almacén separado; alta posterior de fotos, edición, eliminación individual, detalle y lightbox navegable.
 - **Asistente IA BYOP**: sin clave embebida, OAuth/PKCE opcional o clave `sk_...` manual, validación, reintento y mensajes de error claros.
 - **Respaldo JSON** de exportación e importación validada, sin incluir la clave de Pollinations.
 - **PWA instalable** y con funcionamiento offline del shell y de las vistas principales.
 - **Rediseño editorial 3.2.0**: portada con Capitolio y Rockefeller, capítulos numerados, galerías, visor ampliado y 58 imágenes WebP locales organizadas por tema.
 - **Corrección 3.2.1**: las cabeceras del itinerario muestran la fotografía completa, sin recorte ni zoom, sobre un fondo desenfocado de la misma imagen; el pie pasa debajo y el marco adopta una altura acorde con la proporción de cada foto.
+- **Álbum 3.3.0**: IndexedDB `ct26-diary` esquema v2 (`entries` + `photos`); migración en la actualización desde Base64, solicitud de cuota persistente, manejo explícito de cuota y copia JSON portable con imágenes en calidad original.
 - **Lighthouse:** 100/100/100 en Accesibilidad, Buenas prácticas y SEO en la auditoría local. La puntuación de Rendimiento depende del equipo, la red y la extensión con la que se ejecute; no se declara aquí una cifra que no se haya medido de forma reproducible.
 
 No se inventaron fechas, horarios, reservas, precios, coordenadas ni datos personales. Tampoco se alteraron los textos ni los datos funcionales con motivo del rediseño: solo se ajustaron pies de foto, etiquetas y textos alternativos de las nuevas imágenes. Las contradicciones documentales se trasladaron al informe `INFORME_INCONSISTENCIAS.md`, y la app deja como campos editables los datos que dependen de reservas reales.
@@ -124,7 +125,7 @@ La interfaz usa `hidden` y atributos ARIA para cambiar de vista, sin recargar la
 | **Maletas** | Pestañas “Mi maleta”, “La maleta de ella” y “Lista maestra”; 110/54/61 artículos base, cantidades, artículos propios, progreso, inspiración y tablas de vestuario. | Marcado y desmarcado; cantidades; alta/baja de artículos personalizados; reinicio con confirmación; tablas diaria y original; persistencia. |
 | **Experiencias** | 10 tarjetas con ciudad, estado, fecha, confirmación y notas; filtros por ciudad y estado. | Cambios de estado, fecha y notas persisten; filtros funcionan; las tarjetas sin imagen usan un marcador visual, no una imagen rota. |
 | **Presupuesto** | Monto total, gastos por categoría/ciudad, edición, borrado, saldo, porcentaje, dona, leyenda y conversión USD/COP. | Suma, saldo y porcentaje correctos; alta/edición/borrado; filtros; tasa real y conversión; persistencia. |
-| **Diario** | Entradas con fecha, ciudad, título, lugar, texto, valoración, etiquetas y hasta 3 fotos; búsqueda y filtro; edición; lightbox; borrado. | Guardado en IndexedDB; compresión; recarga conserva entradas; edición y borrado con confirmación; fotos visibles y ampliables. |
+| **Álbum / Diario** | Recuerdos con fecha, ciudad, lugar, título, narración, valoración, etiquetas y fotos sin tope artificial; búsqueda, orden y filtro; alta de fotos en edición, borrado individual, detalle y lightbox. | Navegador de escritorio: alta con múltiples fotos, persistencia tras recarga, añadir fotos en una edición, navegación en lightbox, edición de metadatos y conversión de datos para copia portable. Ver lista detallada en §10. |
 | **Asistente IA** | Contexto del viaje, modelo seleccionable, OAuth/PKCE o clave manual, historial de chat, reintento y estados de carga/error. | Sin clave muestra aviso; clave inválida muestra 401 y opción de reintentar; OAuth valida `state` y gestiona cancelación/error; no hay clave en el código. |
 | **Datos y respaldo** | Exportación JSON, importación con validación, estadísticas de almacenamiento, información de privacidad, reinicio total y estado de versión. | Exportación descarga JSON válido; importación combina o reemplaza con validación; reinicio borra localStorage, IndexedDB y clave de sesión; recarga limpia. |
 | **Global / PWA** | Instalación, aviso offline, service worker, caché versionada, atajos, iconos y manifest. | Manifest y SW válidos; instalación disponible en contexto seguro; navegación offline desde caché; sin errores de consola. |
@@ -165,17 +166,17 @@ Se usa el prefijo `ct26.` para las claves de `localStorage`:
 | `ct26.aiModel` | Modelo de texto elegido. |
 | `ct26.lastBackup` | Fecha de la última exportación. |
 | `ct26.prefs` | Preferencias de interfaz. |
-| `ct26.diaryFallback` | Respaldo del diario si IndexedDB no está disponible. |
+| `ct26.diaryFallback` | Respaldo heredado temporal para completar una migración; no es destino de nuevas fotos y solo se elimina tras verificar las referencias migradas. |
 | `ct26.pollinationsKey` | Clave de Pollinations solo si el usuario activa “recordar”; por defecto va en `sessionStorage`. |
 
-El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `entries`). Si IndexedDB falla, se usa `localStorage` como respaldo y se avisa al usuario. Las fotos se reducen a un máximo de 1280 px, se convierten a JPEG y se limitan a 3 por entrada y 15 MB por archivo de origen.
+El diario usa IndexedDB `ct26-diary`, esquema 2: `entries` almacena metadatos y referencias; `photos` almacena cada Blob original. No se comprime ni se limita artificialmente el número o tamaño individual de las imágenes; la cuota efectiva la determina el navegador y el dispositivo. Si IndexedDB falla, se conserva el antiguo `diaryFallback` para lectura/migración y se informa; las fotos nuevas no se copian a localStorage. Los cambios que no pueden persistirse se rechazan de manera explícita. La aplicación solicita persistencia mediante acción del usuario cuando la API está disponible.
 
 ### 5.2 Exportación e importación
 
-- La exportación genera un JSON con versión, fecha, itinerario, notas, tren, listas, experiencias, presupuesto, gastos, modelo, preferencias y diario con fotos reducidas.
+- La exportación genera un JSON con versión, fecha, itinerario, notas, tren, listas, experiencias, presupuesto, gastos, modelo, preferencias y diario con fotos originales serializadas como Base64 portable; el archivo puede ser grande.
 - **No incluye** la clave de Pollinations.
 - La importación valida estructura, versión, tipos y límites; normaliza entradas del diario y evita inyección de HTML.
-- Modos: **combinar** (conserva lo actual y añade/actualiza) y **reemplazar** (sustituye los datos importados).
+- Modos: **fusionar** (conserva datos actuales y añade recuerdos con IDs que faltan) y **reemplazar** (después de confirmar, sustituye los datos y álbum por los de la copia).
 - Si el archivo no es válido, se muestra un error y no se modifica el estado.
 - El reinicio total pide confirmación, borra localStorage, IndexedDB y la clave de sesión, y recarga la app.
 
@@ -202,7 +203,7 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 
 ### 6.2 Service worker
 
-- Caché versionada: **`ct26-v3.2.1`**.
+- Caché versionada: **`ct26-v3.3.0`**.
 - Precarga del shell (HTML, manifest, iconos), de la configuración de ilustraciones y de las 58 imágenes WebP referenciadas por la interfaz.
 - La caché queda con **67 entradas** (shell, configuración e imágenes) tras la instalación.
 - Navegación: **network-first** con respaldo en caché; también responde con el shell ante un error 5xx del servidor o proxy.
@@ -213,7 +214,7 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 
 ### 6.3 Pruebas offline
 
-1. Se cargó la app con el servidor local y se esperó a que el SW tomara el control y llenara la caché.
+1. Se cargó la app con el servidor local y se esperó a que el SW tomara el control y llenara la caché. Esta evidencia corresponde a la prueba previa de la shell 3.2.1; el SW 3.3.0 mantiene la lista de shell y recursos y usa un nombre de caché nuevo.
 2. Se detuvo el servidor (`127.0.0.1:8765`) y se comprobó que la URL ya no respondía.
 3. Se recargó la app: el shell y el itinerario cargaron desde caché con las 11 jornadas, 77 actividades, 10 experiencias y los 65 elementos `<img>` visibles o decodificados, **sin errores de consola**. La caché contenía **67 entradas** (shell, configuración y 58 imágenes).
 4. El indicador de conectividad refleja `navigator.onLine`: muestra “Sin conexión” cuando el dispositivo pierde la red. En esta prueba solo se detuvo el servidor local, así que el equipo seguía en línea y el indicador permaneció en “En línea”; la carga desde caché se confirmó por la respuesta del service worker.
@@ -294,7 +295,7 @@ El diario y sus fotos se guardan en IndexedDB (`christmasTripDiary` / almacén `
 
 ### 9.2 Responsive
 
-Se probaron anchos de **390 px, 614 px, 768 px, 1024 px y 1440 px**, además de escritorio:
+La versión previa fue probada a **390 px, 614 px, 768 px, 1024 px y 1440 px**, además de escritorio. Para el álbum 3.3.0 se revisan las reglas responsive existentes; no se declara una nueva emulación por dispositivo para esta entrega:
 
 - Sin desbordamiento horizontal.
 - Menú lateral abre y cierra correctamente; se cierra al elegir una vista y con Escape.
@@ -306,7 +307,7 @@ Se probaron anchos de **390 px, 614 px, 768 px, 1024 px y 1440 px**, además de 
 - **Galerías**: rejilla 2×2 en móvil y cuatro columnas en escritorio; los dúos de reservas pasan a una columna con altura uniforme de 300 px.
 - La tira editorial de Inicio mantiene cuatro figuras de 250 px en escritorio y una columna en móvil.
 
-Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, sin imágenes rotas y con los conteos esperados (4 fotos en la tira de Inicio, 11 jornadas, 77 actividades, 10 experiencias). Se corrigieron dos desbordamientos detectados en una pasada anterior: la rejilla de zonas de Mapas y la tabla de clima en pantallas estrechas. El verificador temporal de anchos (`_preview-desktop.html`) se eliminó antes de la entrega.
+Verificación previa 3.2.1: las 11 vistas se abrieron sin desbordamiento horizontal, sin imágenes rotas y con los conteos esperados (4 fotos en la tira de Inicio, 11 jornadas, 77 actividades, 10 experiencias). Se corrigieron entonces dos desbordamientos: la rejilla de zonas de Mapas y la tabla de clima. Esa medición no debe interpretarse como una prueba nueva del álbum en 3.3.0.
 
 ### 9.3 Rendimiento
 
@@ -316,7 +317,7 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 - Total de imágenes: **58 archivos, ~6,35 MB**. El look de vestuario elegante se recortó para retirar una insignia de interfaz incrustada.
 - Renderizado bajo demanda por vista y listas acotadas.
 - Service worker con precarga y actualización en segundo plano.
-- El coste principal son las fotografías del diario, que se comprimen antes de guardarse.
+- El consumo adicional principal son las fotos personales originales del álbum; no se comprimen y depende de la selección y cuota del dispositivo.
 
 ### 9.4 Fotografías y créditos
 
@@ -335,30 +336,30 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 | # | Prueba exigida | Resultado | Evidencia / observación |
 |---:|---|---|---|
 | 1 | Todas las secciones abren correctamente | **OK** | 11/11 vistas; navegación por menú, atajos y enlaces internos. |
-| 2 | No hay errores JavaScript | **OK** | Consola limpia en carga inicial y cambio de vistas; `node --check sw.js` correcto; sin errores al usar formularios y modales. |
+| 2 | No hay errores JavaScript | **OK en cargas probadas** | `vm.Script` analizó el JS inline, `node --check sw.js` correcto y consola sin errores en las recargas/comprobaciones de escritorio registradas. No equivale a cobertura exhaustiva de todos los errores de cuota o restauración. |
 | 3 | Todos los botones ejecutan su función | **OK** | Se recorrieron acciones principales de cada vista: filtros, pestañas, guardar, editar, borrar, exportar, importar, instalar, reintentar y reiniciar. |
 | 4 | Las listas guardan su estado | **OK** | Itinerario, equipaje y experiencias conservan estado tras recargar. |
 | 5 | El presupuesto calcula correctamente | **OK** | Se probaron total, suma de gastos, saldo, porcentaje, edición, borrado, filtros y conversión. |
-| 6 | El diario guarda y elimina recuerdos | **OK** | Alta con fotos, recarga, edición, lightbox y borrado con confirmación. |
+| 6 | El álbum guarda, actualiza y elimina recuerdos/fotos | **OK en flujos de datos; UI de confirmación parcial** | Alta con varias fotos, persistencia tras recargar, alta posterior, conversión portable, migración v1 y `diaryFallback` aislado, borrado de una foto (ID comprobado antes/después) y borrado completo del recuerdo/fotos verificados. Se comprobó cancelar el diálogo sin perder el recuerdo; falta confirmar el botón afirmativo desde la interfaz. |
 | 7 | Mapas y enlaces funcionan | **OK** | Cambio de zona, iframe de Google Maps y enlaces de búsqueda/ruta; enlaces oficiales con `noopener`. |
 | 8 | El asistente gestiona errores de API | **OK** | Sin clave, clave inválida (401), error de red, reintento y cancelación/error de OAuth. |
-| 9 | El diseño funciona en móvil y escritorio | **OK** | 390/614/768/1024/1440 px; 11 vistas sin overflow; lookbook 5/3/2 columnas; galerías 4/2; menú y formularios operativos. |
+| 9 | El diseño funciona en móvil y escritorio | **Previa OK; 3.3.0 parcial** | 3.2.1: 390/614/768/1024/1440 px y las 11 vistas sin overflow. Para 3.3.0 se revisaron reglas CSS del formulario, detalle y lightbox, sin nueva emulación de viewport; requiere repetición visual. |
 | 10 | La PWA puede instalarse | **OK** | Manifest válido, iconos, `start_url`, `scope`, SW y contexto seguro; prompt de instalación disponible. |
-| 11 | Los datos sobreviven a una recarga | **OK** | Itinerario, notas, tren, listas, experiencias, presupuesto, tasa, clima, modelo y diario. |
+| 11 | Los datos sobreviven a una recarga | **OK en escritorio para el álbum** | El fixture conservó seis fotos tras recarga; los fixtures aislados de migración desde v1 y `diaryFallback` también quedaron con sus metadatos y fotos en esquema v2. Se eliminaron solo por IDs de prueba. |
 | 12 | Las funciones offline esenciales operan | **OK** | Shell y vistas desde caché con el servidor detenido; avisos en funciones que requieren red. |
 | 13 | Toda la información del plan familiar fue incorporada | **OK con salvedades** | Itinerario 20–30, tren del 23, alojamientos y reservas pendientes incorporados; hora del vuelo, dirección exacta y números de reserva siguen pendientes y se documentan en `INFORME_INCONSISTENCIAS.md`. |
 | 14 | Las fotografías corresponden a los lugares y están acreditadas | **OK** | 58 imágenes WebP, 65 elementos `<img>`, 0 rutas rotas, 0 sin alt y todas con dimensiones; 11 claves de ilustración resueltas; atribuciones y notas en `CREDITOS.md`. |
 | 15 | Las galerías y el visor ampliado funcionan | **OK** | Apertura desde portada, encabezados y galerías; foco en el botón de cierre; Escape cierra; sin errores de consola. |
-| 16 | Las imágenes nuevas cargan sin conexión | **OK** | Las 58 imágenes y `ilustraciones.js` están en la caché `ct26-v3.2.1`; carga desde caché verificada. |
+| 16 | Las imágenes nuevas cargan sin conexión | **OK** | SW 3.3.0 activo; caché `ct26-v3.3.0` contiene 67 entradas (shell, configuración y 58 imágenes WebP), incluyendo `index.html`. La comprobación fue con red aún disponible; la carga del álbum tras detener servidor no se repitió. |
 | 17 | Las 10 cabeceras del itinerario muestran la foto completa | **OK** | Medidas a 453 y 1020 px de ancho: `object-fit: contain` sin recorte ni desbordamiento; pies visibles y alturas adaptadas a foto horizontal, cuadrada o vertical. |
 
 ### 10.1 Pruebas adicionales
 
-- Exportación JSON descargada y reimportada en modo combinar y reemplazar.
+- Conversión `Blob → JSON Base64 → Blob` comprobada con un PNG sintético. Importación 3.3.0: reemplazo completo con una foto probó que solo queda el álbum del respaldo; fusión de registros y fotos probó que conserva entradas existentes y añade las nuevas. La UI, el diálogo de confirmación del reemplazo y los casos de transacción fallida aún requieren verificación manual.
 - Importación de archivo inválido: rechazo sin pérdida de datos.
 - Reinicio total: borra datos y recarga en estado limpio.
 - Cambio de tasa y clima con red y sin red.
-- Borrado de una entrada del diario y actualización inmediata del contador de almacenamiento.
+- Pruebas previas 3.2.1: exportación/importación, reinicio y borrado de diario; no sustituyen la repetición de esos flujos con el esquema 3.3.0.
 - Instalación y apertura en modo `standalone`.
 - Revisión de enlaces internos `#itinerario`, `#tren`, `#maletas`, `#diario`, etc.
 - Revisión de recursos: todas las imágenes referenciadas existen en `assets/img/` y están en la precarga del SW.
@@ -366,8 +367,22 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 - Comprobación de las 11 claves `data-illustration` contra `window.CONTENT_IMAGES` (ruta y alt coincidentes).
 - Prueba del visor ampliado desde la portada y desde una galería, cierre con Escape y retorno de foco.
 - Comprobación de que marcar y desmarcar una actividad del itinerario deja `localStorage` sin diferencias.
-- Comprobación de que la caché `ct26-v3.2.1` contiene la portada, la configuración y las 58 imágenes.
+- Comprobación histórica de que la caché `ct26-v3.2.1` contiene la portada, la configuración y las 58 imágenes.
 - Revisión de las 10 cabeceras del itinerario en móvil y escritorio: imagen completa, sin recorte, pie legible y sin desbordamiento.
+
+#### Evidencia específica 3.3.0 y asuntos abiertos
+
+- Sintaxis: el bloque JavaScript inline de `index.html` se analizó con `vm.Script`; `node --check sw.js` finalizó correctamente.
+- Navegador de escritorio: se creó un recuerdo sintético con varias fotos y otro con cinco; se abrió detalle/visor, se navegó anterior/siguiente, se añadió otra foto desde edición y se comprobó la persistencia de seis fotos tras recargar. La consola se mantuvo sin errores en las recargas comprobadas.
+- Se inspeccionaron rutas de respaldo JSON y manejo de errores; no se ha completado una restauración real de extremo a extremo en modos fusionar/reemplazar para 3.3.0.
+- En almacenamiento de prueba aislado, migración desde DB v1 con dos fotos Base64 y desde `diaryFallback` con fotos duplicadas: ambos casos produjeron referencias y Blobs verificables; se comprobó que el fallback se retiró solo tras completar la migración. Eliminar y fusionar/reemplazar respaldos con fotos se probó también por las funciones de preparación y transacciones IDB. Los fixtures exactos se eliminaron al finalizar. El diario del usuario no se modificó.
+- No se reprodujo agotamiento real del dispositivo; una simulación controlada de `QuotaExceededError` mantuvo el recuerdo y la foto pendiente. La notificación visual no se dio por verificada, porque el stub de prueba interceptó `toast` de forma incompleta.
+- Se corrigió la medición de borrado: ID guardado antes de la operación; el registro binario desapareció y el segundo ID y el recuerdo permanecieron. Después se verificó que eliminar el recuerdo borra la entrada y su última foto. Cancelar en el diálogo de eliminación de recuerdo conservó la entrada; falta confirmar el botón afirmativo por UI.
+- Se eliminó de forma selectiva el registro sintético **“UI prueba uno editado”** y sus cinco IDs de foto. La base quedó sin entradas ni fotos de prueba. Ninguna base completa del navegador fue vaciada.
+- En un fixture de cuota simulada, `QuotaExceededError` conservó el recuerdo y dejó la foto en la cola pendiente. La notificación visual requiere una pasada manual; no se probó agotamiento real del dispositivo.
+- La conversión `Blob → JSON Base64 → registros Blob` se verificó con un PNG sintético. No se completó la importación UI de extremo a extremo para los modos fusionar y reemplazar ni se inyectó una falla de restauración en una transacción real.
+- Se verificó el SW 3.3.0 activo y su caché de 67 entradas; falta cortar la red y comprobar recarga offline. También falta medida con viewport realmente emulado de 390 px (el navegador disponible mantuvo 614 px). Se ajustó adicionalmente la rejilla de recuerdos para adaptarse al ancho disponible en vez de fijar dos columnas.
+- La solicitud de almacenamiento persistente depende de permiso/decisión del navegador. Ningún navegador garantiza cuota ilimitada: “sin límite” significa sin tope codificado, sujeto a bytes disponibles y límites del dispositivo.
 
 ---
 
@@ -398,6 +413,8 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 | En móvil la portada ocultaba el Capitolio detrás del texto. | Se ajustó el degradado y la textura del titular en anchos ≤560 px. |
 | Las cabeceras del itinerario recortaban las fotos con `object-fit: cover` y el zoom impedía identificar el lugar. | Se muestran completas con `object-fit: contain` sobre un fondo desenfocado de la misma imagen; el pie pasa debajo y la altura del marco se adapta a la proporción horizontal, cuadrada o vertical. |
 | El verificador temporal de anchos de escritorio seguía en la carpeta. | Se eliminó `_preview-desktop.html` antes de la entrega. |
+| El Diario anterior limitaba la cantidad, comprimía y mezclaba imágenes Base64 en los registros. | En 3.3.0 se separaron metadatos y Blobs originales en IndexedDB v2, se eliminó el tope de cantidad codificado y se agregó migración/JSON portable. |
+| El agotamiento de almacenamiento podía dejar dudas sobre qué se había guardado. | El guardado de cada foto usa transacción propia, conserva las fotos exitosas y la selección pendiente de las fallidas, y muestra el error sin afirmar que el archivo fallido quedó guardado. El agotamiento real aún requiere prueba. |
 
 ---
 
@@ -410,8 +427,8 @@ Verificación final: las 11 vistas se abrieron sin desbordamiento horizontal, si
 5. **Clima:** el pronóstico de 7 días puede no cubrir todas las fechas si se consulta con mucha antelación; se muestra el clima estacional como referencia, no como garantía.
 6. **Tasa:** es una referencia diaria, no la tasa exacta del banco ni el valor de la comisión.
 7. **Pollinations:** el servicio, los modelos, los límites y el saldo dependen de la cuenta del usuario. La app no garantiza disponibilidad ni precios.
-8. **Almacenamiento:** el navegador puede borrar datos si se limpia el sitio, se usa modo incógnito o se agota la cuota. Se recomienda exportar antes de limpiar.
-9. **Fotos:** se comprimen y se guardan como data URLs; muchas entradas con fotos pueden consumir la cuota del navegador. El límite práctico depende del dispositivo.
+8. **Almacenamiento:** el navegador puede borrar datos si se limpia el sitio, se usa modo incógnito o se agota la cuota. Se recomienda exportar antes de limpiar; la persistencia puede solicitarse, pero la concede el navegador.
+9. **Fotos:** desde 3.3.0 los originales se guardan como Blobs sin compresión ni tope artificial de cantidad. La cuota y el tamaño soportado dependen del navegador/dispositivo; las exportaciones Base64 pueden crecer mucho.
 10. **CSP:** `'unsafe-inline'` es necesario por el formato de archivo único; no sustituye a una revisión de seguridad de un backend.
 11. **Contenido estacional:** horarios de Navidad, espectáculos, patinaje, ferry y miradores deben confirmarse en las fuentes oficiales antes de reservar.
 12. **Instalación:** requiere HTTPS o `localhost`; abrir `index.html` con `file://` permite ver la interfaz, pero no instalar la PWA ni usar el service worker.
@@ -444,13 +461,14 @@ Las rutas del manifest y del SW son relativas (`./`), por lo que funcionan en la
 Al modificar HTML, CSS, JS o imágenes:
 
 1. Cambiar `APP_VERSION` en `index.html` y la versión visible en Datos.
-2. Cambiar `CACHE` en `sw.js` (`ct26-v3.2.1` → nueva versión).
+2. Cambiar `CACHE` en `sw.js` (`ct26-v3.3.0` → nueva versión).
 3. Revisar la lista `SHELL`/`IMAGES` si se añaden o eliminan recursos.
-4. Volver a probar instalación, offline y actualización.
-5. Exportar un respaldo antes de cambiar datos de usuario.
+4. Volver a probar instalación, offline, migración con fixtures aislados, álbum, cuota simulada y ambos modos de importación.
+5. Localizar los fixtures por ID y borrarlos selectivamente; nunca limpiar toda la base de IndexedDB para una prueba.
+6. Exportar un respaldo antes de cambiar datos de usuario.
 
 ---
 
 ## 14. Conclusión
 
-La entrega cumple el objetivo funcional: una guía de viaje premium, instalable, utilizable sin conexión para lo esencial, con itinerario de 11 jornadas, mapas, tren, clima, equipaje, reservas, presupuesto, diario y asistente BYOP. La versión **3.2.1** añade un rediseño editorial con portada, capítulos, galerías y visor ampliado, apoyado en 58 imágenes WebP locales y una configuración editable, y corrige las cabeceras del itinerario para que cada fotografía se vea completa, sin recortes ni ampliaciones, sin alterar los textos ni los datos del viaje. Las funciones críticas fueron probadas y las limitaciones se declaran de forma explícita. Las fechas y el tren quedaron alineados con el plan familiar confirmado; la hora del vuelo, las direcciones exactas y los números de reserva siguen pendientes y quedan registrados en `INFORME_INCONSISTENCIAS.md` para que la familia los complete antes de salir.
+La versión **3.3.0** conserva la guía PWA 3.2.1 e incorpora el álbum persistente con IndexedDB v2, fotos originales, edición, lightbox, copias portables y migración no destructiva. La sintaxis pasó validación y las pruebas de navegador comprobaron el flujo principal de alta, persistencia, galería y adición posterior; sin embargo, la publicación no debe describirse como completamente cerrada hasta repetir migraciones heredadas aisladas, borrados y confirmaciones, restauración de backups, simulación de cuota, vista móvil y caché offline. Las reservas y los datos pendientes siguen descritos en `INFORME_INCONSISTENCIAS.md`.

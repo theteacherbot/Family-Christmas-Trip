@@ -1,7 +1,7 @@
 # Informe de inconsistencias documentales — Family Christmas Trip 2026
 
 **Aplicación:** Family Christmas Trip 2026 (PWA familiar)
-**Versión de la app:** 3.2.1
+**Versión de la app:** 3.3.0
 **Fecha del informe:** 11 de diciembre de 2026
 **Plan de referencia:** información familiar confirmada para el viaje del 20 al 30 de diciembre de 2026.
 
@@ -9,7 +9,7 @@
 
 ## 1. Resumen de hallazgos
 
-La familia confirmó un plan que sustituye las fechas y el orden de las guías anteriores. Las contradicciones que quedaban abiertas en la versión 3.0.2 se cierran con ese plan: Washington del 20 al 23, tren Amtrak el 23 de 1:25 p. m. a 4:50 p. m., Nueva York del 23 al 30 y regreso a Medellín en la madrugada del 30. La versión **3.2.1** no modifica fechas, reservas ni datos: mantiene el rediseño editorial y las nuevas imágenes, y corrige solo la presentación de las fotografías del itinerario para que se vean completas.
+La familia confirmó un plan que sustituye las fechas y el orden de las guías anteriores. Las contradicciones que quedaban abiertas en la versión 3.0.2 se cierran con ese plan: Washington del 20 al 23, tren Amtrak el 23 de 1:25 p. m. a 4:50 p. m., Nueva York del 23 al 30 y regreso a Medellín en la madrugada del 30. La versión **3.3.0** no modifica fechas, reservas ni datos del viaje; evoluciona el Diario a un álbum de recuerdos con almacenamiento fotográfico separado.
 
 | ID | Tema | Estado | Resolución aplicada |
 |---|---|---|---|

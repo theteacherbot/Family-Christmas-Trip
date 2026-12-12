@@ -1,7 +1,7 @@
 FAMILY CHRISTMAS TRIP 2026 — CRÉDITOS DE IMÁGENES
 ==========================================
 
-Versión 3.2.1 · 11 de diciembre de 2026
+Versión 3.3.0 · 11 de diciembre de 2026
 
 Todas las imágenes se guardan localmente en assets/img/ y se muestran desde
 la propia app. Las fotografías son ilustrativas: no garantizan el aspecto

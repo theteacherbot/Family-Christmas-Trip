@@ -455,18 +455,44 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .convert-row .arrow{color:var(--gold);font-size:14px}
 
 /* ---------- Diario ---------- */
-.diary-layout{display:grid;grid-template-columns:minmax(340px,.85fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.diary-layout{display:grid;grid-template-columns:minmax(320px,.78fr) minmax(0,1.22fr);gap:14px;align-items:start}
 .photo-previews{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.photo-previews figure{position:relative;margin:0;width:76px;height:76px;border-radius:9px;overflow:hidden;border:1px solid var(--line-soft)}
-.photo-previews img{width:100%;height:100%;object-fit:cover}
+.photo-previews figure{position:relative;margin:0;width:96px;min-height:88px;border-radius:9px;overflow:hidden;border:1px solid var(--line-soft);background:var(--ink-soft)}
+.photo-previews img{width:100%;height:74px;object-fit:contain;display:block;background:#071c2b}
+.photo-previews figcaption{font-size:9px;color:var(--mist);padding:3px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .photo-previews button{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;border:0;background:rgba(4,18,29,.8);color:#fff;font-size:11px;line-height:1}
+.diary-progress{font-size:11px;color:var(--gold-2);min-height:1.4em;margin:7px 0}
+.diary-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .rating{display:flex;gap:4px}
 .rating button{background:none;border:0;font-size:21px;color:#55707e;padding:0;line-height:1}
 .rating button.on{color:var(--gold)}
-.diary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .diary-card{background:var(--card-soft);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.diary-photo{height:150px;overflow:hidden;background:#0a2232;position:relative;cursor:zoom-in}
-.diary-photo img{width:100%;height:100%;object-fit:cover}
+.diary-photo{height:190px;min-height:190px;width:100%;overflow:hidden;background:#0a2232;position:relative;border:0;display:grid;place-items:end start;padding:12px;text-align:left;color:var(--cream);cursor:pointer;background-size:cover;background-position:center}
+.diary-photo img{position:absolute;inset:0;width:100%;height:100%;padding:3px;object-fit:contain}
+.diary-photo-placeholder{position:relative;z-index:1}
+.diary-photo:hover{filter:brightness(1.08)}
+.diary-photo-placeholder{padding:6px 9px;border-radius:999px;background:rgba(4,18,29,.82);font-size:10px;color:var(--gold-2)}
+.diary-photo .photo-count{position:absolute;right:8px;bottom:8px;pointer-events:none}
+.diary-photo-empty{display:grid;place-items:center;color:var(--gold);font-size:35px}
+.diary-detail{position:fixed;inset:0;z-index:150;background:rgba(3,15,24,.93);overflow:auto;padding:clamp(12px,3vw,36px)}
+.diary-detail-sheet{max-width:1100px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.diary-detail-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(5,25,39,.96);backdrop-filter:blur(12px);padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+.diary-detail-content{padding:clamp(16px,3vw,32px)}
+.diary-detail-content h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);margin:0 0 8px}
+.diary-detail-story{white-space:pre-wrap;line-height:1.8;color:var(--mist);font-size:15px;margin:18px 0 24px}
+.diary-detail-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.diary-detail-gallery button{padding:0;border:1px solid var(--line-soft);border-radius:10px;background:#071c2b;overflow:hidden;cursor:zoom-in;aspect-ratio:1}
+.diary-detail-gallery img{display:block;width:100%;height:100%;object-fit:contain}
+.diary-lightbox{position:fixed;inset:0;z-index:165;background:rgba(2,10,17,.96);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:16px;color:var(--cream)}
+.diary-lightbox-head,.diary-lightbox-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;width:100%;margin:0 auto}
+.diary-lightbox-stage{min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;justify-items:center}
+.diary-lightbox-stage img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.48)}
+.diary-lightbox-nav{width:44px;height:54px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);color:var(--cream);font-size:25px}
+.diary-lightbox button:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.diary-lightbox-title{font-family:var(--serif);font-size:18px}
+.diary-lightbox-count{font-size:12px;color:var(--gold-2)}
+.diary-sort{max-width:190px}
 .diary-body{padding:12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
 .diary-body h4{font-size:15px;margin:0}
 .diary-body p{font-size:11.5px;color:var(--mist);line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -538,7 +564,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .footer-credit{flex:1 0 100%;font-size:11px;color:#a9bcc5}
 .footer-credit strong{color:var(--cream);font-weight:800}
 .footer-credit a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
-.modal-backdrop{position:fixed;inset:0;z-index:150;background:rgba(2,10,17,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;animation:fadeIn .2s}
+.modal-backdrop{position:fixed;inset:0;z-index:180;background:rgba(2,10,17,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;animation:fadeIn .2s}
 .modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#0d3144,#071c2b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 40px 100px rgba(0,0,0,.55);animation:modalIn .28s var(--ease)}
 .modal h3{font-size:24px;margin:0 0 8px}
 .modal p{font-size:13px;color:var(--mist)}
@@ -599,6 +625,10 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
   .inspiration-grid{grid-template-columns:repeat(2,1fr)}
   .outfit-grid{grid-template-columns:1fr}
   .diary-grid{grid-template-columns:1fr}
+  .diary-lightbox{padding:10px}
+  .diary-lightbox-stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:5px}
+  .diary-lightbox-nav{width:34px;height:44px}
+  .diary-lightbox-stage img{max-height:calc(100vh - 170px)}
   .chart-wrap{grid-template-columns:130px minmax(0,1fr)}
   .donut{width:130px;height:130px}
 }
@@ -1724,7 +1754,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="section-head-copy">
         <span class="eyebrow">Lo que no cabe en una foto</span>
         <h2 id="diarioTitle">Diario de viaje</h2>
-        <p class="sub">Fecha, ciudad, lugar, valoración, etiquetas y fotografías del dispositivo. Los recuerdos se guardan en este navegador; puedes exportarlos en la copia de seguridad.</p>
+        <p class="sub">Un álbum familiar para guardar historias y fotografías sin un límite prefijado. Los recuerdos permanecen en este dispositivo; puedes exportar una copia de seguridad.</p>
         <div class="actions"><button class="btn secondary small" type="button" id="diaryNew">Nuevo recuerdo</button></div>
       </div>
       <figure class="section-media">
@@ -1739,27 +1769,30 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="card">
         <h3 id="diaryFormTitle">Escribir un recuerdo</h3>
         <div class="field-grid">
-          <div><label class="field-label" for="diaryDate">Fecha</label><input class="field" id="diaryDate" type="date" min="2026-12-01" max="2027-01-15"></div>
+          <div><label class="field-label" for="diaryDate">Fecha</label><input class="field" id="diaryDate" type="date"></div>
           <div><label class="field-label" for="diaryCity">Ciudad</label><select class="field" id="diaryCity"><option>Washington D. C.</option><option>Nueva York</option><option>Tren / traslado</option><option>Otro lugar</option></select></div>
-          <div class="full"><label class="field-label" for="diaryTitle">Título del recuerdo</label><input class="field" id="diaryTitle" placeholder="Ej. La primera vez que vimos el árbol" autocomplete="off"></div>
+          <div class="full"><label class="field-label" for="diaryTitle">Título del recuerdo</label><input class="field" id="diaryTitle" maxlength="240" placeholder="Ej. La primera vez que vimos el árbol" autocomplete="off"></div>
           <div class="full"><label class="field-label" for="diaryPlace">Lugar</label><input class="field" id="diaryPlace" placeholder="Ej. The Ellipse, Washington" autocomplete="off"></div>
-          <div class="full"><label class="field-label" for="diaryText">Texto</label><textarea class="field" id="diaryText" rows="5" placeholder="Hoy descubrí…, comí…, me sorprendió…"></textarea></div>
+          <div class="full"><label class="field-label" for="diaryText">Texto</label><textarea class="field" id="diaryText" rows="5" maxlength="20000" placeholder="Hoy descubrí…, comí…, me sorprendió…"></textarea></div>
           <div><label class="field-label">Valoración personal</label><div class="rating" id="diaryRating" role="group" aria-label="Valoración de 1 a 5"><button type="button" data-rating="1" aria-label="1 estrella">★</button><button type="button" data-rating="2" aria-label="2 estrellas">★</button><button type="button" data-rating="3" aria-label="3 estrellas">★</button><button type="button" data-rating="4" aria-label="4 estrellas">★</button><button type="button" data-rating="5" aria-label="5 estrellas">★</button></div></div>
           <div><label class="field-label" for="diaryTags">Etiquetas</label><input class="field" id="diaryTags" placeholder="familia, navidad, comida" autocomplete="off"></div>
-          <div class="full"><label class="field-label" for="diaryPhotos">Fotografías (máx. 3)</label><input class="field" id="diaryPhotos" type="file" accept="image/*" multiple></div>
+          <div class="full"><label class="field-label" for="diaryPhotos">Añadir fotografías</label><input class="field" id="diaryPhotos" type="file" accept="image/*" multiple><p class="source-note">Puedes seleccionar varias ahora o añadir más después al editar el recuerdo. Los archivos se guardan en IndexedDB como datos binarios; la capacidad disponible depende del dispositivo.</p></div>
         </div>
+        <div class="diary-progress" id="diaryPhotoStatus" role="status" aria-live="polite"></div>
+        <div class="photo-previews" id="diaryExistingPhotos" aria-label="Fotografías guardadas en este recuerdo"></div>
         <div class="photo-previews" id="diaryPhotoPreviews"></div>
         <div class="row" style="margin-top:12px">
           <button class="btn" type="button" id="diarySave">Guardar recuerdo</button>
           <button class="btn ghost small" type="button" id="diaryCancel" hidden>Cancelar edición</button>
         </div>
-        <p class="source-note">Las imágenes se reducen en el navegador antes de guardarse para no llenar el almacenamiento. Evita subir documentos personales o fotos de pasaportes.</p>
+        <p class="source-note">No se comprimen las fotografías originales. Si el dispositivo no tiene espacio suficiente, se avisará sin descartar el resto del recuerdo ni las fotos ya guardadas.</p>
       </div>
       <div>
         <div class="card soft" style="margin-bottom:12px;padding:13px">
           <div class="row">
-            <div style="flex:1;min-width:160px"><label class="sr-only" for="diarySearch">Buscar recuerdos</label><input class="field" id="diarySearch" type="search" placeholder="Buscar por título, texto o etiqueta…"></div>
+            <div style="flex:1;min-width:160px"><label class="sr-only" for="diarySearch">Buscar recuerdos</label><input class="field" id="diarySearch" type="search" placeholder="Buscar por título, lugar o narración…"></div>
             <div><label class="sr-only" for="diaryFilterCity">Filtrar por ciudad</label><select class="field" id="diaryFilterCity"><option value="all">Todas las ciudades</option><option>Washington D. C.</option><option>Nueva York</option><option>Tren / traslado</option><option>Otro lugar</option></select></div>
+            <div><label class="sr-only" for="diarySort">Orden cronológico</label><select class="field diary-sort" id="diarySort"><option value="newest">Más recientes primero</option><option value="oldest">Más antiguos primero</option></select></div>
           </div>
           <div class="row between" style="margin-top:8px"><span class="small muted" id="diaryCount">0 recuerdos</span><span class="tag plain">Guardado local</span></div>
         </div>
@@ -1767,6 +1800,7 @@ h1,h2,h3,h4{text-wrap:balance}
         <p class="source-note" id="diaryEmptyNote">Tus recuerdos aparecerán aquí. Puedes añadir varios y editar o eliminar cada uno con confirmación.</p>
       </div>
     </div>
+    <div id="diaryDetailRoot"></div>
   </section>
 
   <!-- ================= ASISTENTE ================= -->
@@ -1887,13 +1921,15 @@ h1,h2,h3,h4{text-wrap:balance}
       </div>
       <div class="card">
         <h3>Almacenamiento local</h3>
-        <p class="small muted">localStorage no se sincroniza entre dispositivos. Si usas el móvil y el computador, cada uno tendrá sus propios datos hasta que importes una copia.</p>
+        <p class="small muted">Los recuerdos y fotos se guardan en IndexedDB como Blobs; el resto de preferencias ligeras usa localStorage. Cada navegador y dispositivo mantiene su propio álbum hasta importar una copia.</p>
         <div class="storage-meter"><span id="storageBar"></span></div>
         <div class="kv"><span>Uso aproximado</span><b id="storageUsed">—</b></div>
         <div class="kv"><span>Claves guardadas</span><b id="storageKeys">—</b></div>
         <div class="kv"><span>Fotografías del diario</span><b id="storagePhotos">—</b></div>
+        <p class="source-note" id="storagePersistenceStatus" aria-live="polite">Comprobando persistencia del almacenamiento…</p>
         <div class="row" style="margin-top:12px">
           <button class="btn ghost small" type="button" id="refreshStorage">Actualizar</button>
+          <button class="btn secondary small" type="button" id="requestStoragePersistence">Proteger almacenamiento</button>
           <button class="btn wine small" type="button" id="resetAll">Borrar todos los datos</button>
         </div>
       </div>
@@ -1901,7 +1937,7 @@ h1,h2,h3,h4{text-wrap:balance}
         <h3>Funcionamiento sin conexión</h3>
         <p class="small">El service worker guarda el HTML, los estilos, las imágenes y los archivos PWA. Sin internet puedes consultar el itinerario, las listas, el tren, las reservas y el diario. El clima en vivo, los mapas, la conversión de moneda y el asistente requieren conexión.</p>
         <div class="kv"><span>Service worker</span><b id="swStatus">Comprobando…</b></div>
-        <div class="kv"><span>Versión de caché</span><b>ct26-v3.2.1</b></div>
+        <div class="kv"><span>Versión de caché</span><b>ct26-v3.3.0</b></div>
         <div class="kv"><span>Instalación</span><b id="pwaStatus">Depende del navegador</b></div>
         <p class="source-note">Para instalar la PWA necesitas Chrome o Edge y una URL HTTPS o localhost. Abrir el archivo con doble clic permite ver la app, pero no activa la instalación ni el modo offline.</p>
       </div>
@@ -1922,7 +1958,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="card">
         <h3>Preguntas frecuentes</h3>
         <div class="faq">
-          <details><summary>¿Se sincroniza entre mi teléfono y mi computador?</summary><p>No. localStorage es local a cada navegador y dispositivo. Usa «Exportar copia JSON» en un dispositivo e «Importar copia» en el otro.</p></details>
+          <details><summary>¿Se sincroniza entre mi teléfono y mi computador?</summary><p>No. El almacenamiento es local a cada navegador y dispositivo. Usa «Exportar copia JSON» en un dispositivo e «Importar copia» en el otro.</p></details>
           <details><summary>¿La app reserva el tren o las entradas?</summary><p>No. Solo guarda los datos que tú escribes y enlaza a los operadores oficiales. No se simulan compras ni reservas.</p></details>
           <details><summary>¿Dónde consigo la clave de Pollinations?</summary><p>En enter.pollinations.ai/keys. Puedes crear una clave secreta o usar «Conectar con Pollinations» para autorizar una clave temporal con presupuesto y caducidad. La generación de texto consume saldo de tu cuenta.</p></details>
           <details><summary>¿Por qué la clave no está en el código?</summary><p>Porque es tuya. La app nunca incluye una clave compartida y no la envía a ningún servidor propio; solo la usa en la llamada directa a gen.pollinations.ai.</p></details>
@@ -1993,7 +2029,7 @@ h1,h2,h3,h4{text-wrap:balance}
    ========================================================================= */
 'use strict';
 
-const APP_VERSION = '3.2.1';
+const APP_VERSION = '3.3.0';
 const STORAGE_PREFIX = 'ct26.';
 const TRIP_START = new Date('2026-12-20T01:00:00-05:00');
 const TRIP_END = new Date('2026-12-31T00:00:00-05:00');
@@ -3963,6 +3999,11 @@ const state = {
   editingDiary: null,
   diary: [],
   pendingPhotos: [],
+  diaryPhotoUrls: new Map(),
+  diaryRenderToken: 0,
+  diarySort: 'newest',
+  diaryViewer: null,
+  diaryPhotoBusy: false,
   diaryRating: 0,
   weather: null,
   rate: null,
@@ -5509,6 +5550,7 @@ function initWeather() {
 /* ---------- Diario ---------- */
 const DIARY_DB_NAME = 'ct26-diary';
 const DIARY_STORE = 'entries';
+const DIARY_PHOTO_STORE = 'photos';
 let diaryDBPromise = null;
 
 function openDiaryDB() {
@@ -5516,15 +5558,49 @@ function openDiaryDB() {
   if (diaryDBPromise) return diaryDBPromise;
   diaryDBPromise = new Promise((resolve, reject) => {
     let req;
-    try { req = indexedDB.open(DIARY_DB_NAME, 1); } catch (err) { reject(err); return; }
-    req.onupgradeneeded = () => {
+    try { req = indexedDB.open(DIARY_DB_NAME, 2); } catch (err) { reject(err); return; }
+    req.onupgradeneeded = event => {
       const db = req.result;
-      if (!db.objectStoreNames.contains(DIARY_STORE)) db.createObjectStore(DIARY_STORE, { keyPath: 'id' });
+      const tx = req.transaction;
+      const entries = db.objectStoreNames.contains(DIARY_STORE) ? tx.objectStore(DIARY_STORE) : db.createObjectStore(DIARY_STORE, { keyPath: 'id' });
+      const photos = db.objectStoreNames.contains(DIARY_PHOTO_STORE) ? tx.objectStore(DIARY_PHOTO_STORE) : db.createObjectStore(DIARY_PHOTO_STORE, { keyPath: 'id' });
+      if (event.oldVersion < 2) {
+        const cursorReq = entries.openCursor();
+        cursorReq.onsuccess = () => {
+          const cursor = cursorReq.result;
+          if (!cursor) return;
+          const entry = cursor.value;
+          const photoRefs = [];
+          (Array.isArray(entry.photos) ? entry.photos : []).forEach((photo, index) => {
+            if (typeof photo === 'string' && photo.startsWith('data:image/')) {
+              try {
+                const match = photo.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/s);
+                if (!match) { tx.abort(); return; }
+                const binary = atob(match[2]);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                const id = `photo_${entry.id}_${index}`;
+                const blob = new Blob([bytes], { type: match[1] });
+                photos.put({ id, entryId: entry.id, blob, type: blob.type, name: `recuerdo-${index + 1}`, size: blob.size, createdAt: new Date().toISOString() });
+                photoRefs.push({ id, type: blob.type, name: `recuerdo-${index + 1}`, size: blob.size });
+              } catch (err) { tx.abort(); return; }
+            } else if (photo && typeof photo === 'object' && photo.id) photoRefs.push(photo);
+          });
+          entry.photos = photoRefs;
+          cursor.update(entry);
+          cursor.continue();
+        };
+      }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error || new Error('No se pudo abrir IndexedDB'));
-    req.onblocked = () => reject(new Error('IndexedDB está bloqueada por otra pestaña'));
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onversionchange = () => { db.close(); diaryDBPromise = null; };
+      resolve(db);
+    };
+    req.onerror = () => { diaryDBPromise = null; reject(req.error || new Error('No se pudo abrir IndexedDB')); };
+    req.onblocked = () => toast('La actualización del álbum espera a que cierres otras pestañas antiguas de esta app. No se ha borrado ningún recuerdo.', 'bad');
   });
+  diaryDBPromise.catch(() => { diaryDBPromise = null; });
   return diaryDBPromise;
 }
 function idbAll() {
@@ -5544,6 +5620,68 @@ function idbPut(entry) {
     tx.onabort = () => reject(tx.error || new Error('Transacción cancelada'));
   }));
 }
+function idbGetPhoto(id) {
+  return openDiaryDB().then(db => new Promise((resolve, reject) => {
+    const req = db.transaction(DIARY_PHOTO_STORE, 'readonly').objectStore(DIARY_PHOTO_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  }));
+}
+function idbPutPhotoAndEntry(photo, entry) {
+  return openDiaryDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction([DIARY_PHOTO_STORE, DIARY_STORE], 'readwrite');
+    (Array.isArray(photo) ? photo : [photo]).forEach(record => tx.objectStore(DIARY_PHOTO_STORE).put(record));
+    tx.objectStore(DIARY_STORE).put(entry);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error('No se pudo guardar la fotografía'));
+    tx.onabort = () => reject(tx.error || new Error('No hay espacio disponible para guardar la fotografía'));
+  }));
+}
+function idbDeletePhotoAndEntry(photoId, entry) {
+  return openDiaryDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction([DIARY_PHOTO_STORE, DIARY_STORE], 'readwrite');
+    tx.objectStore(DIARY_PHOTO_STORE).delete(photoId);
+    tx.objectStore(DIARY_STORE).put(entry);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('No se pudo actualizar el recuerdo'));
+  }));
+}
+function idbDeletePhoto(photoId) {
+  return openDiaryDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(DIARY_PHOTO_STORE, 'readwrite');
+    tx.objectStore(DIARY_PHOTO_STORE).delete(photoId);
+    tx.oncomplete = () => resolve(true); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error);
+  }));
+}
+function idbDeletePhotosForEntry(entry) {
+  const ids = (entry.photos || []).map(photo => typeof photo === 'string' ? photo : photo?.id).filter(Boolean);
+  return openDiaryDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction([DIARY_PHOTO_STORE, DIARY_STORE], 'readwrite');
+    const store = tx.objectStore(DIARY_PHOTO_STORE);
+    ids.forEach(id => store.delete(id));
+    tx.objectStore(DIARY_STORE).delete(entry.id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('No se pudo eliminar el recuerdo'));
+  }));
+}
+async function diaryPhotoURL(photoRef) {
+  if (!photoRef) return '';
+  if (typeof photoRef === 'string' && photoRef.startsWith('data:image/')) return photoRef;
+  const id = typeof photoRef === 'string' ? photoRef : photoRef.id;
+  if (!id) return '';
+  if (state.diaryPhotoUrls.has(id)) return state.diaryPhotoUrls.get(id);
+  const record = await idbGetPhoto(id);
+  if (!record?.blob) return '';
+  const url = URL.createObjectURL(record.blob);
+  state.diaryPhotoUrls.set(id, url);
+  return url;
+}
+function releaseDiaryPhotoUrls() {
+  state.diaryPhotoUrls.forEach(url => { if (url.startsWith('blob:')) URL.revokeObjectURL(url); });
+  state.diaryPhotoUrls.clear();
+}
 function idbDeleteEntry(id) {
   return openDiaryDB().then(db => new Promise((resolve, reject) => {
     const tx = db.transaction(DIARY_STORE, 'readwrite');
@@ -5554,10 +5692,23 @@ function idbDeleteEntry(id) {
 }
 function idbClear() {
   return openDiaryDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(DIARY_STORE, 'readwrite');
+    const tx = db.transaction([DIARY_STORE, DIARY_PHOTO_STORE], 'readwrite');
     tx.objectStore(DIARY_STORE).clear();
+    tx.objectStore(DIARY_PHOTO_STORE).clear();
     tx.oncomplete = () => resolve(true);
     tx.onerror = () => reject(tx.error);
+  }));
+}
+function idbReplaceDiary(entries, photos) {
+  return openDiaryDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction([DIARY_STORE, DIARY_PHOTO_STORE], 'readwrite');
+    const entryStore = tx.objectStore(DIARY_STORE), photoStore = tx.objectStore(DIARY_PHOTO_STORE);
+    entryStore.clear(); photoStore.clear();
+    entries.forEach(entry => entryStore.put(entry));
+    photos.forEach(photo => photoStore.put(photo));
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error('No se pudo restaurar el álbum'));
+    tx.onabort = () => reject(tx.error || new Error('No se pudo restaurar el álbum'));
   }));
 }
 function normalizeDiaryEntry(entry) {
@@ -5567,12 +5718,17 @@ function normalizeDiaryEntry(entry) {
     id: String(entry.id).slice(0, 120),
     date: typeof entry.date === 'string' ? entry.date.slice(0, 10) : '',
     city: typeof entry.city === 'string' ? entry.city.slice(0, 60) : 'Otro lugar',
-    title: typeof entry.title === 'string' ? entry.title.slice(0, 90) : 'Recuerdo',
+    title: typeof entry.title === 'string' ? entry.title.slice(0, 240) : 'Recuerdo',
     place: typeof entry.place === 'string' ? entry.place.slice(0, 140) : '',
-    text: typeof entry.text === 'string' ? entry.text.slice(0, 5000) : '',
+    text: typeof entry.text === 'string' ? entry.text.slice(0, 20000) : '',
     rating: clamp(Math.round(Number(entry.rating) || 0), 0, 5),
     tags: Array.isArray(entry.tags) ? entry.tags.filter(t => typeof t === 'string').map(t => t.slice(0, 40)).slice(0, 8) : [],
-    photos: Array.isArray(entry.photos) ? entry.photos.filter(p => typeof p === 'string' && p.startsWith('data:image/')).slice(0, 3) : [],
+    photos: Array.isArray(entry.photos) ? entry.photos.map(photo => {
+      if (typeof photo === 'string' && photo.startsWith('data:image/')) return photo;
+      if (typeof photo === 'string' && photo) return { id: photo };
+      if (photo && typeof photo === 'object' && typeof photo.id === 'string') return { id: photo.id, type: String(photo.type || ''), name: String(photo.name || ''), size: Number(photo.size) || 0 };
+      return null;
+    }).filter(Boolean) : [],
     createdAt: typeof entry.createdAt === 'string' ? entry.createdAt : now,
     updatedAt: typeof entry.updatedAt === 'string' ? entry.updatedAt : now
   };
@@ -5581,96 +5737,221 @@ function readFallbackDiary() {
   const raw = getStored(STORE_KEYS.diaryFallback, []);
   return Array.isArray(raw) ? raw.map(normalizeDiaryEntry).filter(Boolean) : [];
 }
-function writeFallbackDiary(entries) { setStored(STORE_KEYS.diaryFallback, entries); }
+function writeFallbackDiary(entries) { return setStored(STORE_KEYS.diaryFallback, entries); }
 function sortDiary(entries) {
   return entries.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+}
+function photoIds(entry) { return (entry?.photos || []).map(photo => typeof photo === 'string' ? photo : photo?.id).filter(Boolean); }
+async function deleteOrphanDiaryPhotos() {
+  const entries = await idbAll(), active = new Set(entries.flatMap(photoIds));
+    const db = await openDiaryDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DIARY_PHOTO_STORE, 'readwrite'), store = tx.objectStore(DIARY_PHOTO_STORE), req = store.openCursor();
+    req.onsuccess = () => {
+      const cursor = req.result;
+      if (!cursor) return;
+      if (!active.has(cursor.value.id)) cursor.delete();
+      cursor.continue();
+    };
+    tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+  });
 }
 async function loadDiary() {
   try {
     let entries = await idbAll();
-    if (!entries.length) {
-      const fallback = readFallbackDiary();
-      if (fallback.length) {
-        for (const entry of fallback) { try { await idbPut(entry); } catch (err) { /* noop */ } }
-        entries = fallback;
-        removeStored(STORE_KEYS.diaryFallback);
+    const fallback = readFallbackDiary();
+    for (const raw of fallback) {
+      const entry = normalizeDiaryEntry(raw);
+      if (!entry) continue;
+      const saved = entries.find(item => item.id === entry.id);
+      const photoRecords = [];
+      const refs = saved ? (saved.photos || []).slice() : [];
+      const matchedPhotoIds = new Set();
+      for (const [index, photo] of entry.photos.entries()) {
+        if (typeof photo === 'string' && photo.startsWith('data:image/')) {
+          let found = false;
+          for (const ref of refs) {
+            try {
+              const refId = typeof ref === 'string' ? ref : ref.id;
+              if (matchedPhotoIds.has(refId)) continue;
+              const record = await idbGetPhoto(refId);
+              if (record?.blob && await blobToDataURL(record.blob) === photo) { found = true; matchedPhotoIds.add(refId); break; }
+            } catch (err) { /* inspect remaining refs */ }
+          }
+          if (found) continue;
+          const blob = await dataURLToBlob(photo);
+          const id = `photo_${entry.id}_${index}_${uid('m')}`;
+          photoRecords.push({ id, entryId: entry.id, blob, type: blob.type, name: `recuerdo-${index + 1}`, size: blob.size, createdAt: new Date().toISOString() });
+          refs.push({ id, type: blob.type, name: `recuerdo-${index + 1}`, size: blob.size });
+        } else if (!saved) refs.push(photo);
+      }
+      const migratedEntry = saved ? { ...saved, photos: refs } : { ...entry, photos: refs };
+      if (!saved || photoRecords.length) {
+        await idbPutPhotoAndEntry(photoRecords, migratedEntry);
+        if (!saved) entries.push(migratedEntry);
       }
     }
+    entries = await idbAll();
+    let migrationComplete = fallback.every(entry => {
+      const saved = entries.find(item => item.id === entry.id);
+      return !!saved && (saved.photos || []).length >= (entry.photos || []).length;
+    });
+    if (migrationComplete) {
+      for (const legacy of fallback) {
+        const saved = entries.find(item => item.id === legacy.id);
+        const matchedPhotoIds = new Set();
+        const matchedLegacyRefs = new Set();
+        for (const photo of legacy.photos || []) {
+          let found = false;
+          for (const ref of saved.photos || []) {
+            const refId = typeof ref === 'string' ? ref : ref.id;
+            if (matchedLegacyRefs.has(refId)) continue;
+            const record = await idbGetPhoto(typeof ref === 'string' ? ref : ref.id);
+            if (!record?.blob) continue;
+            if (typeof photo === 'string' && photo.startsWith('data:image/')) {
+              if (matchedPhotoIds.has(refId)) continue;
+              if (await blobToDataURL(record.blob) === photo) { found = true; matchedPhotoIds.add(refId); matchedLegacyRefs.add(refId); break; }
+            } else if ((typeof photo === 'string' ? photo : photo?.id) === refId) {
+              found = true; matchedLegacyRefs.add(refId); break;
+            }
+          }
+          if (!found) { migrationComplete = false; break; }
+        }
+        if (!migrationComplete) break;
+      }
+    }
+    if (fallback.length && migrationComplete) removeStored(STORE_KEYS.diaryFallback);
+    if (!fallback.length) await deleteOrphanDiaryPhotos();
     state.diaryStorage = 'idb';
-    state.diary = sortDiary(entries.map(normalizeDiaryEntry).filter(Boolean));
+    const known = new Set(entries.map(entry => entry.id));
+    state.diary = sortDiary(entries.concat(fallback.filter(entry => !known.has(entry.id))).map(normalizeDiaryEntry).filter(Boolean));
   } catch (err) {
-    state.diaryStorage = 'local';
+    state.diaryStorage = 'idb-error';
     state.diary = sortDiary(readFallbackDiary());
+    toast(`No se pudo abrir el álbum local sin riesgo para tus datos: ${err.message || 'error de almacenamiento'}. No se ha borrado ningún recuerdo.`, 'bad');
   }
   renderDiary();
   updateBackupMeta();
 }
 async function persistDiaryEntry(entry) {
-  if (state.diaryStorage === 'local') {
-    const entries = readFallbackDiary().filter(x => x.id !== entry.id);
-    entries.push(entry);
-    writeFallbackDiary(entries);
-  } else {
-    try { await idbPut(entry); }
-    catch (err) {
-      state.diaryStorage = 'local';
-      const entries = state.diary.filter(x => x.id !== entry.id).concat(entry);
-      writeFallbackDiary(entries);
-      toast('IndexedDB no está disponible; el recuerdo se guardó en el almacenamiento local.', 'bad');
-    }
+  if (state.diaryStorage === 'idb-error') {
+    const hasPhotos = (entry.photos || []).length > 0;
+    if (hasPhotos) throw new Error('No se pudo abrir IndexedDB para mantener las fotos actuales. No se guardaron cambios ni fotos Base64 en localStorage; cierra otras pestañas antiguas y vuelve a intentarlo.');
+    const compact = { ...entry, photos: entry.photos || [] };
+    const fallback = readFallbackDiary();
+    if (!writeFallbackDiary(fallback.filter(item => item.id !== entry.id).concat(compact))) throw new Error('IndexedDB no está disponible y localStorage no tiene espacio. No se guardó el recuerdo.');
+    state.diary = sortDiary(state.diary.filter(item => item.id !== entry.id).concat(compact));
+    return;
   }
+  if (state.diaryStorage !== 'idb') throw new Error('IndexedDB no está disponible. El recuerdo no se guardó; tus fotos seleccionadas siguen en el formulario.');
+  await idbPut(entry);
   state.diary = sortDiary(state.diary.filter(x => x.id !== entry.id).concat(entry));
 }
-async function deleteDiaryEntry(id) {
-  if (state.diaryStorage === 'local') {
-    writeFallbackDiary(readFallbackDiary().filter(x => x.id !== id));
-  } else {
-    try { await idbDeleteEntry(id); }
-    catch (err) { writeFallbackDiary(state.diary.filter(x => x.id !== id)); state.diaryStorage = 'local'; }
-  }
-  state.diary = state.diary.filter(x => x.id !== id);
+async function deleteDiaryEntry(entry) {
+  if (state.diaryStorage !== 'idb') throw new Error('IndexedDB no está disponible. No se eliminó el recuerdo.');
+  await idbDeletePhotosForEntry(entry);
+  state.diary = state.diary.filter(x => x.id !== entry.id);
 }
-function compressImage(file) {
+async function commitDiaryPhotoBatch(records, updatedEntry) {
+  if (state.diaryStorage !== 'idb') throw new Error('IndexedDB no está disponible.');
+  const db = await openDiaryDB();
   return new Promise((resolve, reject) => {
-    if (!file || !file.type.startsWith('image/')) { reject(new Error('El archivo no es una imagen.')); return; }
-    if (file.size > 15 * 1024 * 1024) { reject(new Error('La imagen supera los 15 MB.')); return; }
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('El formato de la imagen no es compatible.'));
-      img.onload = () => {
-        try {
-          const max = 1280;
-          const scale = Math.min(1, max / Math.max(img.width, img.height));
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          let quality = 0.74;
-          let result = canvas.toDataURL('image/jpeg', quality);
-          while (result.length > 900000 && quality > 0.42) { quality -= 0.08; result = canvas.toDataURL('image/jpeg', quality); }
-          resolve(result);
-        } catch (err) { reject(new Error('No se pudo procesar la imagen.')); }
-      };
-      img.src = String(reader.result || '');
-    };
-    reader.readAsDataURL(file);
+    const tx = db.transaction([DIARY_PHOTO_STORE, DIARY_STORE], 'readwrite');
+    const photoStore = tx.objectStore(DIARY_PHOTO_STORE);
+    records.forEach(record => { const { url, ...stored } = record; photoStore.put({ ...stored, entryId: updatedEntry.id }); });
+    tx.objectStore(DIARY_STORE).put(updatedEntry);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error('Error al guardar fotos'));
+    tx.onabort = () => reject(tx.error || new Error('Almacenamiento lleno o transacción cancelada'));
   });
+}
+async function dataURLToBlob(dataUrl) {
+  const match = String(dataUrl).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]*)$/);
+  if (!match) throw new Error('La fotografía heredada no tiene un formato Base64 compatible.');
+  const binary = atob(match[2]);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: match[1] });
+}
+async function fileToDiaryPhoto(file, entryId) {
+  if (!file || !file.type.startsWith('image/')) throw new Error(`${file?.name || 'Archivo'} no es una imagen compatible.`);
+  const blob = file.slice(0, file.size, file.type);
+  if (!blob.size) throw new Error(`${file.name}: el archivo está vacío.`);
+  if ('createImageBitmap' in window) {
+    let bitmap;
+    try { bitmap = await createImageBitmap(blob); if (!bitmap.width || !bitmap.height) throw new Error('La imagen no tiene dimensiones válidas.'); }
+    catch (err) { throw new Error(`${file.name}: el navegador no puede abrir esta imagen sin convertirla.`); }
+    finally { bitmap?.close(); }
+  }
+  return { id: uid('photo'), entryId, blob, type: blob.type, name: file.name, size: blob.size, createdAt: new Date().toISOString() };
 }
 function renderPhotoPreviews() {
   const box = $('#diaryPhotoPreviews');
   if (!box) return;
-  box.innerHTML = state.pendingPhotos.map((src, i) => `<figure><img src="${escapeAttr(src)}" alt="Vista previa de la fotografía ${i + 1}"><button type="button" data-remove-photo="${i}" aria-label="Quitar fotografía ${i + 1}">✕</button></figure>`).join('');
+  box.innerHTML = state.pendingPhotos.map((photo, i) => `<figure><img src="${escapeAttr(photo.url)}" alt="Vista previa de ${escapeAttr(photo.name)}"><button type="button" data-remove-photo="${i}" aria-label="Cancelar selección de ${escapeAttr(photo.name)}">✕</button><figcaption>${escapeHtml(photo.name)} · ${formatBytes(photo.blob.size)}</figcaption></figure>`).join('');
+}
+async function renderExistingDiaryPhotos(entry) {
+  const box = $('#diaryExistingPhotos');
+  if (!box) return;
+  const token = state.diaryRenderToken;
+  box.innerHTML = '';
+  for (const [index, ref] of (entry?.photos || []).entries()) {
+    if (token !== state.diaryRenderToken) return;
+    try {
+      const src = await diaryPhotoURL(ref);
+      if (!src || token !== state.diaryRenderToken) continue;
+      const figure = document.createElement('figure');
+      const img = document.createElement('img');
+      img.src = src; img.alt = `Fotografía guardada ${index + 1}`;
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.dataset.removeExistingPhoto = String(index); remove.setAttribute('aria-label', `Eliminar fotografía ${index + 1}`); remove.textContent = '✕';
+      const caption = document.createElement('figcaption'); caption.textContent = ref.name || `Fotografía ${index + 1}`;
+      figure.append(img, remove, caption); box.appendChild(figure);
+    } catch (err) { toast(`No se pudo mostrar una foto guardada: ${err.message || 'error de lectura'}`, 'bad'); }
+  }
+}
+function blobToDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error || new Error('No se pudo exportar una fotografía'));
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.readAsDataURL(blob);
+  });
+}
+async function diaryEntryForBackup(entry) {
+  const photos = [];
+  for (const ref of entry.photos || []) {
+    if (typeof ref === 'string' && ref.startsWith('data:image/')) { photos.push(ref); continue; }
+    const record = await idbGetPhoto(typeof ref === 'string' ? ref : ref.id);
+    if (!record?.blob) throw new Error(`No se pudo leer la fotografía ${ref.name || ref.id} para la copia.`);
+    photos.push(await blobToDataURL(record.blob));
+  }
+  return { ...entry, photos };
+}
+async function diaryRecordsFromBackup(rawEntries) {
+  const entries = [], photos = [];
+  for (const raw of rawEntries || []) {
+    const normalized = normalizeDiaryEntry(raw);
+    if (!normalized) continue;
+    const refs = [];
+    for (const [index, photo] of normalized.photos.entries()) {
+      if (typeof photo === 'string' && photo.startsWith('data:image/')) {
+        const blob = await dataURLToBlob(photo), id = uid('photo');
+        const record = { id, entryId: normalized.id, blob, type: blob.type, name: `recuerdo-${index + 1}`, size: blob.size, createdAt: new Date().toISOString() };
+        photos.push(record); refs.push({ id, type: record.type, name: record.name, size: record.size });
+      } else refs.push(photo);
+    }
+    entries.push({ ...normalized, photos: refs });
+  }
+  return { entries, photos };
 }
 function setDiaryRating(value) {
   state.diaryRating = clamp(Number(value) || 0, 0, 5);
   $$('#diaryRating button').forEach(btn => btn.classList.toggle('on', Number(btn.dataset.rating) <= state.diaryRating));
 }
 function resetDiaryForm() {
+  state.diaryRenderToken++;
+  state.pendingPhotos.forEach(photo => { if (photo.url) URL.revokeObjectURL(photo.url); });
   state.editingDiary = null;
   state.pendingPhotos = [];
   state.diaryRating = 0;
@@ -5681,11 +5962,14 @@ function resetDiaryForm() {
   const photos = $('#diaryPhotos'); if (photos) photos.value = '';
   setDiaryRating(0);
   renderPhotoPreviews();
+  $('#diaryExistingPhotos').replaceChildren();
+  const status = $('#diaryPhotoStatus'); if (status) status.textContent = '';
   const title = $('#diaryFormTitle'); if (title) title.textContent = 'Escribir un recuerdo';
   const save = $('#diarySave'); if (save) save.textContent = 'Guardar recuerdo';
   const cancel = $('#diaryCancel'); if (cancel) cancel.hidden = true;
 }
 function renderDiary() {
+  state.diaryRenderToken++;
   const box = $('#diaryEntries');
   if (!box) return;
   const query = normalizeText($('#diarySearch')?.value || '');
@@ -5694,6 +5978,9 @@ function renderDiary() {
     if (city !== 'all' && entry.city !== city) return false;
     if (!query) return true;
     return normalizeText([entry.title, entry.text, entry.place, (entry.tags || []).join(' ')].join(' ')).includes(query);
+  }).sort((a, b) => {
+    const direction = state.diarySort === 'oldest' ? 1 : -1;
+    return direction * (String(a.date || '').localeCompare(String(b.date || '')) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
   });
   const count = $('#diaryCount');
   if (count) count.textContent = visible.length === state.diary.length
@@ -5708,15 +5995,16 @@ function renderDiary() {
   }
   if (!visible.length) { box.innerHTML = ''; return; }
   box.innerHTML = visible.map(entry => {
-    const firstPhoto = entry.photos?.[0];
     const stars = entry.rating ? '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating) : '';
+    const countPhotos = entry.photos?.length || 0;
     return `<article class="diary-card" data-diary-card="${escapeAttr(entry.id)}">
-      ${firstPhoto ? `<div class="diary-photo" data-diary-photo="${escapeAttr(entry.id)}" data-photo-index="0" role="button" tabindex="0" aria-label="Ampliar fotografía de ${escapeAttr(entry.title)}"><img src="${escapeAttr(firstPhoto)}" alt="Fotografía de ${escapeAttr(entry.title)}" loading="lazy">${entry.photos.length > 1 ? `<span class="photo-count">${entry.photos.length} fotos</span>` : ''}</div>` : ''}
+      <button class="diary-photo${countPhotos ? '' : ' diary-photo-empty'}" type="button" data-diary-open="${escapeAttr(entry.id)}" aria-label="Abrir recuerdo ${escapeAttr(entry.title)} y su galería"><span class="diary-photo-placeholder">${countPhotos ? `${countPhotos} ${countPhotos === 1 ? 'fotografía' : 'fotografías'} · Abrir álbum` : 'Abrir recuerdo'}</span></button>
       <div class="diary-body">
         <div class="row between" style="gap:6px;align-items:flex-start"><h4>${escapeHtml(entry.title)}</h4><span class="tiny muted" style="white-space:nowrap">${escapeHtml(formatDateShort(entry.date))}</span></div>
         <div class="meta"><span class="tag plain">${escapeHtml(entry.city)}</span>${entry.place ? `<span>📍 ${escapeHtml(entry.place)}</span>` : ''}</div>
         ${entry.text ? `<p>${escapeHtml(entry.text)}</p>` : ''}
         ${stars ? `<div class="stars" aria-label="${entry.rating} de 5 estrellas">${stars}</div>` : ''}
+        <div class="meta"><span>${countPhotos} ${countPhotos === 1 ? 'fotografía' : 'fotografías'}</span></div>
         ${(entry.tags || []).length ? `<div class="meta">${entry.tags.map(t => `<span class="tag plain">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
         <div class="actions">
           <button type="button" data-diary-edit="${escapeAttr(entry.id)}">Editar</button>
@@ -5725,7 +6013,140 @@ function renderDiary() {
       </div>
     </article>`;
   }).join('');
+  const token = state.diaryRenderToken;
+  visible.forEach(async entry => {
+    const cardButton = box.querySelector(`[data-diary-open="${CSS.escape(entry.id)}"]`);
+    if (!cardButton || !entry.photos?.length) return;
+    try {
+      const src = await diaryPhotoURL(entry.photos[0]);
+      if (src && token === state.diaryRenderToken && cardButton.isConnected) {
+        let img = cardButton.querySelector('img');
+        if (!img) { img = document.createElement('img'); cardButton.prepend(img); }
+        img.src = src; img.alt = `${entry.title}, portada del álbum`;
+        const label = cardButton.querySelector('.diary-photo-placeholder');
+        if (label) label.textContent = `${entry.photos.length} ${entry.photos.length === 1 ? 'fotografía' : 'fotografías'} · Abrir álbum`;
+      }
+    } catch (err) { /* conserva el botón accesible sin portada */ }
+  });
   updateBackupMeta();
+}
+async function openDiaryLightbox(entryId, startIndex = 0) {
+  const entry = state.diary.find(item => item.id === entryId);
+  if (!entry?.photos?.length) return;
+  const root = $('#lightboxRoot');
+  let index = clamp(startIndex, 0, entry.photos.length - 1);
+  let priorFocus = document.activeElement;
+  const priorViewer = state.diaryViewer ? { ...state.diaryViewer } : null;
+  const paint = async () => {
+    const photo = entry.photos[index];
+    const src = await diaryPhotoURL(photo);
+    if (!src || !root) { toast('No se pudo leer esta fotografía del álbum.', 'bad'); return; }
+    const item = typeof photo === 'string' ? { name: `Fotografía ${index + 1}` } : photo;
+    root.innerHTML = `<div class="diary-lightbox" role="dialog" aria-modal="true" aria-label="Galería de ${escapeAttr(entry.title)}"><div class="diary-lightbox-head"><span class="diary-lightbox-title">${escapeHtml(entry.title)}</span><button class="btn ghost small" type="button" data-diary-view-close aria-label="Cerrar galería">Cerrar ✕</button></div><div class="diary-lightbox-stage"><button class="diary-lightbox-nav" type="button" data-diary-view-prev aria-label="Fotografía anterior" ${entry.photos.length < 2 ? 'disabled' : ''}>‹</button><img src="${escapeAttr(src)}" alt="${escapeAttr(entry.title)}, fotografía ${index + 1} de ${entry.photos.length}"><button class="diary-lightbox-nav" type="button" data-diary-view-next aria-label="Fotografía siguiente" ${entry.photos.length < 2 ? 'disabled' : ''}>›</button></div><div class="diary-lightbox-foot"><span class="diary-lightbox-count">${index + 1} de ${entry.photos.length} · ${escapeHtml(item.name || `Fotografía ${index + 1}`)}</span><button class="btn wine small" type="button" data-diary-view-delete>Eliminar esta foto</button></div></div>`;
+    root.querySelector('[data-diary-view-close]')?.focus();
+  };
+  const close = () => {
+    root.replaceChildren();
+    state.diaryViewer = priorViewer?.token ? priorViewer : null;
+    if (state.diaryViewer && priorViewer?.close) state.diaryViewer.close = priorViewer.close;
+    document.removeEventListener('keydown', onKey);
+    if (priorFocus?.isConnected) priorFocus.focus();
+  };
+  const move = async delta => { index = (index + delta + entry.photos.length) % entry.photos.length; await paint(); };
+  const onKey = event => {
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
+  };
+  state.diaryViewer = { entryId, close };
+  if (priorViewer?.token) state.diaryViewer.token = priorViewer.token;
+  state.diaryViewer.close = close;
+  await paint();
+  document.addEventListener('keydown', onKey);
+  root.onclick = async event => {
+    if (event.target.closest('[data-diary-view-close]')) { close(); return; }
+    if (event.target.closest('[data-diary-view-prev]')) { await move(-1); return; }
+    if (event.target.closest('[data-diary-view-next]')) { await move(1); return; }
+    if (event.target.closest('[data-diary-view-delete]')) {
+      const ok = await confirmDialog('Esta fotografía se eliminará del dispositivo. El resto del recuerdo y sus fotos se conservarán.', { title: 'Eliminar fotografía', confirmLabel: 'Eliminar', danger: true });
+      if (!ok) return;
+      try {
+        const removed = await deleteDiaryPhoto(entry.id, index, false);
+        if (!removed) return;
+        if (!entry.photos.length) { close(); }
+        else { index = Math.min(index, entry.photos.length - 1); await paint(); }
+        renderDiary(); refreshStorageStats();
+        toast('Fotografía eliminada. Las demás fotos siguen guardadas.', 'good');
+      } catch (err) { toast(`No se pudo eliminar la fotografía: ${err.message || 'error de almacenamiento'}`, 'bad'); }
+    }
+  };
+}
+async function openDiaryDetail(entryId, startIndex = 0) {
+  const entry = state.diary.find(item => item.id === entryId);
+  const root = $('#diaryDetailRoot');
+  if (!entry || !root) return;
+  state.diaryViewer?.close?.();
+  const priorFocus = document.activeElement;
+  const token = `detail_${uid()}`;
+  state.diaryViewer = { entryId, token };
+  root.innerHTML = `<div class="diary-detail" data-diary-detail="${token}" role="dialog" aria-modal="true" aria-label="Recuerdo ${escapeAttr(entry.title)}"><article class="diary-detail-sheet"><header class="diary-detail-head"><span class="tiny muted">${escapeHtml(formatDateShort(entry.date))} · ${escapeHtml(entry.city)}</span><button class="btn ghost small" type="button" data-detail-close>Cerrar ✕</button></header><div class="diary-detail-content"><span class="eyebrow">${entry.place ? escapeHtml(entry.place) : 'Álbum familiar'}</span><h2>${escapeHtml(entry.title)}</h2><div class="meta"><span>${entry.photos.length} ${entry.photos.length === 1 ? 'fotografía' : 'fotografías'}</span>${entry.tags.map(tag => `<span class="tag plain">#${escapeHtml(tag)}</span>`).join('')}</div><div class="diary-detail-story">${escapeHtml(entry.text || 'Este recuerdo todavía no tiene narración.')}</div><div class="diary-detail-gallery" data-detail-gallery></div></div></article></div>`;
+  const dialog = root.querySelector('.diary-detail');
+  const close = () => {
+    root.replaceChildren();
+    if (state.diaryViewer?.token === token) state.diaryViewer = null;
+    document.removeEventListener('keydown', onKey);
+    if (priorFocus?.isConnected) priorFocus.focus();
+  };
+  const onKey = event => { if (event.key === 'Escape') { event.preventDefault(); close(); } };
+    state.diaryViewer.close = close;
+  const modalKey = event => {
+    if (event.key !== 'Escape') return;
+    if ($('#lightboxRoot')?.childElementCount) return;
+    onKey(event);
+  };
+  dialog.querySelector('[data-detail-close]').addEventListener('click', close);
+  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  document.addEventListener('keydown', modalKey);
+  dialog.querySelector('[data-detail-close]').focus();
+  const gallery = dialog.querySelector('[data-detail-gallery]');
+  for (const [index, photo] of entry.photos.entries()) {
+    try {
+      const src = await diaryPhotoURL(photo);
+      if (!dialog.isConnected || state.diaryViewer?.token !== token) return;
+      const button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label', `Ampliar foto ${index + 1} de ${entry.photos.length}`);
+      button.addEventListener('click', () => openDiaryLightbox(entry.id, index));
+      const img = document.createElement('img'); img.src = src; img.alt = `${entry.title}, fotografía ${index + 1}`;
+      button.appendChild(img); gallery.appendChild(button);
+    } catch (err) { /* preservar la narración aunque una miniatura falle */ }
+  }
+}
+async function deleteDiaryPhoto(entryId, index, ask = true) {
+  const entry = state.diary.find(item => item.id === entryId);
+  const target = entry?.photos?.[index];
+  if (!entry || !target) return false;
+  if (ask) {
+    const ok = await confirmDialog('La fotografía se eliminará del dispositivo. Las demás fotos y el texto del recuerdo se conservarán.', { title: 'Eliminar fotografía', confirmLabel: 'Eliminar', danger: true });
+    if (!ok) return false;
+  }
+  const photoId = typeof target === 'string' ? target : target.id;
+  let updated;
+  if (typeof target === 'string' && target.startsWith('data:image/')) {
+    updated = { ...entry, photos: entry.photos.filter((_, i) => i !== index), updatedAt: new Date().toISOString() };
+    if (state.diaryStorage === 'idb') await idbPut(updated);
+    else if (state.diaryStorage === 'idb-error' && !writeFallbackDiary(readFallbackDiary().map(item => item.id === entryId ? updated : item))) throw new Error('localStorage no tiene espacio para guardar el cambio.');
+    entry.photos = updated.photos;
+  } else {
+    updated = { ...entry, photos: entry.photos.filter((_, i) => i !== index), updatedAt: new Date().toISOString() };
+    if (state.diaryStorage === 'idb') await idbDeletePhotoAndEntry(photoId, updated);
+    else if (state.diaryStorage === 'idb-error' && writeFallbackDiary(readFallbackDiary().map(item => item.id === entryId ? updated : item))) { /* Keep the binary safely; orphan cleanup runs after migration. */ }
+    else throw new Error('No fue posible persistir el cambio de la foto.');
+    entry.photos = updated.photos;
+  }
+  const url = state.diaryPhotoUrls.get(photoId);
+  if (url) URL.revokeObjectURL(url);
+  state.diaryPhotoUrls.delete(photoId);
+  state.diary = state.diary.map(item => item.id === entry.id ? entry : item);
+  return true;
 }
 function initDiary() {
   resetDiaryForm();
@@ -5736,27 +6157,49 @@ function initDiary() {
   });
   $('#diaryPhotos')?.addEventListener('change', async e => {
     const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    const room = 3 - state.pendingPhotos.length;
-    if (room <= 0) { toast('Ya hay tres fotografías. Quita una antes de añadir otra.', 'bad'); e.target.value = ''; return; }
-    const chosen = files.slice(0, room);
-    if (files.length > room) toast(`Solo se pueden guardar tres fotografías por recuerdo. Se añadirán ${room}.`, 'bad');
-    for (const file of chosen) {
-      try {
-        const data = await compressImage(file);
-        state.pendingPhotos.push(data);
-      } catch (err) { toast(err.message, 'bad'); }
-    }
     e.target.value = '';
-    renderPhotoPreviews();
+    if (!files.length) return;
+    const status = $('#diaryPhotoStatus');
+    state.diaryPhotoBusy = true;
+    if (status) status.textContent = `Preparando ${files.length} fotografía(s) en calidad original…`;
+    let added = 0;
+    for (const file of files) {
+      try {
+        const record = await fileToDiaryPhoto(file, state.editingDiary || 'pending');
+        record.url = URL.createObjectURL(record.blob);
+        state.pendingPhotos.push(record);
+        added++;
+        renderPhotoPreviews();
+        if (status) status.textContent = `Preparadas ${added} de ${files.length} fotografía(s). Aún no se guardan hasta pulsar Guardar.`;
+      } catch (err) { toast(err.message || 'No se pudo procesar una foto.', 'bad'); }
+    }
+    state.diaryPhotoBusy = false;
+    if (status) status.textContent = added ? `${added} fotografía(s) listas; puedes quitar una antes de guardar.` : 'No se prepararon nuevas fotos.';
   });
   $('#diaryPhotoPreviews')?.addEventListener('click', e => {
     const btn = e.target.closest('[data-remove-photo]');
     if (!btn) return;
-    state.pendingPhotos.splice(Number(btn.dataset.removePhoto), 1);
+    const [photo] = state.pendingPhotos.splice(Number(btn.dataset.removePhoto), 1);
+    if (photo?.url) URL.revokeObjectURL(photo.url);
     renderPhotoPreviews();
   });
+  $('#diaryExistingPhotos')?.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-remove-existing-photo]');
+    if (!btn) return;
+    const entry = state.diary.find(item => item.id === state.editingDiary);
+    const photo = entry?.photos?.[Number(btn.dataset.removeExistingPhoto)];
+    if (!entry || !photo) return;
+    const ok = await confirmDialog('La fotografía se eliminará del dispositivo. Las demás fotos y el texto del recuerdo se conservarán.', { title: 'Eliminar fotografía', confirmLabel: 'Eliminar', danger: true });
+    if (!ok) return;
+    try {
+      await deleteDiaryPhoto(entry.id, Number(btn.dataset.removeExistingPhoto), false);
+      const updated = state.diary.find(item => item.id === entry.id);
+      await renderExistingDiaryPhotos(updated); renderDiary(); refreshStorageStats();
+      toast('Fotografía eliminada; el resto del recuerdo permanece.', 'good');
+    } catch (err) { toast(`No se pudo eliminar la foto: ${err.message || 'error de almacenamiento'}`, 'bad'); }
+  });
   $('#diarySave')?.addEventListener('click', async () => {
+    if (state.diaryPhotoBusy) { toast('Espera a que termine de preparar las fotografías.', 'bad'); return; }
     const title = String($('#diaryTitle')?.value || '').trim();
     const date = $('#diaryDate')?.value || '';
     const city = $('#diaryCity')?.value || 'Otro lugar';
@@ -5764,81 +6207,102 @@ function initDiary() {
     const text = String($('#diaryText')?.value || '').trim();
     const tags = String($('#diaryTags')?.value || '').split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean).slice(0, 8);
     if (!title) { toast('Escribe un título para el recuerdo.', 'bad'); $('#diaryTitle')?.focus(); return; }
-    if (title.length > 90) { toast('El título es demasiado largo (máximo 90 caracteres).', 'bad'); return; }
-    if (!date) { toast('Elige la fecha del recuerdo.', 'bad'); return; }
-    if (!text && !state.pendingPhotos.length) { toast('Añade un texto o al menos una fotografía.', 'bad'); $('#diaryText')?.focus(); return; }
-    const existing = state.editingDiary ? state.diary.find(x => x.id === state.editingDiary) : null;
-    const entry = {
-      id: existing?.id || uid('diary'),
-      date, city, title, place, text,
-      rating: state.diaryRating,
-      tags,
-      photos: state.pendingPhotos.slice(0, 3),
-      createdAt: existing?.createdAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-    await persistDiaryEntry(entry);
-    resetDiaryForm();
-    renderDiary();
-    refreshStorageStats();
-    toast(existing ? 'Recuerdo actualizado.' : 'Recuerdo guardado en este dispositivo.', 'good');
+    if (title.length > 240) { toast('El título es demasiado largo (máximo 240 caracteres).', 'bad'); $('#diaryTitle')?.focus(); return; }
+    if (!date) { toast('Elige la fecha del recuerdo.', 'bad'); $('#diaryDate')?.focus(); return; }
+    if (!text && !state.pendingPhotos.length && !(state.diary.find(item => item.id === state.editingDiary)?.photos || []).length) { toast('Añade una narración o al menos una fotografía.', 'bad'); $('#diaryText')?.focus(); return; }
+    const existing = state.editingDiary ? state.diary.find(item => item.id === state.editingDiary) : null;
+    const initialPhotos = existing?.photos || [];
+    const entry = { id: existing?.id || uid('diary'), date, city, title, place, text: text.slice(0, 20000), rating: state.diaryRating, tags, photos: initialPhotos, createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
+    const button = $('#diarySave');
+    button.disabled = true; button.textContent = 'Guardando…';
+    try {
+      if (state.diaryStorage !== 'idb-error') await persistDiaryEntry(entry);
+      else if (!existing) await persistDiaryEntry(entry);
+    } catch (err) {
+      button.disabled = false; button.textContent = existing ? 'Guardar cambios' : 'Guardar recuerdo';
+      toast(`No se guardaron los cambios. ${err.message || 'Error de almacenamiento'}`, 'bad'); return;
+    }
+    let savedPhotos = 0, failedPhotos = 0;
+    const staged = [];
+    for (const photo of state.pendingPhotos) {
+      const ref = { id: photo.id, type: photo.type, name: photo.name, size: photo.size };
+      const updated = { ...entry, photos: entry.photos.concat(ref), updatedAt: new Date().toISOString() };
+      try {
+        if (state.diaryStorage !== 'idb') throw new Error('IndexedDB no está disponible para almacenar archivos binarios. Cierra otras pestañas antiguas o libera espacio.');
+        await commitDiaryPhotoBatch([photo], updated);
+        entry.photos = updated.photos;
+        state.diary = state.diary.map(item => item.id === entry.id ? entry : item);
+        savedPhotos++;
+        URL.revokeObjectURL(photo.url);
+      } catch (err) {
+        failedPhotos++;
+        staged.push(photo);
+        toast(`No se guardó «${photo.name}». ${err.name === 'QuotaExceededError' ? 'El almacenamiento del dispositivo está lleno.' : (err.message || 'Error de almacenamiento')} El recuerdo y las otras fotos guardadas permanecen intactos.`, 'bad');
+      }
+    }
+    state.pendingPhotos = staged;
+    button.disabled = false;
+    renderDiary(); refreshStorageStats();
+    if (!failedPhotos) resetDiaryForm();
+    else {
+      state.editingDiary = entry.id;
+      $('#diaryFormTitle').textContent = 'Completar recuerdo';
+      $('#diarySave').textContent = 'Guardar cambios';
+      $('#diaryCancel').hidden = false;
+      renderPhotoPreviews();
+    }
+    if (failedPhotos) toast(`Recuerdo guardado. ${savedPhotos} foto(s) añadidas; ${failedPhotos} no se pudieron guardar.`, 'bad');
+    else toast(existing ? `Recuerdo actualizado${savedPhotos ? `; ${savedPhotos} foto(s) añadidas` : ''}.` : `Recuerdo guardado${savedPhotos ? ` con ${savedPhotos} foto(s)` : ''}.`, 'good');
   });
   $('#diaryCancel')?.addEventListener('click', resetDiaryForm);
   $('#diaryNew')?.addEventListener('click', () => {
-    resetDiaryForm();
-    showView('diario', { updateHash: false, focus: false, scroll: false });
-    $('#diaryTitle')?.focus();
-    $('#diaryTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    resetDiaryForm(); showView('diario', { updateHash: false, focus: false, scroll: false });
+    $('#diaryTitle')?.focus(); $('#diaryTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   $('#diarySearch')?.addEventListener('input', debounce(renderDiary, 180));
   $('#diaryFilterCity')?.addEventListener('change', renderDiary);
+  $('#diarySort')?.addEventListener('change', e => { state.diarySort = e.target.value === 'oldest' ? 'oldest' : 'newest'; renderDiary(); });
   const box = $('#diaryEntries');
   box?.addEventListener('click', async e => {
+    const open = e.target.closest('[data-diary-open]');
+    if (open) { await openDiaryDetail(open.dataset.diaryOpen); return; }
+    const cardEdit = e.target.closest('[data-diary-edit]');
+    const cardDel = e.target.closest('[data-diary-del]');
+    if (cardEdit && state.diaryViewer?.token) { $('#diaryDetailRoot').replaceChildren(); state.diaryViewer = null; }
+    if (cardDel && state.diaryViewer?.token) { $('#diaryDetailRoot').replaceChildren(); state.diaryViewer = null; }
     const photo = e.target.closest('[data-diary-photo]');
-    if (photo) {
-      const entry = state.diary.find(x => x.id === photo.dataset.diaryPhoto);
-      if (entry?.photos?.length) showLightbox(entry.photos[0], `Fotografía de ${entry.title}`);
-      return;
-    }
+    if (photo) { await openDiaryLightbox(photo.dataset.diaryPhoto, Number(photo.dataset.photoIndex) || 0); return; }
     const edit = e.target.closest('[data-diary-edit]');
     if (edit) {
-      const entry = state.diary.find(x => x.id === edit.dataset.diaryEdit);
+      const entry = state.diary.find(item => item.id === edit.dataset.diaryEdit);
       if (!entry) return;
-      state.editingDiary = entry.id;
-      state.pendingPhotos = Array.isArray(entry.photos) ? entry.photos.slice(0, 3) : [];
-      $('#diaryDate').value = entry.date || defaultTripDate();
-      $('#diaryCity').value = entry.city || 'Otro lugar';
-      $('#diaryTitle').value = entry.title || '';
-      $('#diaryPlace').value = entry.place || '';
-      $('#diaryText').value = entry.text || '';
-      $('#diaryTags').value = (entry.tags || []).join(', ');
-      setDiaryRating(entry.rating || 0);
-      renderPhotoPreviews();
-      $('#diaryFormTitle').textContent = 'Editar recuerdo';
-      $('#diarySave').textContent = 'Guardar cambios';
-      $('#diaryCancel').hidden = false;
-      $('#diaryTitle')?.focus();
-      $('#diaryTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+      resetDiaryForm(); state.editingDiary = entry.id;
+      $('#diaryDate').value = entry.date || defaultTripDate(); $('#diaryCity').value = entry.city || 'Otro lugar';
+      $('#diaryTitle').value = entry.title || ''; $('#diaryPlace').value = entry.place || ''; $('#diaryText').value = entry.text || '';
+      $('#diaryTags').value = (entry.tags || []).join(', '); setDiaryRating(entry.rating || 0);
+      $('#diaryFormTitle').textContent = 'Editar recuerdo'; $('#diarySave').textContent = 'Guardar cambios'; $('#diaryCancel').hidden = false;
+      await renderExistingDiaryPhotos(entry);
+      $('#diaryTitle')?.focus(); $('#diaryTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
     const del = e.target.closest('[data-diary-del]');
     if (del) {
-      const entry = state.diary.find(x => x.id === del.dataset.diaryDel);
-      if (!entry) return;
-      const ok = await confirmDialog(`Se eliminará «${entry.title}» y sus fotografías de este dispositivo.`, { title: 'Eliminar recuerdo', confirmLabel: 'Eliminar', danger: true });
+      const entry = state.diary.find(item => item.id === del.dataset.diaryDel); if (!entry) return;
+      const ok = await confirmDialog(`Se eliminará «${entry.title}» y sus ${entry.photos.length} fotografías de este dispositivo.`, { title: 'Eliminar recuerdo', confirmLabel: 'Eliminar', danger: true });
       if (!ok) return;
-      await deleteDiaryEntry(entry.id);
-      if (state.editingDiary === entry.id) resetDiaryForm();
-      renderDiary();
-      refreshStorageStats();
-      toast('Recuerdo eliminado.', 'good');
+      try {
+        await deleteDiaryEntry(entry);
+        if (state.editingDiary === entry.id) resetDiaryForm();
+        renderDiary(); refreshStorageStats(); toast('Recuerdo y sus fotografías eliminados.', 'good');
+      } catch (err) { toast(`No se pudo eliminar el recuerdo: ${err.message || 'error de almacenamiento'}`, 'bad'); }
     }
   });
-  box?.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-diary-photo]')) {
-      e.preventDefault();
-      e.target.closest('[data-diary-photo]')?.click();
-    }
+  $('#requestStoragePersistence')?.addEventListener('click', async () => {
+    if (!navigator.storage?.persist) { toast('Este navegador no ofrece almacenamiento persistente; los datos siguen guardados localmente, pero el sistema podría desalojarlos.', 'bad'); return; }
+    try {
+      const persisted = await navigator.storage.persist();
+      toast(persisted ? 'El navegador concedió almacenamiento persistente para proteger el álbum.' : 'El navegador no concedió almacenamiento persistente. Exporta copias de seguridad periódicas.', persisted ? 'good' : 'bad');
+      refreshStorageStats();
+    } catch (err) { toast(`No se pudo solicitar persistencia: ${err.message || 'error del navegador'}`, 'bad'); }
   });
 }
 
@@ -6174,14 +6638,15 @@ async function exportBackup() {
     const value = getStored(key, undefined);
     if (value !== undefined) data[key] = value;
   });
-  data.diaryEntries = state.diary;
+  try { data.diaryEntries = await Promise.all(state.diary.map(diaryEntryForBackup)); }
+  catch (err) { toast(`No se descargó la copia porque una foto no pudo leerse. ${err.message || ''}`, 'bad'); return; }
   const payload = {
     app: 'Family Christmas Trip 2026',
     format: 'ct26-backup',
     version: 1,
     appVersion: APP_VERSION,
     exportedAt: new Date().toISOString(),
-    note: 'Copia local de la guía. No incluye la clave de Pollinations. Las fotografías del diario van incluidas como datos comprimidos.',
+    note: 'Copia local de la guía. No incluye la clave de Pollinations. Las fotografías del álbum se incluyen en calidad original como Base64 portable.',
     data
   };
   downloadFile(`christmas-trip-2026-respaldo-${todayISO()}.json`, JSON.stringify(payload), 'application/json;charset=utf-8');
@@ -6198,7 +6663,6 @@ function validateBackup(payload) {
   if (data.diaryEntries !== undefined && !Array.isArray(data.diaryEntries)) throw new Error('El diario de la copia no tiene un formato válido.');
   if (data.expenses !== undefined && !Array.isArray(data.expenses)) throw new Error('Los gastos de la copia no tienen un formato válido.');
   if (Array.isArray(data.diaryEntries)) {
-    if (data.diaryEntries.length > 5000) throw new Error('La copia contiene demasiados recuerdos para importarlos de forma segura.');
     data.diaryEntries.forEach((entry, i) => {
       if (!entry || typeof entry !== 'object' || typeof entry.id !== 'string' || !entry.id || typeof entry.title !== 'string' || !entry.title || typeof entry.date !== 'string') {
         throw new Error(`El recuerdo ${i + 1} de la copia no tiene los campos mínimos válidos.`);
@@ -6248,27 +6712,44 @@ function mergeBackupData(data) {
 }
 async function applyBackup(payload, mode) {
   const data = payload.data || {};
+  const backupEntries = Array.isArray(data.diaryEntries) ? data.diaryEntries : [];
   if (mode === 'replace') {
+    const ok = await confirmDialog('Se reemplazarán los datos actuales por esta copia. Antes de continuar, confirma que exportaste un respaldo si deseas conservar lo que hay en este dispositivo.', { title: 'Confirmar reemplazo', confirmLabel: 'Reemplazar datos', danger: true });
+    if (!ok) return;
+  }
+  let preparedDiary;
+  try { preparedDiary = await diaryRecordsFromBackup(backupEntries); }
+  catch (err) { toast(`No se pudo preparar el álbum de la copia. Los datos existentes no se reemplazaron. ${err.message || ''}`, 'bad'); return; }
+  if (mode === 'replace') {
+    try { await idbReplaceDiary(preparedDiary.entries, preparedDiary.photos); }
+    catch (err) { toast(`No se pudo restaurar el álbum. Los recuerdos anteriores se conservaron. ${err.message || ''}`, 'bad'); return; }
     allStoredKeys().forEach(k => { try { localStorage.removeItem(k); } catch (err) { /* noop */ } });
     Object.entries(STORE_KEYS).forEach(([name, key]) => {
       if (name === 'key' || name === 'diaryFallback') return;
       if (data[key] !== undefined) setStored(key, data[key]);
     });
-    try { await idbClear(); } catch (err) { writeFallbackDiary([]); }
     state.diaryStorage = 'idb';
     state.diary = [];
   } else {
+    const existingIds = new Set(state.diary.map(entry => entry.id));
+    const newEntries = preparedDiary.entries.filter(entry => !existingIds.has(entry.id));
+    const newIds = new Set(newEntries.map(entry => entry.id));
+    try {
+      if (newEntries.length) {
+        const newPhotos = preparedDiary.photos.filter(photo => newIds.has(photo.entryId));
+        const db = await openDiaryDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction([DIARY_STORE, DIARY_PHOTO_STORE], 'readwrite');
+          newEntries.forEach(entry => tx.objectStore(DIARY_STORE).put(entry));
+          newPhotos.forEach(photo => tx.objectStore(DIARY_PHOTO_STORE).put(photo));
+          tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('No se pudo fusionar la copia'));
+        });
+      }
+    } catch (err) { toast(`No se fusionó el álbum. Los datos existentes permanecen. ${err.message || ''}`, 'bad'); return; }
     mergeBackupData(data);
+    state.diary = sortDiary(state.diary.concat(newEntries));
   }
-  if (Array.isArray(data.diaryEntries)) {
-    const existingIds = new Set(state.diary.map(x => x.id));
-    for (const rawEntry of data.diaryEntries) {
-      const entry = normalizeDiaryEntry(rawEntry);
-      if (!entry) continue;
-      if (mode === 'merge' && existingIds.has(entry.id)) continue;
-      try { await idbPut(entry); } catch (err) { writeFallbackDiary((readFallbackDiary().filter(x => x.id !== entry.id)).concat(entry)); state.diaryStorage = 'local'; }
-    }
-  }
+  releaseDiaryPhotoUrls();
   sessionStorage.setItem(STORAGE_PREFIX + 'importDone', mode === 'replace' ? 'replace' : 'merge');
   location.reload();
 }
@@ -6279,9 +6760,8 @@ function initBackup() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 60 * 1024 * 1024) { toast('El archivo es demasiado grande para importarlo.', 'bad'); return; }
-    const reader = new FileReader();
-    reader.onerror = () => toast('No se pudo leer el archivo.', 'bad');
+     const reader = new FileReader();
+    reader.onerror = () => toast('No se pudo leer el archivo. Comprueba que el dispositivo tenga memoria suficiente y vuelve a intentarlo.', 'bad');
     reader.onload = () => {
       let payload;
       try {
@@ -6333,6 +6813,7 @@ async function refreshStorageStats() {
   });
   const photos = state.diary.reduce((n, entry) => n + (Array.isArray(entry.photos) ? entry.photos.length : 0), 0);
   let used = bytes, quota = 0, pct = Math.min(100, bytes / (5 * 1024 * 1024) * 100);
+  let persisted = false;
   if (navigator.storage?.estimate) {
     try {
       const est = await navigator.storage.estimate();
@@ -6340,10 +6821,13 @@ async function refreshStorageStats() {
       if (Number.isFinite(est.quota) && est.quota > 0) { quota = est.quota; pct = Math.min(100, used / quota * 100); }
     } catch (err) { /* noop */ }
   }
+  if (navigator.storage?.persisted) { try { persisted = await navigator.storage.persisted(); } catch (err) { /* noop */ } }
   const usedEl = $('#storageUsed');
   if (usedEl) usedEl.textContent = `${formatBytes(used)}${quota ? ` de ${formatBytes(quota)} aprox.` : ' aprox.'}`;
   const keysEl = $('#storageKeys'); if (keysEl) keysEl.textContent = `${keys.length} clave(s)`;
   const photosEl = $('#storagePhotos'); if (photosEl) photosEl.textContent = `${photos} fotografía(s)`;
+  const persistence = $('#storagePersistenceStatus');
+  if (persistence) persistence.textContent = navigator.storage?.persist ? (persisted ? 'Almacenamiento persistente concedido.' : 'Persistencia disponible bajo solicitud; exporta copias periódicas.') : 'El navegador no ofrece solicitud de persistencia.';
   const bar = $('#storageBar'); if (bar) bar.style.width = `${clamp(pct, 0, 100)}%`;
   const count = $('#backupDiaryCount'); if (count) count.textContent = String(state.diary.length);
 }
@@ -6424,7 +6908,7 @@ async function init() {
   updateDashboard();
   refreshStorageStats();
 
-  const importDone = sessionStorage.getItem(STORAGE_PREFIX + 'importDone');
+    const importDone = sessionStorage.getItem(STORAGE_PREFIX + 'importDone');
   if (importDone) {
     sessionStorage.removeItem(STORAGE_PREFIX + 'importDone');
     toast(importDone === 'replace' ? 'Copia importada: los datos actuales fueron reemplazados.' : 'Copia fusionada: se añadieron los elementos que faltaban.', 'good');
