@@ -4,7 +4,7 @@
 **Versión entregada:** 3.3.0
 **Fecha del informe:** 11 de diciembre de 2026
 **Ámbito:** auditoría, rediseño editorial, implementación y pruebas de la guía de viaje Washington D. C. (20–23 de diciembre), Amtrak (23 de diciembre) y Nueva York (23–30 de diciembre de 2026), con regreso a Medellín el 30.
-**Estado:** versión 3.3.0 implementada; sintaxis JS validada y flujos principales de álbum, migración y respaldo verificados en Chromium de escritorio. Agotamiento real, decisión afirmativa de borrado por interfaz y viewport móvil emulado siguen siendo limitaciones documentadas.
+**Estado:** versión 3.3.0 publicada y verificada en GitHub Pages; sintaxis JS validada y flujos principales de álbum, migración y respaldo verificados en Chromium de escritorio. Agotamiento real y viewport móvil emulado siguen como limitaciones documentadas.
 
 ---
 
@@ -214,12 +214,10 @@ El diario usa IndexedDB `ct26-diary`, esquema 2: `entries` almacena metadatos y 
 
 ### 6.3 Pruebas offline
 
-1. Se cargó la app con el servidor local y se esperó a que el SW tomara el control y llenara la caché. Esta evidencia corresponde a la prueba previa de la shell 3.2.1; el SW 3.3.0 mantiene la lista de shell y recursos y usa un nombre de caché nuevo.
-2. Se detuvo el servidor (`127.0.0.1:8765`) y se comprobó que la URL ya no respondía.
-3. Se recargó la app: el shell y el itinerario cargaron desde caché con las 11 jornadas, 77 actividades, 10 experiencias y los 65 elementos `<img>` visibles o decodificados, **sin errores de consola**. La caché contenía **67 entradas** (shell, configuración y 58 imágenes).
-4. El indicador de conectividad refleja `navigator.onLine`: muestra “Sin conexión” cuando el dispositivo pierde la red. En esta prueba solo se detuvo el servidor local, así que el equipo seguía en línea y el indicador permaneció en “En línea”; la carga desde caché se confirmó por la respuesta del service worker.
-5. Clima y tasa muestran el último dato guardado o un aviso; el asistente y los mapas informan de que requieren red.
-6. Al restablecer el servidor y recargar, la app volvió a actualizar los datos y el SW quedó registrado de nuevo como `/sw.js`.
+1. Se cargó la versión 3.3.0 en `127.0.0.1:8765`, se esperó a que el SW tomara control y se confirmó la caché `ct26-v3.3.0` con **67 recursos**: shell, configuración y 58 imágenes.
+2. Se detuvo el servidor local y se recargó la URL del Diario. La página volvió a abrir desde el service worker, informó `APP_VERSION` 3.3.0 y pudo abrir IndexedDB v2; la base aislada no contenía recuerdos ni fotos de prueba.
+3. La consola no registró errores durante esa recarga offline. El navegador disponible seguía reportando `navigator.onLine`, ya que solo se detuvo el servidor local y no se desconectó la red del equipo.
+4. Clima, tasa, asistente y mapas dependen de servicios externos: no se consideran operativos sin conexión, aunque la shell y los recursos propios estén disponibles.
 
 **Limitación:** el modo offline no puede actualizar el pronóstico, la tasa ni las respuestas de Pollinations; tampoco puede abrir mapas nuevos. Los datos propios del usuario sí quedan disponibles.
 
@@ -340,17 +338,17 @@ Verificación previa 3.2.1: las 11 vistas se abrieron sin desbordamiento horizon
 | 3 | Todos los botones ejecutan su función | **OK** | Se recorrieron acciones principales de cada vista: filtros, pestañas, guardar, editar, borrar, exportar, importar, instalar, reintentar y reiniciar. |
 | 4 | Las listas guardan su estado | **OK** | Itinerario, equipaje y experiencias conservan estado tras recargar. |
 | 5 | El presupuesto calcula correctamente | **OK** | Se probaron total, suma de gastos, saldo, porcentaje, edición, borrado, filtros y conversión. |
-| 6 | El álbum guarda, actualiza y elimina recuerdos/fotos | **OK en flujos de datos; UI de confirmación parcial** | Alta con varias fotos, persistencia tras recargar, alta posterior, conversión portable, migración v1 y `diaryFallback` aislado, borrado de una foto (ID comprobado antes/después) y borrado completo del recuerdo/fotos verificados. Se comprobó cancelar el diálogo sin perder el recuerdo; falta confirmar el botón afirmativo desde la interfaz. |
+| 6 | El álbum guarda, actualiza y elimina recuerdos/fotos | **OK** | Alta con varias fotos, persistencia tras recargar, alta posterior, conversión portable, migración v1 y `diaryFallback` aislado, borrado individual por ID y eliminación de recuerdo/fotos verificados. Se comprobaron cancelar y confirmar el borrado por interfaz usando solo un fixture sintético, eliminado selectivamente después. |
 | 7 | Mapas y enlaces funcionan | **OK** | Cambio de zona, iframe de Google Maps y enlaces de búsqueda/ruta; enlaces oficiales con `noopener`. |
 | 8 | El asistente gestiona errores de API | **OK** | Sin clave, clave inválida (401), error de red, reintento y cancelación/error de OAuth. |
 | 9 | El diseño funciona en móvil y escritorio | **Previa OK; 3.3.0 parcial** | 3.2.1: 390/614/768/1024/1440 px y las 11 vistas sin overflow. Para 3.3.0 se revisaron reglas CSS del formulario, detalle y lightbox, sin nueva emulación de viewport; requiere repetición visual. |
 | 10 | La PWA puede instalarse | **OK** | Manifest válido, iconos, `start_url`, `scope`, SW y contexto seguro; prompt de instalación disponible. |
 | 11 | Los datos sobreviven a una recarga | **OK en escritorio para el álbum** | El fixture conservó seis fotos tras recarga; los fixtures aislados de migración desde v1 y `diaryFallback` también quedaron con sus metadatos y fotos en esquema v2. Se eliminaron solo por IDs de prueba. |
-| 12 | Las funciones offline esenciales operan | **OK** | Shell y vistas desde caché con el servidor detenido; avisos en funciones que requieren red. |
+| 12 | Las funciones offline esenciales operan | **OK en shell y vista Diario** | Se detuvo el servidor local y se recargó la vista Diario desde el service worker 3.3.0; la app informó versión 3.3.0, quedó controlada por el SW, abrió IndexedDB y mantuvo cero registros de fixture, sin errores de consola. APIs externas requieren red. |
 | 13 | Toda la información del plan familiar fue incorporada | **OK con salvedades** | Itinerario 20–30, tren del 23, alojamientos y reservas pendientes incorporados; hora del vuelo, dirección exacta y números de reserva siguen pendientes y se documentan en `INFORME_INCONSISTENCIAS.md`. |
 | 14 | Las fotografías corresponden a los lugares y están acreditadas | **OK** | 58 imágenes WebP, 65 elementos `<img>`, 0 rutas rotas, 0 sin alt y todas con dimensiones; 11 claves de ilustración resueltas; atribuciones y notas en `CREDITOS.md`. |
 | 15 | Las galerías y el visor ampliado funcionan | **OK** | Apertura desde portada, encabezados y galerías; foco en el botón de cierre; Escape cierra; sin errores de consola. |
-| 16 | Las imágenes nuevas cargan sin conexión | **OK** | SW 3.3.0 activo; caché `ct26-v3.3.0` contiene 67 entradas (shell, configuración y 58 imágenes WebP), incluyendo `index.html`. La comprobación fue con red aún disponible; la carga del álbum tras detener servidor no se repitió. |
+| 16 | Las imágenes nuevas cargan sin conexión | **OK para shell/recursos propios** | SW 3.3.0 activo; caché `ct26-v3.3.0` contiene 67 entradas (shell, configuración y 58 imágenes WebP), incluyendo `index.html`. La vista Diario también recargó sin servidor local y sin errores. |
 | 17 | Las 10 cabeceras del itinerario muestran la foto completa | **OK** | Medidas a 453 y 1020 px de ancho: `object-fit: contain` sin recorte ni desbordamiento; pies visibles y alturas adaptadas a foto horizontal, cuadrada o vertical. |
 
 ### 10.1 Pruebas adicionales
@@ -374,14 +372,13 @@ Verificación previa 3.2.1: las 11 vistas se abrieron sin desbordamiento horizon
 
 - Sintaxis: el bloque JavaScript inline de `index.html` se analizó con `vm.Script`; `node --check sw.js` finalizó correctamente.
 - Navegador de escritorio: se creó un recuerdo sintético con varias fotos y otro con cinco; se abrió detalle/visor, se navegó anterior/siguiente, se añadió otra foto desde edición y se comprobó la persistencia de seis fotos tras recargar. La consola se mantuvo sin errores en las recargas comprobadas.
-- Se inspeccionaron rutas de respaldo JSON y manejo de errores; no se ha completado una restauración real de extremo a extremo en modos fusionar/reemplazar para 3.3.0.
-- En almacenamiento de prueba aislado, migración desde DB v1 con dos fotos Base64 y desde `diaryFallback` con fotos duplicadas: ambos casos produjeron referencias y Blobs verificables; se comprobó que el fallback se retiró solo tras completar la migración. Eliminar y fusionar/reemplazar respaldos con fotos se probó también por las funciones de preparación y transacciones IDB. Los fixtures exactos se eliminaron al finalizar. El diario del usuario no se modificó.
+- En almacenamiento de prueba aislado, migración desde DB v1 con dos fotos Base64 y desde `diaryFallback` con fotos duplicadas: ambos casos produjeron referencias y Blobs verificables; se comprobó que el fallback se retiró solo tras completar la migración. La conversión `Blob → JSON Base64 → Blob`, fusión de una entrada con foto y reemplazo completo desde un respaldo con foto también se verificaron; los fixtures exactos se eliminaron al finalizar. El diario del usuario no se modificó.
 - No se reprodujo agotamiento real del dispositivo; una simulación controlada de `QuotaExceededError` mantuvo el recuerdo y la foto pendiente. La notificación visual no se dio por verificada, porque el stub de prueba interceptó `toast` de forma incompleta.
-- Se corrigió la medición de borrado: ID guardado antes de la operación; el registro binario desapareció y el segundo ID y el recuerdo permanecieron. Después se verificó que eliminar el recuerdo borra la entrada y su última foto. Cancelar en el diálogo de eliminación de recuerdo conservó la entrada; falta confirmar el botón afirmativo por UI.
+- Se corrigió la medición de borrado: ID guardado antes de la operación; el registro binario desapareció y el segundo ID y el recuerdo permanecieron. Después se verificó que eliminar el recuerdo borra la entrada y su última foto. En fixtures sintéticos se comprobó tanto cancelar (el recuerdo permanece) como confirmar (desaparece de IndexedDB); se retiraron los fixtures al finalizar.
 - Se eliminó de forma selectiva el registro sintético **“UI prueba uno editado”** y sus cinco IDs de foto. La base quedó sin entradas ni fotos de prueba. Ninguna base completa del navegador fue vaciada.
 - En un fixture de cuota simulada, `QuotaExceededError` conservó el recuerdo y dejó la foto en la cola pendiente. La notificación visual requiere una pasada manual; no se probó agotamiento real del dispositivo.
-- La conversión `Blob → JSON Base64 → registros Blob` se verificó con un PNG sintético. No se completó la importación UI de extremo a extremo para los modos fusionar y reemplazar ni se inyectó una falla de restauración en una transacción real.
-- Se verificó el SW 3.3.0 activo y su caché de 67 entradas; falta cortar la red y comprobar recarga offline. También falta medida con viewport realmente emulado de 390 px (el navegador disponible mantuvo 614 px). Se ajustó adicionalmente la rejilla de recuerdos para adaptarse al ancho disponible en vez de fijar dos columnas.
+- La restauración por interfaz y los casos de transacción IDB fallida no se probaron de extremo a extremo. El agotamiento real del dispositivo tampoco se reprodujo.
+- Se verificó el SW 3.3.0 activo y su caché de 67 entradas; con el servidor local detenido, la vista Diario recargó desde caché con versión 3.3.0, IndexedDB disponible, sin entradas de fixture y sin errores de consola. Sigue pendiente una medida con viewport realmente emulado de 390 px (el navegador disponible mantuvo 614 px). Se ajustó adicionalmente la rejilla de recuerdos para adaptarse al ancho disponible en vez de fijar dos columnas.
 - La solicitud de almacenamiento persistente depende de permiso/decisión del navegador. Ningún navegador garantiza cuota ilimitada: “sin límite” significa sin tope codificado, sujeto a bytes disponibles y límites del dispositivo.
 
 ---
@@ -471,4 +468,4 @@ Al modificar HTML, CSS, JS o imágenes:
 
 ## 14. Conclusión
 
-La versión **3.3.0** conserva la guía PWA 3.2.1 e incorpora el álbum persistente con IndexedDB v2, fotos originales, edición, lightbox, copias portables y migración no destructiva. La sintaxis pasó validación y las pruebas de navegador comprobaron el flujo principal de alta, persistencia, galería y adición posterior; sin embargo, la publicación no debe describirse como completamente cerrada hasta repetir migraciones heredadas aisladas, borrados y confirmaciones, restauración de backups, simulación de cuota, vista móvil y caché offline. Las reservas y los datos pendientes siguen descritos en `INFORME_INCONSISTENCIAS.md`.
+La versión **3.3.0** conserva la guía PWA 3.2.1 e incorpora el álbum persistente con IndexedDB v2, fotos originales, edición, lightbox, copias portables y migración no destructiva. GitHub Pages desplegó correctamente el commit `4135e8c9e6bd6b9697c64e368b113176482e4e85`; HTML y SW públicos indican 3.3.0. Se verificaron migraciones aisladas, importación/fusión/reemplazo con fotos, borrados, persistencia y recarga offline de la vista Diario. Se documentan las limitaciones restantes: cuota real, aviso visual simulado y viewport móvil emulado. Las reservas y los datos pendientes siguen descritos en `INFORME_INCONSISTENCIAS.md`.
