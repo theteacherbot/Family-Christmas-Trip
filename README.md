@@ -6,7 +6,7 @@ La app reúne el itinerario, los mapas, los datos del tren, el clima, las maleta
 
 ## Contenido principal
 
-- Itinerario de **11 jornadas y 77 actividades**.
+- Itinerario de **11 jornadas y 79 actividades**.
 - Mapas por zonas y enlaces a Google Maps.
 - Tren Amtrak del **23 de diciembre**, con datos editables del billete.
 - Clima en vivo y referencias de vestuario.

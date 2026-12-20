@@ -15,7 +15,7 @@ Se reconstruyó la aplicación como una PWA autocontenida, sin frameworks ni dep
 Resultados principales:
 
 - **11 vistas** operativas: Inicio, Itinerario, Mapas, Tren, Clima y vestuario, Maletas, Experiencias y reservas, Presupuesto, Diario, Asistente IA y Datos y respaldo.
-- **11 jornadas y 77 actividades** de itinerario (20–30 de diciembre), con una fotografía de referencia en 10 de ellas, búsqueda, filtros, notas y progreso persistente.
+- **11 jornadas y 79 actividades** de itinerario (20–30 de diciembre), con una fotografía de referencia en 10 de ellas, búsqueda, filtros, notas y progreso persistente.
 - **Tres listas de equipaje** separadas (él, ella y lista maestra), con 110, 54 y 61 artículos base respectivamente, cantidades editables, artículos personalizados y reinicio con confirmación.
 - **10 experiencias/reservas**: 5 entradas pendientes de reservar y 5 planes adicionales, con estado, fecha, confirmación y notas.
 - **Presupuesto en USD** con gastos, saldo, gráfico por categoría, filtros y conversión a COP con tasa real fechada.
@@ -118,7 +118,7 @@ La interfaz usa `hidden` y atributos ARIA para cambiar de vista, sin recargar la
 | Vista / módulo | Implementación | Verificación realizada |
 |---|---|---|
 | **Inicio** | Cuenta atrás, próxima actividad, progreso, accesos rápidos, resumen de preparación y estado offline/PWA. | Carga correcta; cuenta atrás con zona `America/New_York`; enlaces rápidos abren su vista; estado PWA y conectividad se actualizan. |
-| **Itinerario** | 11 días y 77 actividades (20–30 de diciembre), búsqueda sin acentos, filtros por ciudad/traslado/regreso, checkboxes, notas por jornada y progreso. | 11/11 días renderizados; 77 actividades; filtros Washington (3), Nueva York (6), Tren (1) y Regreso (1); búsqueda, estado y notas persisten tras recargar. |
+| **Itinerario** | 11 días y 79 actividades (20–30 de diciembre), búsqueda sin acentos, filtros por ciudad/traslado/regreso, checkboxes, notas por jornada y progreso. | 11/11 días renderizados; 79 actividades; filtros Washington (3), Nueva York (6), Tren (1) y Regreso (1); búsqueda, estado y notas persisten tras recargar. |
 | **Mapas** | Zonas de Washington y Nueva York, estaciones, mapa embebido de Google Maps y enlaces de búsqueda/ruta. | Cambio de zona actualiza mapa y lista; los enlaces abren Google Maps con nombres de lugar, sin coordenadas inventadas. |
 | **Tren** | Ruta Union Station–Moynihan/Penn, datos editables del billete, checklist de compra, equipaje Amtrak y enlaces oficiales. | Los campos se guardan; el resumen refleja los datos introducidos; los enlaces oficiales están presentes. |
 | **Clima y vestuario** | Pronóstico de 7 días para Washington y Nueva York, clima estacional de referencia, capas y tabla de vestuario. | Open-Meteo devuelve datos; se muestran temperaturas, viento y precipitación; si falla la red se conserva la última consulta y se informa. |
@@ -305,7 +305,7 @@ La versión previa fue probada a **390 px, 614 px, 768 px, 1024 px y 1440 px**, 
 - **Galerías**: rejilla 2×2 en móvil y cuatro columnas en escritorio; los dúos de reservas pasan a una columna con altura uniforme de 300 px.
 - La tira editorial de Inicio mantiene cuatro figuras de 250 px en escritorio y una columna en móvil.
 
-Verificación previa 3.2.1: las 11 vistas se abrieron sin desbordamiento horizontal, sin imágenes rotas y con los conteos esperados (4 fotos en la tira de Inicio, 11 jornadas, 77 actividades, 10 experiencias). Se corrigieron entonces dos desbordamientos: la rejilla de zonas de Mapas y la tabla de clima. Esa medición no debe interpretarse como una prueba nueva del álbum en 3.3.0.
+Verificación previa 3.2.1: las 11 vistas se abrieron sin desbordamiento horizontal, sin imágenes rotas y con los conteos esperados (4 fotos en la tira de Inicio, 11 jornadas, 79 actividades, 10 experiencias). Se corrigieron entonces dos desbordamientos: la rejilla de zonas de Mapas y la tabla de clima. Esa medición no debe interpretarse como una prueba nueva del álbum en 3.3.0.
 
 ### 9.3 Rendimiento
 

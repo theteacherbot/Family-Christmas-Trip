@@ -34,7 +34,7 @@ No borres ni muevas los archivos entre sí: el manifest y el service worker usan
 ---------------------
 
 - Inicio: cuenta atrás, próxima actividad, progreso y estado de preparación.
-- Itinerario: 11 jornadas y 77 actividades, con una fotografía de referencia por día, búsqueda, filtros, notas y progreso.
+- Itinerario: 11 jornadas y 79 actividades, con una fotografía de referencia por día, búsqueda, filtros, notas y progreso.
 - Mapas: zonas de Washington y Nueva York, estaciones y enlaces a Google Maps.
 - Tren: ruta Union Station–Moynihan/Penn, datos editables del billete y equipaje.
 - Clima y vestuario: pronóstico real de 7 días y referencias de invierno.
